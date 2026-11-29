@@ -3,15 +3,15 @@ import ShopIntro from '@/components/ShopIntro';
 import HeroVideoReveal from '@/components/HeroVideoReveal';
 
 // Front door: full-bleed hero, with a single "enter" link through to the
-// Shop. TRYOUT: the static entrance photo is swapped for a video-then-image
-// reveal (plays once on landing, then cross-fades to a still) just so Brad
-// can see how it feels — not committed to this yet.
+// Shop. HeroVideoReveal can play a video-then-image reveal, but no videoSrc
+// is set — that was just a test clip to see how the effect feels, not the
+// real hero video. Shows the still entrance photo until Brad has a real one
+// to drop in (pass videoSrc again when he does).
 export default function HomePage() {
   return (
     <main className="relative flex-1">
       <section className="relative min-h-[calc(100vh-5rem)] w-full overflow-hidden">
         <HeroVideoReveal
-          videoSrc="/videos/home-hero-intro.mp4"
           imageSrc="/images/site/home-hero-reveal.jpg"
           imageAlt="Featured painting"
         />
