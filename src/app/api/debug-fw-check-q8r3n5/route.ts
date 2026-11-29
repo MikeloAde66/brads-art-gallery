@@ -45,13 +45,24 @@ function callFinerWorks(hostname: string, path: string, appKey: string, webApiKe
 }
 
 export async function GET() {
-  const appKey = process.env.FINERWORKS_APP_KEY;
-  const webApiKey = process.env.FINERWORKS_WEB_API_KEY;
+  const rawAppKey = process.env.FINERWORKS_APP_KEY;
+  const rawWebApiKey = process.env.FINERWORKS_WEB_API_KEY;
   const configuredEndpoint = process.env.FINERWORKS_API_ENDPOINT;
 
-  if (!appKey || !webApiKey) {
-    return NextResponse.json({ error: 'Missing env vars', hasAppKey: !!appKey, hasWebApiKey: !!webApiKey });
+  if (!rawAppKey || !rawWebApiKey) {
+    return NextResponse.json({ error: 'Missing env vars', hasAppKey: !!rawAppKey, hasWebApiKey: !!rawWebApiKey });
   }
+
+  // Guard against stray whitespace/newlines from a copy-paste, without ever
+  // logging or returning the actual values.
+  const appKey = rawAppKey.trim();
+  const webApiKey = rawWebApiKey.trim();
+  const whitespaceDetected = {
+    appKeyHadWhitespace: appKey !== rawAppKey,
+    webApiKeyHadWhitespace: webApiKey !== rawWebApiKey,
+    appKeyLength: appKey.length,
+    webApiKeyLength: webApiKey.length,
+  };
 
   const hostsToTry = Array.from(
     new Set(
@@ -79,5 +90,9 @@ export async function GET() {
     }
   }
 
-  return NextResponse.json({ configuredEndpointHost: configuredEndpoint ? new URL(configuredEndpoint).hostname : null, results });
+  return NextResponse.json({
+    configuredEndpointHost: configuredEndpoint ? new URL(configuredEndpoint).hostname : null,
+    whitespaceDetected,
+    results,
+  });
 }
