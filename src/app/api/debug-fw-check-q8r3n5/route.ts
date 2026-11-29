@@ -2,46 +2,69 @@
 // are ever returned in the response. Confirms whether FINERWORKS_APP_KEY /
 // FINERWORKS_WEB_API_KEY are valid by calling FinerWorks' own
 // GET v3/test_my_credentials endpoint. Delete this file after use.
+//
+// Note: FinerWorks' own docs require a GET request WITH a JSON body, which
+// the standard fetch() API refuses to send (throws "Request with GET/HEAD
+// method cannot have body"). Using Node's https module directly instead,
+// since it allows this.
 import { NextResponse } from 'next/server';
+import https from 'node:https';
+
+function callFinerWorks(hostname: string, path: string, appKey: string, webApiKey: string): Promise<{ status: number | undefined; body: string }> {
+  return new Promise((resolve, reject) => {
+    const payload = JSON.stringify({
+      credentials: {
+        web_api_key: webApiKey,
+        app_key: appKey,
+      },
+    });
+
+    const req = https.request(
+      {
+        hostname,
+        path,
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(payload),
+          web_api_key: webApiKey,
+          app_key: appKey,
+        },
+      },
+      (res) => {
+        let data = '';
+        res.on('data', (chunk) => (data += chunk));
+        res.on('end', () => resolve({ status: res.statusCode, body: data }));
+      }
+    );
+
+    req.on('error', reject);
+    req.write(payload);
+    req.end();
+  });
+}
 
 export async function GET() {
   const appKey = process.env.FINERWORKS_APP_KEY;
   const webApiKey = process.env.FINERWORKS_WEB_API_KEY;
-  const endpoint = process.env.FINERWORKS_API_ENDPOINT || 'https://api.finerworks.com';
+  const endpointEnv = process.env.FINERWORKS_API_ENDPOINT || 'https://api.finerworks.com';
 
   if (!appKey || !webApiKey) {
     return NextResponse.json({ error: 'Missing env vars', hasAppKey: !!appKey, hasWebApiKey: !!webApiKey });
   }
 
   try {
-    const res = await fetch(`${endpoint}/v3/test_my_credentials`, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        web_api_key: webApiKey,
-        app_key: appKey,
-      },
-      body: JSON.stringify({
-        credentials: {
-          web_api_key: webApiKey,
-          app_key: appKey,
-        },
-      }),
-    });
+    const url = new URL(endpointEnv);
+    const result = await callFinerWorks(url.hostname, '/v3/test_my_credentials', appKey, webApiKey);
 
-    const text = await res.text();
-    let body: unknown = text;
+    let parsed: unknown = result.body;
     try {
-      body = JSON.parse(text);
+      parsed = JSON.parse(result.body);
     } catch {
       // leave as text
     }
 
-    return NextResponse.json({
-      status: res.status,
-      ok: res.ok,
-      body,
-    });
+    return NextResponse.json({ status: result.status, body: parsed });
   } catch (err) {
     return NextResponse.json({ error: String(err) });
   }
