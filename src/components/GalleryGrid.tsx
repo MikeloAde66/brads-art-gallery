@@ -38,12 +38,16 @@ export default function GalleryGrid({ artworks }: GalleryGridProps) {
       )}
 
       {/* Video preview box — kept per Brad; only the two static image teaser
-          slots below it were removed. */}
-      <div className="mt-16 max-w-sm">
-        <div className="aspect-[4/3] w-full overflow-hidden bg-neutral-900">
+          slots below it were removed. Box is 9:16 to match the clip's own
+          portrait shape (1080x1920) instead of cropping it into a 4:3 box. */}
+      <div className="mt-16 max-w-xs">
+        <div className="aspect-[9/16] w-full overflow-hidden bg-neutral-900">
           <video
             className="h-full w-full object-cover"
             src="https://res.cloudinary.com/dgz8wscjl/video/upload/v1769440943/F043A797-BBEB-49B7-B91C-A0F2D2DB680F_Copy_wevfi1.mov"
+            autoPlay
+            loop
+            muted
             controls
             playsInline
             disablePictureInPicture
