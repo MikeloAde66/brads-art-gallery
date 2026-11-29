@@ -90,9 +90,34 @@ export async function GET() {
     }
   }
 
+  // Also test with the old, long-standing app key (same Web API Key) to
+  // isolate whether the new key specifically is the problem, or whether
+  // the Web API Key / account itself isn't authorizing either key.
+  const rawOldAppKey = process.env.FINERWORKS_APP_KEY_TEST_OLD;
+  let oldKeyResults: Record<string, unknown> | undefined;
+  if (rawOldAppKey) {
+    const oldAppKey = rawOldAppKey.trim();
+    oldKeyResults = {};
+    for (const host of hostsToTry) {
+      try {
+        const result = await callFinerWorks(host, '/v3/test_my_credentials', oldAppKey, webApiKey);
+        let parsed: unknown = result.body;
+        try {
+          parsed = JSON.parse(result.body);
+        } catch {
+          // leave as text
+        }
+        oldKeyResults[host] = { status: result.status, body: parsed };
+      } catch (err) {
+        oldKeyResults[host] = { error: String(err) };
+      }
+    }
+  }
+
   return NextResponse.json({
     configuredEndpointHost: configuredEndpoint ? new URL(configuredEndpoint).hostname : null,
     whitespaceDetected,
-    results,
+    newKeyResults: results,
+    oldKeyResults: oldKeyResults ?? 'FINERWORKS_APP_KEY_TEST_OLD not set',
   });
 }
