@@ -47,25 +47,37 @@ function callFinerWorks(hostname: string, path: string, appKey: string, webApiKe
 export async function GET() {
   const appKey = process.env.FINERWORKS_APP_KEY;
   const webApiKey = process.env.FINERWORKS_WEB_API_KEY;
-  const endpointEnv = process.env.FINERWORKS_API_ENDPOINT || 'https://api.finerworks.com';
+  const configuredEndpoint = process.env.FINERWORKS_API_ENDPOINT;
 
   if (!appKey || !webApiKey) {
     return NextResponse.json({ error: 'Missing env vars', hasAppKey: !!appKey, hasWebApiKey: !!webApiKey });
   }
 
-  try {
-    const url = new URL(endpointEnv);
-    const result = await callFinerWorks(url.hostname, '/v3/test_my_credentials', appKey, webApiKey);
+  const hostsToTry = Array.from(
+    new Set(
+      [
+        configuredEndpoint ? new URL(configuredEndpoint).hostname : null,
+        'api.finerworks.com',
+        'v2.api.finerworks.com',
+      ].filter((h): h is string => !!h)
+    )
+  );
 
-    let parsed: unknown = result.body;
+  const results: Record<string, unknown> = {};
+  for (const host of hostsToTry) {
     try {
-      parsed = JSON.parse(result.body);
-    } catch {
-      // leave as text
+      const result = await callFinerWorks(host, '/v3/test_my_credentials', appKey, webApiKey);
+      let parsed: unknown = result.body;
+      try {
+        parsed = JSON.parse(result.body);
+      } catch {
+        // leave as text
+      }
+      results[host] = { status: result.status, body: parsed };
+    } catch (err) {
+      results[host] = { error: String(err) };
     }
-
-    return NextResponse.json({ status: result.status, body: parsed });
-  } catch (err) {
-    return NextResponse.json({ error: String(err) });
   }
+
+  return NextResponse.json({ configuredEndpointHost: configuredEndpoint ? new URL(configuredEndpoint).hostname : null, results });
 }
