@@ -7,12 +7,15 @@ import { useCartStore } from '@/store/useCartStore';
 import type { NavItem } from '@/lib/siteConfig';
 import CartDrawer from './CartDrawer';
 
+// All Products-menu entries point at /shop (Wall Art) for now — the other
+// sections aren't live yet, so every link should land on the page that
+// actually works, per Brad.
 const DEFAULT_PRODUCTS_MENU: NavItem[] = [
   { label: 'Wall Art', href: '/shop', description: 'Canvas, framed, and paper prints' },
-  { label: 'Original Works', href: '/originals', description: 'One-of-a-kind paintings — collector pricing' },
-  { label: 'Media', href: '/products/media', description: 'Charcoal, Acrylic, Liquid Lead, Oil' },
-  { label: 'Rooms', href: '/products/rooms', description: 'Room mockup previews' },
-  { label: 'Collections', href: '/collections/new-earth', description: 'Curated series like "New Earth"' },
+  { label: 'Original Works', href: '/shop', description: 'One-of-a-kind paintings — collector pricing' },
+  { label: 'Media', href: '/shop', description: 'Charcoal, Acrylic, Liquid Lead, Oil' },
+  { label: 'Rooms', href: '/shop', description: 'Room mockup previews' },
+  { label: 'Collections', href: '/shop', description: 'Curated series like "New Earth"' },
 ];
 
 interface HeaderProps {
