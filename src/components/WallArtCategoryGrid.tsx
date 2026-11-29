@@ -16,12 +16,12 @@ const CATEGORY_LABELS: Record<Medium, string> = {
   metal: 'Metal Prints',
 };
 
-// Fixed display order — matches how FinerWorks groups the virtual inventory.
-const CATEGORY_ORDER: Medium[] = ['canvas', 'paper', 'acrylic', 'metal'];
+// Fixed display order, per Brad: Acrylic, Canvas, Paper, Metal. No "All" tab —
+// a piece with no real FinerWorks SKU belongs to none of these and simply
+// doesn't appear, rather than showing users a blank/unavailable thumbnail.
+const CATEGORY_ORDER: Medium[] = ['acrylic', 'canvas', 'paper', 'metal'];
 
 export default function WallArtCategoryGrid({ artworks }: WallArtCategoryGridProps) {
-  const [active, setActive] = useState<Medium | 'all'>('all');
-
   // Only show category tabs for mediums that at least one piece actually offers.
   const availableCategories = useMemo(() => {
     const mediums = new Set<Medium>();
@@ -33,32 +33,24 @@ export default function WallArtCategoryGrid({ artworks }: WallArtCategoryGridPro
     return CATEGORY_ORDER.filter((m) => mediums.has(m));
   }, [artworks]);
 
+  const [active, setActive] = useState<Medium | null>(null);
+  const activeMedium = active ?? availableCategories[0] ?? null;
+
   const filtered = useMemo(() => {
-    if (active === 'all') return artworks;
-    return artworks.filter((artwork) => artwork.variants.some((v) => v.medium === active));
-  }, [artworks, active]);
+    if (!activeMedium) return [];
+    return artworks.filter((artwork) => artwork.variants.some((v) => v.medium === activeMedium));
+  }, [artworks, activeMedium]);
 
   return (
     <div>
       <div className="mb-8 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => setActive('all')}
-          className={`rounded-full border px-4 py-1.5 text-xs uppercase tracking-[0.1em] transition-colors ${
-            active === 'all'
-              ? 'border-neutral-100 bg-neutral-100 text-neutral-950'
-              : 'border-neutral-700 text-neutral-300 hover:border-neutral-500'
-          }`}
-        >
-          All
-        </button>
         {availableCategories.map((medium) => (
           <button
             key={medium}
             type="button"
             onClick={() => setActive(medium)}
             className={`rounded-full border px-4 py-1.5 text-xs uppercase tracking-[0.1em] transition-colors ${
-              active === medium
+              activeMedium === medium
                 ? 'border-neutral-100 bg-neutral-100 text-neutral-950'
                 : 'border-neutral-700 text-neutral-300 hover:border-neutral-500'
             }`}
