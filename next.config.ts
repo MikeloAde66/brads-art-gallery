@@ -24,6 +24,18 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'inventory.finerworks.com',
       },
+      // These two were always missing, which is why "Flower" and "Kathy
+      // (Posing)" showed broken thumbnails — their images are hotlinked
+      // from these hosts and next/image silently refuses anything not on
+      // this allowlist. Added Nov 29 2026 during the inventory sync.
+      {
+        protocol: 'https',
+        hostname: 's3.amazonaws.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 's3.us-east-1.amazonaws.com',
+      },
     ],
   },
   // This project lives nested inside the protolabsglobal-main-shell repo,

@@ -44,6 +44,12 @@ export const SIZE_PRESETS: SizePreset[] = [
   { id: '32x26', label: '32" x 26"', widthIn: 32, heightIn: 26 },
   { id: '36x24', label: '36" x 24"', widthIn: 36, heightIn: 24 },
   { id: '9x12', label: '9" x 12"', widthIn: 9, heightIn: 12 },
+  // Added Nov 29 2026 — new sizes from the latest virtual-inventory sync.
+  { id: '16x22', label: '16" x 22"', widthIn: 16, heightIn: 22 },
+  { id: '16x26', label: '16" x 26"', widthIn: 16, heightIn: 26 },
+  { id: '32x24', label: '32" x 24"', widthIn: 32, heightIn: 24 },
+  { id: '20x22', label: '20" x 22"', widthIn: 20, heightIn: 22 },
+  { id: '30x32', label: '30" x 32"', widthIn: 30, heightIn: 32 },
 ];
 
 export interface FrameStyle {

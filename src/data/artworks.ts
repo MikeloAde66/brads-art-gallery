@@ -593,79 +593,6 @@ export const ARTWORKS: Artwork[] = [
     ],
   },
   {
-    id: 'art-31',
-    slug: 'we-ready',
-    title: "We ready",
-    // Theme not yet tagged by Brad — defaulted; please correct.
-    theme: 'impasto',
-    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
-    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/9e158299-b8cb-4e60-a828-7a5fff6c81df/preview.png",
-    variants: [
-      {
-        id: 'var-31a',
-        medium: 'paper',
-        sizeId: '18x26',
-        matId: 'none',
-        sku: 'AP76672P706393',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 202,
-        retailPrice: 202,
-      },
-      {
-        id: 'var-31b',
-        medium: 'canvas',
-        sizeId: '13x19',
-        matId: 'none',
-        sku: 'AP76672P706204',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 132.25,
-        retailPrice: 132.25,
-      },
-    ],
-  },
-  {
-    id: 'art-32',
-    slug: 'img-0522',
-    title: "IMG_0522",
-    // Theme not yet tagged by Brad — defaulted; please correct.
-    theme: 'impasto',
-    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
-    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/8c10cc22-b9f9-4b8f-b8c0-f06839443faa/preview.jpg",
-    variants: [
-      {
-        id: 'var-32a',
-        medium: 'paper',
-        sizeId: '12x16',
-        matId: 'none',
-        sku: 'AP76672P706394',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 195,
-        retailPrice: 195,
-      },
-    ],
-  },
-  {
-    id: 'art-33',
-    slug: 'fran',
-    title: "Fran",
-    // Theme not yet tagged by Brad — defaulted; please correct.
-    theme: 'impasto',
-    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
-    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/607be2a9-6d12-4105-8f7a-c0627ff476ab/preview.jpg",
-    variants: [
-      {
-        id: 'var-33a',
-        medium: 'acrylic',
-        sizeId: '12x16',
-        matId: 'none',
-        sku: 'AP76672P706320',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 83.75,
-        retailPrice: 83.75,
-      },
-    ],
-  },
-  {
     id: 'art-34',
     slug: 'kathy-dramatic',
     title: "Kathy",
@@ -777,16 +704,6 @@ export const ARTWORKS: Artwork[] = [
         // FinerWorks total_price is the only verified figure — no markup invented.
         wholesalePrice: 98.75,
         retailPrice: 98.75,
-      },
-      {
-        id: 'var-38b',
-        medium: 'acrylic',
-        sizeId: '27x20',
-        matId: 'none',
-        sku: 'AP76672P706315',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 189,
-        retailPrice: 189,
       },
       {
         id: 'var-38c',
@@ -1187,34 +1104,169 @@ export const ARTWORKS: Artwork[] = [
       },
     ],
   },
+  // --- Below: added Nov 29 2026 — these SKUs appeared in Brad's virtual
+  // inventory just now and don't have a local file or a real title yet.
+  // Title shown is exactly what FinerWorks has on file (its product-type
+  // name), not invented. Theme defaulted to 'impasto' pending Brad's tag.
   {
-    id: 'art-56',
-    slug: 'lovers',
-    title: "Lovers",
-    // Theme not yet tagged by Brad — defaulted; please correct.
+    id: 'art-57',
+    slug: 'acrylic-prints-533670',
+    title: "Title",
     theme: 'impasto',
-    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
-    image: "https://s3.amazonaws.com/imagestoprint.yakmonkey.com/e4473aae-0a52-4b20-b496-e8580694d7e3/179581151546079952__0505/preview/179581151546079952__0505.jpeg",
+    image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-0956b107-d10c-433e-bdee-d47149c64f22.png",
     variants: [
       {
-        id: 'var-56a',
-        medium: 'acrylic',
-        sizeId: '24x30',
-        matId: 'none',
-        sku: 'AP76672P706319',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 252,
-        retailPrice: 252,
-      },
-      {
-        id: 'var-56b',
+        id: 'var-57a',
         medium: 'paper',
-        sizeId: '20x24',
+        sizeId: '11x14',
         matId: 'none',
-        sku: 'AP76672P706392',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 211,
-        retailPrice: 211,
+        sku: 'AP76672P533670',
+        wholesalePrice: 172.5,
+        retailPrice: 172.5,
+      },
+    ],
+  },
+  {
+    id: 'art-58',
+    slug: 'acrylic-prints-706578',
+    title: "Acrylic Prints",
+    theme: 'impasto',
+    image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-dc41daa8-cd8a-485e-91ef-5597ad164ddc.png",
+    variants: [
+      {
+        id: 'var-58a',
+        medium: 'acrylic',
+        sizeId: '16x22',
+        matId: 'none',
+        sku: 'AP76672P706578',
+        wholesalePrice: 153.75,
+        retailPrice: 153.75,
+      },
+    ],
+  },
+  {
+    id: 'art-59',
+    slug: 'acrylic-prints-706579',
+    title: "Acrylic Prints",
+    theme: 'impasto',
+    image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-5fb653df-4e0f-4d49-a4c0-192803f0cb34.png",
+    variants: [
+      {
+        id: 'var-59a',
+        medium: 'acrylic',
+        sizeId: '16x26',
+        matId: 'none',
+        sku: 'AP76672P706579',
+        wholesalePrice: 181.25,
+        retailPrice: 181.25,
+      },
+    ],
+  },
+  {
+    id: 'art-60',
+    slug: 'acrylic-prints-706580',
+    title: "Acrylic Prints",
+    theme: 'impasto',
+    image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-4c5d919c-750b-4cfa-b413-61d9930844c2.png",
+    variants: [
+      {
+        id: 'var-60a',
+        medium: 'acrylic',
+        sizeId: '16x20',
+        matId: 'none',
+        sku: 'AP76672P706580',
+        wholesalePrice: 140,
+        retailPrice: 140,
+      },
+    ],
+  },
+  {
+    id: 'art-61',
+    slug: 'acrylic-prints-706581',
+    title: "Acrylic Prints",
+    theme: 'impasto',
+    image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-c0444ea2-7cca-48e8-8342-f4d17bb8f7b6.png",
+    variants: [
+      {
+        id: 'var-61a',
+        medium: 'acrylic',
+        sizeId: '16x20',
+        matId: 'none',
+        sku: 'AP76672P706581',
+        wholesalePrice: 140,
+        retailPrice: 140,
+      },
+    ],
+  },
+  {
+    id: 'art-62',
+    slug: 'acrylic-prints-706582',
+    title: "Acrylic Prints",
+    theme: 'impasto',
+    image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-15b9cea4-aeb6-44d7-aa30-0aac93a254e0.png",
+    variants: [
+      {
+        id: 'var-62a',
+        medium: 'acrylic',
+        sizeId: '32x24',
+        matId: 'none',
+        sku: 'AP76672P706582',
+        wholesalePrice: 335,
+        retailPrice: 335,
+      },
+    ],
+  },
+  {
+    id: 'art-63',
+    slug: 'framed-giclee-706583',
+    title: "Framed Giclee - Fine Art Paper Prints",
+    theme: 'impasto',
+    image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-2175763a-6ef5-4a1f-ac7a-a1ab12125959.png",
+    variants: [
+      {
+        id: 'var-63a',
+        medium: 'paper',
+        sizeId: '20x22',
+        matId: 'none',
+        sku: 'AP76672P706583',
+        wholesalePrice: 261,
+        retailPrice: 261,
+      },
+    ],
+  },
+  {
+    id: 'art-64',
+    slug: 'acrylic-prints-706587',
+    title: "Acrylic Prints",
+    theme: 'impasto',
+    image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-112577ed-606a-4b1a-b0e8-4de05e4459d8.png",
+    variants: [
+      {
+        id: 'var-64a',
+        medium: 'acrylic',
+        sizeId: '30x32',
+        matId: 'none',
+        sku: 'AP76672P706587',
+        wholesalePrice: 420,
+        retailPrice: 420,
+      },
+    ],
+  },
+  {
+    id: 'art-65',
+    slug: 'acrylic-prints-706588',
+    title: "Acrylic Prints",
+    theme: 'impasto',
+    image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-82d2fce9-7cd0-4dd7-affe-4f9a2c44afd4.png",
+    variants: [
+      {
+        id: 'var-65a',
+        medium: 'acrylic',
+        sizeId: '32x24',
+        matId: 'none',
+        sku: 'AP76672P706588',
+        wholesalePrice: 335,
+        retailPrice: 335,
       },
     ],
   },
