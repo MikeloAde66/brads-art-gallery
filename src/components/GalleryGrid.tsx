@@ -43,7 +43,7 @@ export default function GalleryGrid({ artworks }: GalleryGridProps) {
         <div className="aspect-[4/3] w-full overflow-hidden bg-neutral-900">
           <video
             className="h-full w-full object-cover"
-            src="https://res.cloudinary.com/dgz8wscjl/video/upload/v1795714535/compressed_ykysqw.mp4"
+            src="https://res.cloudinary.com/dgz8wscjl/video/upload/v1769440943/F043A797-BBEB-49B7-B91C-A0F2D2DB680F_Copy_wevfi1.mov"
             controls
             playsInline
             disablePictureInPicture
