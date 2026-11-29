@@ -52,11 +52,17 @@ export default function PrintConfigurator({ artwork, artistName, onPrev, onNext 
   const sizeOptions = sizeOptionsFor(medium);
   const matOptions = matOptionsFor(medium, sizeId);
 
+  // Acrylic prints don't come with a frame or mat option at all — FinerWorks
+  // doesn't offer them for this medium, so showing those selectors would
+  // imply a product that isn't real.
+  const showFrameAndMat = medium !== 'acrylic';
+
   const handleMediumChange = (nextMedium: string) => {
     const nextSizeId = sizeOptionsFor(nextMedium)[0];
     setMedium(nextMedium as typeof medium);
     setSizeId(nextSizeId);
     setMatId(matOptionsFor(nextMedium, nextSizeId)[0]);
+    if (nextMedium === 'acrylic') setFrameId('none');
   };
 
   const handleSizeChange = (nextSizeId: string) => {
@@ -190,26 +196,28 @@ export default function PrintConfigurator({ artwork, artistName, onPrev, onNext 
             </select>
           </div>
 
-          <div>
-            <label className="text-xs uppercase tracking-widest text-neutral-500" htmlFor="frame">
-              Frame
-            </label>
-            <select
-              id="frame"
-              value={frameId}
-              onChange={(e) => setFrameId(e.target.value)}
-              className="mt-1 w-full rounded-md border border-neutral-700 bg-neutral-950 px-3 py-2 text-sm text-neutral-100"
-            >
-              {FRAME_STYLES.map((f) => (
-                <option key={f.id} value={f.id}>
-                  {f.label}
-                  {f.surcharge > 0 ? ` (+$${f.surcharge})` : ''}
-                </option>
-              ))}
-            </select>
-          </div>
+          {showFrameAndMat && (
+            <div>
+              <label className="text-xs uppercase tracking-widest text-neutral-500" htmlFor="frame">
+                Frame
+              </label>
+              <select
+                id="frame"
+                value={frameId}
+                onChange={(e) => setFrameId(e.target.value)}
+                className="mt-1 w-full rounded-md border border-neutral-700 bg-neutral-950 px-3 py-2 text-sm text-neutral-100"
+              >
+                {FRAME_STYLES.map((f) => (
+                  <option key={f.id} value={f.id}>
+                    {f.label}
+                    {f.surcharge > 0 ? ` (+$${f.surcharge})` : ''}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
 
-          {matOptions.length > 0 && (
+          {showFrameAndMat && matOptions.length > 0 && (
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label className="text-xs uppercase tracking-widest text-neutral-500" htmlFor="mat">
