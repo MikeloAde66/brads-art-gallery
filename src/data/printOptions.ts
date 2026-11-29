@@ -19,6 +19,31 @@ export const SIZE_PRESETS: SizePreset[] = [
   // Headroom for originals/large paintings — Brad wants up to 24x32+ available
   // once a piece's variants are set up with it; not assigned to anything yet.
   { id: '24x32', label: '24" x 32"', widthIn: 24, heightIn: 32 },
+  // Added for the Nov 2026 artworks.ts rebuild — real FinerWorks print sizes
+  // pulled from the virtual inventory, not invented.
+  { id: '12x16', label: '12" x 16"', widthIn: 12, heightIn: 16 },
+  { id: '14x11', label: '14" x 11"', widthIn: 14, heightIn: 11 },
+  { id: '14x18', label: '14" x 18"', widthIn: 14, heightIn: 18 },
+  { id: '16x16', label: '16" x 16"', widthIn: 16, heightIn: 16 },
+  { id: '16x24', label: '16" x 24"', widthIn: 16, heightIn: 24 },
+  { id: '18x26', label: '18" x 26"', widthIn: 18, heightIn: 26 },
+  { id: '19x13', label: '19" x 13"', widthIn: 19, heightIn: 13 },
+  { id: '19x14', label: '19" x 14"', widthIn: 19, heightIn: 14 },
+  { id: '20x24', label: '20" x 24"', widthIn: 20, heightIn: 24 },
+  { id: '20x28', label: '20" x 28"', widthIn: 20, heightIn: 28 },
+  { id: '20x30', label: '20" x 30"', widthIn: 20, heightIn: 30 },
+  { id: '24x18', label: '24" x 18"', widthIn: 24, heightIn: 18 },
+  { id: '24x24', label: '24" x 24"', widthIn: 24, heightIn: 24 },
+  { id: '24x30', label: '24" x 30"', widthIn: 24, heightIn: 30 },
+  { id: '26x32', label: '26" x 32"', widthIn: 26, heightIn: 32 },
+  { id: '26x33', label: '26" x 33"', widthIn: 26, heightIn: 33 },
+  { id: '26x44', label: '26" x 44"', widthIn: 26, heightIn: 44 },
+  { id: '27x20', label: '27" x 20"', widthIn: 27, heightIn: 20 },
+  { id: '27x33', label: '27" x 33"', widthIn: 27, heightIn: 33 },
+  { id: '30x20', label: '30" x 20"', widthIn: 30, heightIn: 20 },
+  { id: '32x26', label: '32" x 26"', widthIn: 32, heightIn: 26 },
+  { id: '36x24', label: '36" x 24"', widthIn: 36, heightIn: 24 },
+  { id: '9x12', label: '9" x 12"', widthIn: 9, heightIn: 12 },
 ];
 
 export interface FrameStyle {

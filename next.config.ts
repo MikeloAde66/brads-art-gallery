@@ -12,6 +12,18 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'tajysjunoobjmyncpdft.supabase.co',
       },
+      // Temporary: 35 real FinerWorks artworks added in the Nov 2026 catalog
+      // rebuild are hotlinked straight from FinerWorks' own CDN since no
+      // local file has been uploaded for them yet. Remove once those are
+      // downloaded into public/images/works/.
+      {
+        protocol: 'https',
+        hostname: 'finerworks-inventory-files.s3.us-east-1.amazonaws.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'inventory.finerworks.com',
+      },
     ],
   },
   // This project lives nested inside the protolabsglobal-main-shell repo,

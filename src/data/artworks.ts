@@ -28,6 +28,9 @@ export interface Artwork {
   /** Curated-series tags (e.g. 'new-earth') — powers the Collections pages.
    *  A piece can belong to more than one. */
   collections?: string[];
+  /** True when this piece has no real FinerWorks SKU yet — real image, not yet
+   *  orderable. Site should hide Add to Cart / show 'coming soon' for these. */
+  notYetOrderable?: boolean;
 }
 
 export const ARTWORKS: Artwork[] = [
@@ -37,26 +40,8 @@ export const ARTWORKS: Artwork[] = [
     title: 'Red Sea Dance',
     theme: 'impasto',
     image: '/images/works/red-sea-dance.jpg',
-    variants: [
-      {
-        id: 'var-1a',
-        medium: 'paper',
-        sizeId: '16x20',
-        matId: 'none',
-        sku: 'AP106926P681228',
-        wholesalePrice: 47.50,
-        retailPrice: 120.00,
-      },
-      {
-        id: 'var-1b',
-        medium: 'canvas',
-        sizeId: '16x20',
-        matId: 'none',
-        sku: 'AP106926P681227',
-        wholesalePrice: 80.00,
-        retailPrice: 190.00,
-      },
-    ],
+    variants: [], // real artwork, not yet in FinerWorks virtual inventory
+    notYetOrderable: true,
   },
   {
     id: 'art-2',
@@ -64,17 +49,8 @@ export const ARTWORKS: Artwork[] = [
     title: 'Pond at the Landing',
     theme: 'coastal',
     image: '/images/works/pond-at-the-landing.jpg',
-    variants: [
-      {
-        id: 'var-2a',
-        medium: 'canvas',
-        sizeId: '20x20',
-        matId: 'none',
-        sku: 'AP106926P681226',
-        wholesalePrice: 100.00,
-        retailPrice: 240.00,
-      },
-    ],
+    variants: [], // real artwork, not yet in FinerWorks virtual inventory
+    notYetOrderable: true,
   },
   {
     id: 'art-3',
@@ -82,17 +58,8 @@ export const ARTWORKS: Artwork[] = [
     title: 'Queenie',
     theme: 'monochrome',
     image: '/images/works/queenie.jpg',
-    variants: [
-      {
-        id: 'var-3a',
-        medium: 'canvas',
-        sizeId: '16x20',
-        matId: 'none',
-        sku: 'AP106926P681224',
-        wholesalePrice: 80.00,
-        retailPrice: 190.00,
-      },
-    ],
+    variants: [], // real artwork, not yet in FinerWorks virtual inventory
+    notYetOrderable: true,
   },
   {
     id: 'art-4',
@@ -100,7 +67,8 @@ export const ARTWORKS: Artwork[] = [
     title: 'Charles Town Landing',
     theme: 'chiaroscuro',
     image: '/images/works/charles-town-landing.jpg',
-    variants: [],
+    variants: [], // real artwork, not yet in FinerWorks virtual inventory
+    notYetOrderable: true,
   },
   {
     id: 'art-5',
@@ -108,17 +76,8 @@ export const ARTWORKS: Artwork[] = [
     title: 'Charleston Cobblestone Alley',
     theme: 'chiaroscuro',
     image: '/images/works/charleston-cobblestone-alley.jpg',
-    variants: [
-      {
-        id: 'var-5a',
-        medium: 'canvas',
-        sizeId: '20x16',
-        matId: 'none',
-        sku: 'AP106926P681214',
-        wholesalePrice: 80.00,
-        retailPrice: 190.00,
-      },
-    ],
+    variants: [], // real artwork, not yet in FinerWorks virtual inventory
+    notYetOrderable: true,
   },
   {
     id: 'art-6',
@@ -130,11 +89,12 @@ export const ARTWORKS: Artwork[] = [
       {
         id: 'var-6a',
         medium: 'canvas',
-        sizeId: '20x16',
+        sizeId: '24x18',
         matId: 'none',
-        sku: 'AP106926P681209',
-        wholesalePrice: 80.00,
-        retailPrice: 190.00,
+        sku: 'AP76672P706395',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 213.5,
+        retailPrice: 213.5,
       },
     ],
   },
@@ -144,17 +104,8 @@ export const ARTWORKS: Artwork[] = [
     title: 'Trumpet Player',
     theme: 'impasto',
     image: '/images/works/trumpet-player.jpg',
-    variants: [
-      {
-        id: 'var-7a',
-        medium: 'canvas',
-        sizeId: '13x18.71',
-        matId: 'none',
-        sku: 'AP106926P681196',
-        wholesalePrice: 60.00,
-        retailPrice: 145.00,
-      },
-    ],
+    variants: [], // real artwork, not yet in FinerWorks virtual inventory
+    notYetOrderable: true,
   },
   {
     id: 'art-8',
@@ -166,11 +117,12 @@ export const ARTWORKS: Artwork[] = [
       {
         id: 'var-8a',
         medium: 'canvas',
-        sizeId: '13x19',
+        sizeId: '19x14',
         matId: 'none',
-        sku: 'AP106926P681159',
-        wholesalePrice: 60.00,
-        retailPrice: 145.00,
+        sku: 'AP76672P706200',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 105.25,
+        retailPrice: 105.25,
       },
     ],
   },
@@ -180,17 +132,8 @@ export const ARTWORKS: Artwork[] = [
     title: 'Horse Carriage',
     theme: 'chiaroscuro',
     image: '/images/works/horse-carriage.jpg',
-    variants: [
-      {
-        id: 'var-9a',
-        medium: 'canvas',
-        sizeId: '20x16',
-        matId: 'none',
-        sku: 'AP106926P681213',
-        wholesalePrice: 80.00,
-        retailPrice: 190.00,
-      },
-    ],
+    variants: [], // real artwork, not yet in FinerWorks virtual inventory
+    notYetOrderable: true,
   },
   {
     id: 'art-10',
@@ -198,17 +141,8 @@ export const ARTWORKS: Artwork[] = [
     title: 'Three Horses',
     theme: 'impasto',
     image: '/images/works/three-horses.jpg',
-    variants: [
-      {
-        id: 'var-10a',
-        medium: 'canvas',
-        sizeId: '20x16',
-        matId: 'none',
-        sku: 'AP106926P681217',
-        wholesalePrice: 80.00,
-        retailPrice: 190.00,
-      },
-    ],
+    variants: [], // real artwork, not yet in FinerWorks virtual inventory
+    notYetOrderable: true,
   },
   {
     id: 'art-11',
@@ -219,12 +153,13 @@ export const ARTWORKS: Artwork[] = [
     variants: [
       {
         id: 'var-11a',
-        medium: 'canvas',
-        sizeId: '20x16',
+        medium: 'paper',
+        sizeId: '24x24',
         matId: 'none',
-        sku: 'AP106926P681215',
-        wholesalePrice: 80.00,
-        retailPrice: 190.00,
+        sku: 'AP76672P706409',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 86.25,
+        retailPrice: 86.25,
       },
     ],
   },
@@ -234,17 +169,8 @@ export const ARTWORKS: Artwork[] = [
     title: 'Historic Cabin Meadow',
     theme: 'chiaroscuro',
     image: '/images/works/historic-cabin-meadow.jpg',
-    variants: [
-      {
-        id: 'var-12a',
-        medium: 'canvas',
-        sizeId: '16x20',
-        matId: 'none',
-        sku: 'AP106926P681211',
-        wholesalePrice: 95.00,
-        retailPrice: 230.00,
-      },
-    ],
+    variants: [], // real artwork, not yet in FinerWorks virtual inventory
+    notYetOrderable: true,
   },
   {
     id: 'art-13',
@@ -252,17 +178,8 @@ export const ARTWORKS: Artwork[] = [
     title: 'Aerial City Grid',
     theme: 'chiaroscuro',
     image: '/images/works/aerial-city-grid.jpg',
-    variants: [
-      {
-        id: 'var-13a',
-        medium: 'canvas',
-        sizeId: '20x20',
-        matId: 'none',
-        sku: 'AP106926P681219',
-        wholesalePrice: 100.00,
-        retailPrice: 240.00,
-      },
-    ],
+    variants: [], // real artwork, not yet in FinerWorks virtual inventory
+    notYetOrderable: true,
   },
   {
     id: 'art-14',
@@ -270,7 +187,18 @@ export const ARTWORKS: Artwork[] = [
     title: 'The Basket Weaver',
     theme: 'monochrome',
     image: '/images/works/basket-weaver.jpg',
-    variants: [],
+    variants: [
+      {
+        id: 'var-14a',
+        medium: 'acrylic',
+        sizeId: '26x33',
+        matId: 'none',
+        sku: 'AP76672P706220',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 375,
+        retailPrice: 375,
+      },
+    ],
   },
   {
     id: 'art-15',
@@ -278,7 +206,18 @@ export const ARTWORKS: Artwork[] = [
     title: 'Bent to the Harvest',
     theme: 'monochrome',
     image: '/images/works/bent-to-the-harvest.jpg',
-    variants: [],
+    variants: [
+      {
+        id: 'var-15a',
+        medium: 'acrylic',
+        sizeId: '16x20',
+        matId: 'none',
+        sku: 'AP76672P706225',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 140,
+        retailPrice: 140,
+      },
+    ],
   },
   {
     id: 'art-16',
@@ -286,7 +225,8 @@ export const ARTWORKS: Artwork[] = [
     title: 'Breaking the Surface',
     theme: 'monochrome',
     image: '/images/works/breaking-the-surface.jpg',
-    variants: [],
+    variants: [], // real artwork, not yet in FinerWorks virtual inventory
+    notYetOrderable: true,
   },
   {
     id: 'art-17',
@@ -294,7 +234,8 @@ export const ARTWORKS: Artwork[] = [
     title: 'Through the Rain',
     theme: 'monochrome',
     image: '/images/works/through-the-rain.jpg',
-    variants: [],
+    variants: [], // real artwork, not yet in FinerWorks virtual inventory
+    notYetOrderable: true,
   },
   {
     id: 'art-18',
@@ -302,7 +243,8 @@ export const ARTWORKS: Artwork[] = [
     title: 'Reverence',
     theme: 'monochrome',
     image: '/images/works/reverence.jpg',
-    variants: [],
+    variants: [], // real artwork, not yet in FinerWorks virtual inventory
+    notYetOrderable: true,
   },
   {
     id: 'art-19',
@@ -310,7 +252,8 @@ export const ARTWORKS: Artwork[] = [
     title: 'Morning Weave',
     theme: 'monochrome',
     image: '/images/works/morning-weave.jpg',
-    variants: [],
+    variants: [], // real artwork, not yet in FinerWorks virtual inventory
+    notYetOrderable: true,
   },
   {
     id: 'art-20',
@@ -318,7 +261,8 @@ export const ARTWORKS: Artwork[] = [
     title: 'First Marks',
     theme: 'monochrome',
     image: '/images/works/first-marks.jpg',
-    variants: [],
+    variants: [], // real artwork, not yet in FinerWorks virtual inventory
+    notYetOrderable: true,
   },
   {
     id: 'art-21',
@@ -326,6 +270,952 @@ export const ARTWORKS: Artwork[] = [
     title: 'Side by Side',
     theme: 'monochrome',
     image: '/images/works/side-by-side.jpg',
-    variants: [],
+    variants: [], // real artwork, not yet in FinerWorks virtual inventory
+    notYetOrderable: true,
+  },
+  {
+    id: 'art-22',
+    slug: 'the-ravenel',
+    title: "The Ravenel",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/50c54815-4bf7-4f75-b6a7-bad8e7277437/preview.jpg",
+    variants: [
+      {
+        id: 'var-22a',
+        medium: 'acrylic',
+        sizeId: '20x16',
+        matId: 'none',
+        sku: 'AP76672P706251',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 140,
+        retailPrice: 140,
+      },
+    ],
+  },
+  {
+    id: 'art-23',
+    slug: 'still-flowers',
+    title: "Still Flowers",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://inventory.finerworks.com/e4473aae-0a52-4b20-b496-e8580694d7e3/t173828034470937177__there-are-many-flowers-that-are-painting-with-gold-generative-ai_958108-21497_Original/preview/t173828034470937177__there-are-many-flowers-that-are-painting-with-gold-generative-ai_958108-21497_Original.JPG",
+    variants: [
+      {
+        id: 'var-23a',
+        medium: 'paper',
+        sizeId: '16x20',
+        matId: 'none',
+        sku: 'AP76672P543999',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 169,
+        retailPrice: 169,
+      },
+      {
+        id: 'var-23b',
+        medium: 'paper',
+        sizeId: '11x14',
+        matId: 'none',
+        sku: 'AP76672P544005',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 120,
+        retailPrice: 120,
+      },
+      {
+        id: 'var-23c',
+        medium: 'paper',
+        sizeId: '16x16',
+        matId: 'none',
+        sku: 'AP76672P544008',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 268.62,
+        retailPrice: 268.62,
+      },
+      {
+        id: 'var-23d',
+        medium: 'paper',
+        sizeId: '20x24',
+        matId: 'none',
+        sku: 'AP76672P544011',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 224,
+        retailPrice: 224,
+      },
+      {
+        id: 'var-23e',
+        medium: 'canvas',
+        sizeId: '11x14',
+        matId: 'none',
+        sku: 'AP76672P544015',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 82,
+        retailPrice: 82,
+      },
+      {
+        id: 'var-23f',
+        medium: 'canvas',
+        sizeId: '16x20',
+        matId: 'none',
+        sku: 'AP76672P544016',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 215,
+        retailPrice: 215,
+      },
+    ],
+  },
+  {
+    id: 'art-24',
+    slug: 'rusted-tide',
+    title: "Rusted Tide",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://inventory.finerworks.com/e4473aae-0a52-4b20-b496-e8580694d7e3/r172098382119527749__real_thingy_abstract/preview/r172098382119527749__real_thingy_abstract.JPG",
+    variants: [
+      {
+        id: 'var-24a',
+        medium: 'paper',
+        sizeId: '20x16',
+        matId: 'none',
+        sku: 'AP76672P497869',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 215,
+        retailPrice: 215,
+      },
+      {
+        id: 'var-24b',
+        medium: 'metal',
+        sizeId: '20x16',
+        matId: 'none',
+        sku: 'AP76672P497870',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 146.25,
+        retailPrice: 146.25,
+      },
+      {
+        id: 'var-24c',
+        medium: 'paper',
+        sizeId: '14x11',
+        matId: 'none',
+        sku: 'AP76672P497871',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 143,
+        retailPrice: 143,
+      },
+      {
+        id: 'var-24d',
+        medium: 'acrylic',
+        sizeId: '20x16',
+        matId: 'none',
+        sku: 'AP76672P497872',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 140,
+        retailPrice: 140,
+      },
+      {
+        id: 'var-24e',
+        medium: 'canvas',
+        sizeId: '19x13',
+        matId: 'none',
+        sku: 'AP76672P497873',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 40,
+        retailPrice: 40,
+      },
+      {
+        id: 'var-24f',
+        medium: 'canvas',
+        sizeId: '30x20',
+        matId: 'none',
+        sku: 'AP76672P497874',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 97.5,
+        retailPrice: 97.5,
+      },
+      {
+        id: 'var-24g',
+        medium: 'canvas',
+        sizeId: '36x24',
+        matId: 'none',
+        sku: 'AP76672P497875',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 140,
+        retailPrice: 140,
+      },
+      {
+        id: 'var-24h',
+        medium: 'canvas',
+        sizeId: '32x26',
+        matId: 'none',
+        sku: 'AP76672P497878',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 207.5,
+        retailPrice: 207.5,
+      },
+      {
+        id: 'var-24i',
+        medium: 'acrylic',
+        sizeId: '20x16',
+        matId: 'none',
+        sku: 'AP76672P497879',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 140,
+        retailPrice: 140,
+      },
+    ],
+  },
+  {
+    id: 'art-25',
+    slug: 'gilded-blooms',
+    title: "Gilded Blooms",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://inventory.finerworks.com/e4473aae-0a52-4b20-b496-e8580694d7e3/p173828030467155179__painting-flowers-black-background-generative-ai_902639-74_Original/preview/p173828030467155179__painting-flowers-black-background-generative-ai_902639-74_Original.JPG",
+    variants: [
+      {
+        id: 'var-25a',
+        medium: 'acrylic',
+        sizeId: '20x30',
+        matId: 'none',
+        sku: 'AP76672P544118',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 262.5,
+        retailPrice: 262.5,
+      },
+    ],
+  },
+  {
+    id: 'art-26',
+    slug: 'cubanist',
+    title: "Cubanist",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/7c96d824-5226-4167-9a96-59a58b86854c/preview.png",
+    variants: [
+      {
+        id: 'var-26a',
+        medium: 'acrylic',
+        sizeId: '16x20',
+        matId: 'none',
+        sku: 'AP76672P706206',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 140,
+        retailPrice: 140,
+      },
+    ],
+  },
+  {
+    id: 'art-27',
+    slug: 'lion-heart',
+    title: "Lion Heart",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/8f40d1e0-6549-4567-9ff3-8edbe7949aea/preview.jpg",
+    variants: [
+      {
+        id: 'var-27a',
+        medium: 'acrylic',
+        sizeId: '12x16',
+        matId: 'none',
+        sku: 'AP76672P706250',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 83.75,
+        retailPrice: 83.75,
+      },
+    ],
+  },
+  {
+    id: 'art-28',
+    slug: 'the-stakes-are-high',
+    title: "The Stakes Are High",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://inventory.finerworks.com/e4473aae-0a52-4b20-b496-e8580694d7e3/I173486427937243450__IMG_3693/preview/I173486427937243450__IMG_3693.jpeg",
+    variants: [
+      {
+        id: 'var-28a',
+        medium: 'paper',
+        sizeId: '18x26',
+        matId: 'none',
+        sku: 'AP76672P533667',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 63.75,
+        retailPrice: 63.75,
+      },
+    ],
+  },
+  {
+    id: 'art-29',
+    slug: 'done-at-work',
+    title: "Done At Work",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://inventory.finerworks.com/e4473aae-0a52-4b20-b496-e8580694d7e3/I173486427937291967__IMG_2904_Copy/preview/I173486427937291967__IMG_2904_Copy.jpeg",
+    variants: [
+      {
+        id: 'var-29a',
+        medium: 'paper',
+        sizeId: '12x16',
+        matId: 'none',
+        sku: 'AP76672P533662',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 26.25,
+        retailPrice: 26.25,
+      },
+    ],
+  },
+  {
+    id: 'art-30',
+    slug: 'abstract-figures',
+    title: "Abstract Figures",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/89bcbfdb-ae5d-4b2e-9b20-baf9a6bb44e3/preview.jpg",
+    variants: [
+      {
+        id: 'var-30a',
+        medium: 'canvas',
+        sizeId: '16x20',
+        matId: 'none',
+        sku: 'AP76672P706249',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 80,
+        retailPrice: 80,
+      },
+    ],
+  },
+  {
+    id: 'art-31',
+    slug: 'we-ready',
+    title: "We ready",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/9e158299-b8cb-4e60-a828-7a5fff6c81df/preview.png",
+    variants: [
+      {
+        id: 'var-31a',
+        medium: 'paper',
+        sizeId: '18x26',
+        matId: 'none',
+        sku: 'AP76672P706393',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 202,
+        retailPrice: 202,
+      },
+      {
+        id: 'var-31b',
+        medium: 'canvas',
+        sizeId: '13x19',
+        matId: 'none',
+        sku: 'AP76672P706204',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 132.25,
+        retailPrice: 132.25,
+      },
+    ],
+  },
+  {
+    id: 'art-32',
+    slug: 'img-0522',
+    title: "IMG_0522",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/8c10cc22-b9f9-4b8f-b8c0-f06839443faa/preview.jpg",
+    variants: [
+      {
+        id: 'var-32a',
+        medium: 'paper',
+        sizeId: '12x16',
+        matId: 'none',
+        sku: 'AP76672P706394',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 195,
+        retailPrice: 195,
+      },
+    ],
+  },
+  {
+    id: 'art-33',
+    slug: 'fran',
+    title: "Fran",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/607be2a9-6d12-4105-8f7a-c0627ff476ab/preview.jpg",
+    variants: [
+      {
+        id: 'var-33a',
+        medium: 'acrylic',
+        sizeId: '12x16',
+        matId: 'none',
+        sku: 'AP76672P706320',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 83.75,
+        retailPrice: 83.75,
+      },
+    ],
+  },
+  {
+    id: 'art-34',
+    slug: 'kathy-dramatic',
+    title: "Kathy",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/70b36370-f16a-45bc-a9a1-daf2212365e2/preview.jpg",
+    variants: [
+      {
+        id: 'var-34a',
+        medium: 'acrylic',
+        sizeId: '20x28',
+        matId: 'none',
+        sku: 'AP76672P706193',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 245,
+        retailPrice: 245,
+      },
+    ],
+  },
+  {
+    id: 'art-35',
+    slug: 'cubanist-style',
+    title: "Cubanist style",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/41cee8bf-4e5e-4680-bbd3-00e5477348dc/preview.jpg",
+    variants: [
+      {
+        id: 'var-35a',
+        medium: 'canvas',
+        sizeId: '18x26',
+        matId: 'none',
+        sku: 'AP76672P497876',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 683,
+        retailPrice: 683,
+      },
+      {
+        id: 'var-35b',
+        medium: 'acrylic',
+        sizeId: '18x26',
+        matId: 'none',
+        sku: 'AP76672P706362',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 203.75,
+        retailPrice: 203.75,
+      },
+    ],
+  },
+  {
+    id: 'art-36',
+    slug: 'flower',
+    title: "Flower",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://s3.amazonaws.com/imagestoprint.yakmonkey.com/e4473aae-0a52-4b20-b496-e8580694d7e3/f177602098848154567__flower_from_unsplash_1/preview/f177602098848154567__flower_from_unsplash_1.jpeg",
+    variants: [
+      {
+        id: 'var-36a',
+        medium: 'acrylic',
+        sizeId: '12x16',
+        matId: 'none',
+        sku: 'AP76672P706246',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 83.75,
+        retailPrice: 83.75,
+      },
+    ],
+  },
+  {
+    id: 'art-37',
+    slug: 'flowers',
+    title: "Flowers",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/a7571655-b818-466f-84cd-d04e071ba8c5/preview.jpg",
+    variants: [
+      {
+        id: 'var-37a',
+        medium: 'metal',
+        sizeId: '12x16',
+        matId: 'none',
+        sku: 'AP76672P706254',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 96.25,
+        retailPrice: 96.25,
+      },
+    ],
+  },
+  {
+    id: 'art-38',
+    slug: 'first-find',
+    title: "First Find",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/115cef0e-ad6c-48f2-885c-8f542046792d/preview.jpg",
+    variants: [
+      {
+        id: 'var-38a',
+        medium: 'acrylic',
+        sizeId: '20x16',
+        matId: 'none',
+        sku: 'AP76672P706257',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 98.75,
+        retailPrice: 98.75,
+      },
+      {
+        id: 'var-38b',
+        medium: 'acrylic',
+        sizeId: '27x20',
+        matId: 'none',
+        sku: 'AP76672P706315',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 189,
+        retailPrice: 189,
+      },
+      {
+        id: 'var-38c',
+        medium: 'acrylic',
+        sizeId: '20x16',
+        matId: 'none',
+        sku: 'AP76672P533668',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 112,
+        retailPrice: 112,
+      },
+    ],
+  },
+  {
+    id: 'art-39',
+    slug: 'abstract-painting',
+    title: "Abstract Painting",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://inventory.finerworks.com/e4473aae-0a52-4b20-b496-e8580694d7e3/f172098606637225998__fantasy_thingy/preview/f172098606637225998__fantasy_thingy.JPG",
+    variants: [
+      {
+        id: 'var-39a',
+        medium: 'acrylic',
+        sizeId: '16x20',
+        matId: 'none',
+        sku: 'AP76672P497880',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 140,
+        retailPrice: 140,
+      },
+    ],
+  },
+  {
+    id: 'art-40',
+    slug: 'auntie',
+    title: "Auntie",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://inventory.finerworks.com/e4473aae-0a52-4b20-b496-e8580694d7e3/F173486427937203503__F32C881A-12C6-4888-B24C-1D344EF5D681/preview/F173486427937203503__F32C881A-12C6-4888-B24C-1D344EF5D681.jpeg",
+    variants: [
+      {
+        id: 'var-40a',
+        medium: 'paper',
+        sizeId: '11x14',
+        matId: 'none',
+        sku: 'AP76672P533643',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 16,
+        retailPrice: 16,
+      },
+      {
+        id: 'var-40b',
+        medium: 'paper',
+        sizeId: '12x16',
+        matId: 'none',
+        sku: 'AP76672P533665',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 21,
+        retailPrice: 21,
+      },
+    ],
+  },
+  {
+    id: 'art-41',
+    slug: 'claudia',
+    title: "Claudia",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/a2e92bb7-2221-49c9-808a-0d8b4439961d/preview.jpg",
+    variants: [
+      {
+        id: 'var-41a',
+        medium: 'acrylic',
+        sizeId: '20x16',
+        matId: 'none',
+        sku: 'AP76672P706247',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 140,
+        retailPrice: 140,
+      },
+    ],
+  },
+  {
+    id: 'art-42',
+    slug: 'african-cemetery',
+    title: "African Cemetery",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/e0b19712-e19e-4413-aa2f-42bde12860e4/preview.jpg",
+    variants: [
+      {
+        id: 'var-42a',
+        medium: 'acrylic',
+        sizeId: '36x24',
+        matId: 'none',
+        sku: 'AP76672P706398',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 377.5,
+        retailPrice: 377.5,
+      },
+    ],
+  },
+  {
+    id: 'art-43',
+    slug: 'horse-barn-at-the-landing',
+    title: "horse barn at the Landing",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/c361cc00-7ae8-400c-bccb-9d28bee6de59/preview.jpg",
+    variants: [
+      {
+        id: 'var-43a',
+        medium: 'acrylic',
+        sizeId: '24x18',
+        matId: 'none',
+        sku: 'AP76672P706399',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 188.75,
+        retailPrice: 188.75,
+      },
+    ],
+  },
+  {
+    id: 'art-44',
+    slug: 'brads52',
+    title: "Brads52",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/72488114-6204-4e78-8a89-1670a317f872/preview.jpg",
+    variants: [
+      {
+        id: 'var-44a',
+        medium: 'acrylic',
+        sizeId: '20x16',
+        matId: 'none',
+        sku: 'AP76672P706214',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 140,
+        retailPrice: 140,
+      },
+    ],
+  },
+  {
+    id: 'art-45',
+    slug: 'water-front-park',
+    title: "Water front park",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/f9ac36ca-d355-4a74-bc78-24d28b9194b2/preview.jpg",
+    variants: [
+      {
+        id: 'var-45a',
+        medium: 'acrylic',
+        sizeId: '24x18',
+        matId: 'none',
+        sku: 'AP76672P706400',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 188.75,
+        retailPrice: 188.75,
+      },
+    ],
+  },
+  {
+    id: 'art-46',
+    slug: 'impasto-style',
+    title: "Impasto style",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/c23bcb89-c80c-4184-942b-a80c215a981a/preview.png",
+    variants: [
+      {
+        id: 'var-46a',
+        medium: 'acrylic',
+        sizeId: '27x33',
+        matId: 'none',
+        sku: 'AP76672P706222',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 388.75,
+        retailPrice: 388.75,
+      },
+      {
+        id: 'var-46b',
+        medium: 'acrylic',
+        sizeId: '20x24',
+        matId: 'none',
+        sku: 'AP76672P706322',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 210,
+        retailPrice: 210,
+      },
+    ],
+  },
+  {
+    id: 'art-47',
+    slug: 'dad-and-son',
+    title: "Dad And Son",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/715f618b-b91d-4ee7-863a-3f025f829388/preview.png",
+    variants: [
+      {
+        id: 'var-47a',
+        medium: 'acrylic',
+        sizeId: '16x24',
+        matId: 'none',
+        sku: 'AP76672P706217',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 167.5,
+        retailPrice: 167.5,
+      },
+    ],
+  },
+  {
+    id: 'art-48',
+    slug: 'beachfront',
+    title: "Beachfront",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/295e7792-a60d-4dad-bf9d-fdf2ce2653a8/preview.png",
+    variants: [
+      {
+        id: 'var-48a',
+        medium: 'acrylic',
+        sizeId: '20x16',
+        matId: 'none',
+        sku: 'AP76672P706221',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 140,
+        retailPrice: 140,
+      },
+    ],
+  },
+  {
+    id: 'art-49',
+    slug: 'cherry-painting',
+    title: "Cherry Painting",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/119589c2-cd19-4453-a2fd-dec098ad988b/preview.jpg",
+    variants: [
+      {
+        id: 'var-49a',
+        medium: 'canvas',
+        sizeId: '9x12',
+        matId: 'none',
+        sku: 'AP76672P706248',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 26.25,
+        retailPrice: 26.25,
+      },
+    ],
+  },
+  {
+    id: 'art-50',
+    slug: 'drum-major',
+    title: "Drum Major",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/5eec1735-255b-4ece-88c9-ea4f085c6447/preview.jpg",
+    variants: [
+      {
+        id: 'var-50a',
+        medium: 'acrylic',
+        sizeId: '26x32',
+        matId: 'none',
+        sku: 'AP76672P706264',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 363.75,
+        retailPrice: 363.75,
+      },
+    ],
+  },
+  {
+    id: 'art-51',
+    slug: 'i-like-polo',
+    title: "I like polo",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://inventory.finerworks.com/e4473aae-0a52-4b20-b496-e8580694d7e3/173486427937293453__88CDE8B3-FC85-4D10-8AAD-47AB5551C473/preview/173486427937293453__88CDE8B3-FC85-4D10-8AAD-47AB5551C473.jpeg",
+    variants: [
+      {
+        id: 'var-51a',
+        medium: 'paper',
+        sizeId: '11x14',
+        matId: 'none',
+        sku: 'AP76672P533663',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 121,
+        retailPrice: 121,
+      },
+    ],
+  },
+  {
+    id: 'art-52',
+    slug: 'creek-at-the-landing',
+    title: "Creek at the Landing",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/3811ca1d-f9b8-4e66-8262-bbc67a2c74ee/preview.jpg",
+    variants: [
+      {
+        id: 'var-52a',
+        medium: 'acrylic',
+        sizeId: '24x18',
+        matId: 'none',
+        sku: 'AP76672P706396',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 188.75,
+        retailPrice: 188.75,
+      },
+    ],
+  },
+  {
+    id: 'art-53',
+    slug: 'by-a-nose1',
+    title: "By A Nose1",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://inventory.finerworks.com/e4473aae-0a52-4b20-b496-e8580694d7e3/173486427937240997__62B75EA0-901B-42E7-B24B-3B7656B96717/preview/173486427937240997__62B75EA0-901B-42E7-B24B-3B7656B96717.jpeg",
+    variants: [
+      {
+        id: 'var-53a',
+        medium: 'acrylic',
+        sizeId: '26x44',
+        matId: 'none',
+        sku: 'AP76672P533664',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 500,
+        retailPrice: 500,
+      },
+    ],
+  },
+  {
+    id: 'art-54',
+    slug: 'radiance',
+    title: "Radiance",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://inventory.finerworks.com/e4473aae-0a52-4b20-b496-e8580694d7e3/173486427937227761__2A33CED1-A96E-4267-947B-D374332D15C7/preview/173486427937227761__2A33CED1-A96E-4267-947B-D374332D15C7.jpeg",
+    variants: [
+      {
+        id: 'var-54a',
+        medium: 'paper',
+        sizeId: '14x18',
+        matId: 'none',
+        sku: 'AP76672P533661',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 27,
+        retailPrice: 27,
+      },
+      {
+        id: 'var-54b',
+        medium: 'paper',
+        sizeId: '11x14',
+        matId: 'none',
+        sku: 'AP76672P533639',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 16,
+        retailPrice: 16,
+      },
+    ],
+  },
+  {
+    id: 'art-55',
+    slug: 'kathy-posing',
+    title: "Kathy (Posing)",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://s3.amazonaws.com/imagestoprint.yakmonkey.com/e4473aae-0a52-4b20-b496-e8580694d7e3/179581205054720126__0516/preview/179581205054720126__0516.jpeg",
+    variants: [
+      {
+        id: 'var-55a',
+        medium: 'acrylic',
+        sizeId: '20x20',
+        matId: 'none',
+        sku: 'AP76672P706318',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 175,
+        retailPrice: 175,
+      },
+    ],
+  },
+  {
+    id: 'art-56',
+    slug: 'lovers',
+    title: "Lovers",
+    // Theme not yet tagged by Brad — defaulted; please correct.
+    theme: 'impasto',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://s3.amazonaws.com/imagestoprint.yakmonkey.com/e4473aae-0a52-4b20-b496-e8580694d7e3/179581151546079952__0505/preview/179581151546079952__0505.jpeg",
+    variants: [
+      {
+        id: 'var-56a',
+        medium: 'acrylic',
+        sizeId: '24x30',
+        matId: 'none',
+        sku: 'AP76672P706319',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 252,
+        retailPrice: 252,
+      },
+      {
+        id: 'var-56b',
+        medium: 'paper',
+        sizeId: '20x24',
+        matId: 'none',
+        sku: 'AP76672P706392',
+        // FinerWorks total_price is the only verified figure — no markup invented.
+        wholesalePrice: 211,
+        retailPrice: 211,
+      },
+    ],
   },
 ];
