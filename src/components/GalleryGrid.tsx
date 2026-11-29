@@ -48,7 +48,9 @@ export default function GalleryGrid({ artworks }: GalleryGridProps) {
             autoPlay
             loop
             muted
-            controls
+            // No controls on purpose: this is a silent, looping ambient clip.
+            // Leaving native controls in would let a visitor click the
+            // volume icon and unmute it — "no sound, ever" per Brad.
             playsInline
             disablePictureInPicture
           />
