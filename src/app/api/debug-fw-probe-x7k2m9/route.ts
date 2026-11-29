@@ -36,15 +36,39 @@ export async function GET() {
     return { status: res.status, body: parsed };
   }
 
-  // Test 1: a real, known Virtual Inventory SKU (sanity check creds + shape,
-  // and — hopefully — surface the item's own underlying "product_code" in
-  // the response, which is a real example we can learn the format from
-  // instead of guessing at FinerWorks' code syntax blind).
-  const knownSkuTest = await call('/v3/get_product_details', [
+  // Prior call (qty:1, single-item array) hit a NullReferenceException deep
+  // in FinerWorks' own OrderController — credentials clearly worked (it got
+  // past auth into real order-pricing code), but something about the shape
+  // triggered a server bug or an edge case. Try variations.
+  const qty1 = await call('/v3/get_product_details', [
     { product_order_po: null, product_qty: 1, product_sku: 'AP76672P706580' },
   ]);
+  const qty3 = await call('/v3/get_product_details', [
+    { product_order_po: null, product_qty: 3, product_sku: 'AP76672P706580' },
+  ]);
+  const twoItems = await call('/v3/get_product_details', [
+    { product_order_po: null, product_qty: 1, product_sku: 'AP76672P706580' },
+    { product_order_po: null, product_qty: 1, product_sku: 'AP76672P706581' },
+  ]);
+  const withAccountKey = await call('/v3/get_product_details', [
+    { product_order_po: null, product_qty: 1, product_sku: 'AP76672P706580', account_key: null },
+  ]);
 
-  const listPrintablesTest = await call('/v3/list_printables', { ids: [] });
+  // list_printables: try credentials in the body too, in case this endpoint
+  // doesn't read the header form.
+  const listPrintablesHeaderOnly = await call('/v3/list_printables', { ids: [] });
+  const listPrintablesWithBodyCreds = await call('/v3/list_printables', {
+    ids: [],
+    web_api_key: webApiKey,
+    app_key: appKey,
+  });
 
-  return NextResponse.json({ knownSkuTest, listPrintablesTest });
+  return NextResponse.json({
+    qty1,
+    qty3,
+    twoItems,
+    withAccountKey,
+    listPrintablesHeaderOnly,
+    listPrintablesWithBodyCreds,
+  });
 }
