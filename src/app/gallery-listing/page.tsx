@@ -28,10 +28,10 @@ const SECTIONS: {
     title: 'Contests',
     description: 'Open and upcoming art competitions.',
     media: { kind: 'image', src: '/images/gallery-listing/pet-portraits-booth.jpg', alt: 'Colorful pet-portrait paintings at a Spoleto Festival booth' },
-    // Brad's own pick, meant to double as a "what's coming up" pointer that
-    // can drive some traffic — it's a general local-events aggregator, not a
-    // curated art-contest feed, so treat it as a rough jumping-off point.
-    link: { href: 'https://allevents.in/charleston/art', label: 'See what’s coming up in Charleston' },
+    // Swapped out the allevents.in link per Brad — it was mostly bars/
+    // restaurants, not art. Gallery by SEWE (Southeastern Wildlife
+    // Exposition) is Charleston's actual art-event tie-in.
+    link: { href: 'https://www.sewe.com', label: 'See Gallery by SEWE in Charleston' },
   },
   {
     title: 'Workshops',
