@@ -1111,7 +1111,9 @@ export const ARTWORKS: Artwork[] = [
   {
     id: 'art-58',
     slug: 'acrylic-prints-706578',
-    title: "Acrylic Prints",
+    // Matched by visually comparing this image against Brad's FinerWorks asset
+    // library entry "Two dolls 2" (white head wrap, basket, yellow background).
+    title: "Two Dolls 2",
     theme: 'impasto',
     image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-dc41daa8-cd8a-485e-91ef-5597ad164ddc.png",
     variants: [
@@ -1129,7 +1131,9 @@ export const ARTWORKS: Artwork[] = [
   {
     id: 'art-59',
     slug: 'acrylic-prints-706579',
-    title: "Acrylic Prints",
+    // Matched by visually comparing this image against Brad's FinerWorks asset
+    // library entry "Two Dolls 1" (orange head wrap, basket, grey background).
+    title: "Two Dolls 1",
     theme: 'impasto',
     image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-5fb653df-4e0f-4d49-a4c0-192803f0cb34.png",
     variants: [
@@ -1147,7 +1151,11 @@ export const ARTWORKS: Artwork[] = [
   {
     id: 'art-60',
     slug: 'acrylic-prints-706580',
-    title: "Acrylic Prints",
+    // Visually matches the existing "Red Sea Dance" entry (art-1) exactly —
+    // same dancer, pose, and palette. Brad: this looks like a duplicate of
+    // art-1 that now has a real FinerWorks SKU/price attached to it — flagging
+    // rather than merging them since that'd change what shows on the shop page.
+    title: "Red Sea Dance",
     theme: 'impasto',
     image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-4c5d919c-750b-4cfa-b413-61d9930844c2.png",
     variants: [
@@ -1237,7 +1245,10 @@ export const ARTWORKS: Artwork[] = [
   {
     id: 'art-65',
     slug: 'acrylic-prints-706588',
-    title: "Acrylic Prints",
+    // Confirmed pixel-identical to the existing "Charleston Cobblestone Alley"
+    // entry (art-5) — same street, same storefront signage. Same note as
+    // art-60: looks like a FinerWorks duplicate of an already-named piece.
+    title: "Charleston Cobblestone Alley",
     theme: 'impasto',
     image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-82d2fce9-7cd0-4dd7-affe-4f9a2c44afd4.png",
     variants: [
