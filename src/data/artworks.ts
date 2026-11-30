@@ -697,6 +697,20 @@ export const ARTWORKS: Artwork[] = [
         wholesalePrice: 112,
         retailPrice: 112,
       },
+      {
+        // Merged in from the old broken "art-57" duplicate entry — same price,
+        // same size/format (11x14 Framed Giclee), and Brad's own FinerWorks
+        // grid shows this SKU's thumbnail as the same piece. That old entry's
+        // image link was dead (404) and its title was a leftover placeholder,
+        // so it's removed below rather than kept as a second broken listing.
+        id: 'var-38d',
+        medium: 'paper',
+        sizeId: '11x14',
+        matId: 'none',
+        sku: 'AP76672P533670',
+        wholesalePrice: 172.5,
+        retailPrice: 172.5,
+      },
     ],
   },
   {
@@ -1090,24 +1104,6 @@ export const ARTWORKS: Artwork[] = [
   // inventory just now and don't have a local file or a real title yet.
   // Title shown is exactly what FinerWorks has on file (its product-type
   // name), not invented. Theme defaulted to 'impasto' pending Brad's tag.
-  {
-    id: 'art-57',
-    slug: 'acrylic-prints-533670',
-    title: "Title",
-    theme: 'impasto',
-    image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-0956b107-d10c-433e-bdee-d47149c64f22.png",
-    variants: [
-      {
-        id: 'var-57a',
-        medium: 'paper',
-        sizeId: '11x14',
-        matId: 'none',
-        sku: 'AP76672P533670',
-        wholesalePrice: 172.5,
-        retailPrice: 172.5,
-      },
-    ],
-  },
   {
     id: 'art-58',
     slug: 'acrylic-prints-706578',
