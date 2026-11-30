@@ -9,40 +9,49 @@ type SectionMedia =
   | { kind: 'image'; src: string; alt: string }
   | { kind: 'video'; src: string; poster: string; alt: string };
 
-// Temporary placeholder media from Brad's own show photos/video, standing in
-// until live entries/contests/exhibitions are wired up for real. Swap each
-// `media` out (or add one for Entries, which doesn't have one yet) whenever
-// real content is ready.
-const SECTIONS: { title: string; description: string; media?: SectionMedia }[] = [
+// Temporary placeholder media — mostly from Spoleto Festival in Charleston
+// (one of the city's largest annual events) — standing in until real
+// entries/contests/exhibitions content is wired up. Swap each `media` out
+// whenever real content is ready.
+const SECTIONS: {
+  title: string;
+  description: string;
+  media?: SectionMedia;
+  link?: { href: string; label: string };
+}[] = [
   {
     title: 'Entries',
     description: 'Submit your work for review and inclusion.',
-    // No placeholder photo for this one yet — Brad hasn't sent one.
+    media: { kind: 'image', src: '/images/gallery-listing/heron-marsh-tent.jpg', alt: 'Heron and marsh-sunset paintings at a Spoleto Festival artist booth' },
   },
   {
     title: 'Contests',
     description: 'Open and upcoming art competitions.',
-    media: { kind: 'image', src: '/images/gallery-listing/city-market.jpg', alt: 'Charleston City Market arcade' },
+    media: { kind: 'image', src: '/images/gallery-listing/pet-portraits-booth.jpg', alt: 'Colorful pet-portrait paintings at a Spoleto Festival booth' },
+    // Brad's own pick, meant to double as a "what's coming up" pointer that
+    // can drive some traffic — it's a general local-events aggregator, not a
+    // curated art-contest feed, so treat it as a rough jumping-off point.
+    link: { href: 'https://allevents.in/charleston/art', label: 'See what’s coming up in Charleston' },
   },
   {
     title: 'Workshops',
     description: 'Live and recorded sessions from working artists.',
-    media: {
-      kind: 'video',
-      src: '/videos/gallery-listing-workshops.mp4',
-      poster: '/images/gallery-listing/workshops-poster.jpg',
-      alt: 'Walking through artist booths at an outdoor art show',
-    },
+    media: { kind: 'image', src: '/images/gallery-listing/festival-booth-jazz.jpg', alt: "Brad's framed paintings on display at Spoleto Festival" },
   },
   {
     title: 'Exhibitions',
     description: 'Gallery shows and where to see work in person.',
-    media: { kind: 'image', src: '/images/gallery-listing/festival-booth-jazz.jpg', alt: "Brad's framed paintings on display at an outdoor art show" },
+    media: {
+      kind: 'video',
+      src: '/videos/spoleto-festival.mp4',
+      poster: '/images/gallery-listing/spoleto-poster.jpg',
+      alt: 'Spoleto Festival artist row in Charleston — full video, with sound',
+    },
   },
   {
     title: 'Global Connect',
     description: 'Find and connect with artists worldwide.',
-    media: { kind: 'image', src: '/images/gallery-listing/mary-hoffman-tent.jpg', alt: 'Fellow artist Mary Hoffman\'s booth at an outdoor art show' },
+    media: { kind: 'image', src: '/images/gallery-listing/mary-hoffman-tent.jpg', alt: 'Fellow artist Mary Hoffman\'s booth at Spoleto Festival' },
   },
 ];
 
@@ -74,13 +83,14 @@ export default function GalleryListingPage() {
                 </div>
               )}
               {section.media?.kind === 'video' && (
+                // Full-length real event footage, sound on — not an autoplay
+                // background loop, so it needs visible controls for the
+                // person to press play (and hear it).
                 <video
                   className="aspect-[4/3] w-full bg-neutral-900 object-cover"
                   src={section.media.src}
                   poster={section.media.poster}
-                  autoPlay
-                  muted
-                  loop
+                  controls
                   playsInline
                   aria-label={section.media.alt}
                 />
@@ -88,6 +98,16 @@ export default function GalleryListingPage() {
               <div className="p-6">
                 <h2 className="font-serif text-xl text-neutral-100">{section.title}</h2>
                 <p className="mt-2 text-sm text-neutral-500">{section.description}</p>
+                {section.link && (
+                  <a
+                    href={section.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-block text-sm text-amber-500 underline underline-offset-4 hover:text-amber-400"
+                  >
+                    {section.link.label}
+                  </a>
+                )}
                 <p className="mt-6 text-xs uppercase tracking-[0.15em] text-neutral-600">Coming Soon</p>
               </div>
             </div>
