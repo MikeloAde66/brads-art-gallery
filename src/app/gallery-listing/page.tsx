@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import SocialRow from '@/components/SocialRow';
+import LiveClock from '@/components/LiveClock';
 
 export const metadata: Metadata = {
   title: "Gallery Listing — Brad's Art Gallery",
@@ -112,6 +114,13 @@ export default function GalleryListingPage() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pb-16">
+        <SocialRow />
+        <div className="mt-4 flex justify-center">
+          <LiveClock />
         </div>
       </section>
     </main>
