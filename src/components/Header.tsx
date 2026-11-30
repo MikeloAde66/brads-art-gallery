@@ -1,18 +1,17 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, ShoppingBag } from 'lucide-react';
 import { useCartStore } from '@/store/useCartStore';
 import type { NavItem } from '@/lib/siteConfig';
 import CartDrawer from './CartDrawer';
 
-// All Products-menu entries point at /shop (Wall Art) for now — the other
-// sections aren't live yet, so every link should land on the page that
-// actually works, per Brad.
+// Original Works is a real, live page now — only Media/Rooms/Collections
+// still point at /shop because those sections aren't built yet.
 const DEFAULT_PRODUCTS_MENU: NavItem[] = [
   { label: 'Wall Art', href: '/shop', description: 'Canvas, framed, and paper prints' },
-  { label: 'Original Works', href: '/shop', description: 'One-of-a-kind paintings — collector pricing' },
+  { label: 'Original Works', href: '/originals', description: 'One-of-a-kind paintings — collector pricing' },
   { label: 'Media', href: '/shop', description: 'Charcoal, Acrylic, Liquid Lead, Oil' },
   { label: 'Rooms', href: '/shop', description: 'Room mockup previews' },
   { label: 'Collections', href: '/shop', description: 'Curated series like "New Earth"' },
@@ -27,6 +26,21 @@ export default function Header({ navConfig }: HeaderProps) {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isProductsOpen, setIsProductsOpen] = useState(false);
   const menuItems = navConfig && navConfig.length > 0 ? navConfig : DEFAULT_PRODUCTS_MENU;
+  const productsRef = useRef<HTMLDivElement>(null);
+
+  // Close on an outside click/tap — needed because clicking the button no
+  // longer toggles (see below), so this is what dismisses the menu for
+  // anyone not using mouse hover to leave it.
+  useEffect(() => {
+    if (!isProductsOpen) return;
+    function handleOutside(e: MouseEvent) {
+      if (productsRef.current && !productsRef.current.contains(e.target as Node)) {
+        setIsProductsOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, [isProductsOpen]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-neutral-800/80 bg-neutral-950/80 backdrop-blur-md">
@@ -51,13 +65,14 @@ export default function Header({ navConfig }: HeaderProps) {
           </Link>
 
           <div
+            ref={productsRef}
             className="relative"
             onMouseEnter={() => setIsProductsOpen(true)}
             onMouseLeave={() => setIsProductsOpen(false)}
           >
             <button
               type="button"
-              onClick={() => setIsProductsOpen((v) => !v)}
+              onClick={() => setIsProductsOpen(true)}
               aria-expanded={isProductsOpen}
               className="flex items-center gap-1 text-xs uppercase tracking-[0.15em] text-neutral-300 transition-colors hover:text-white"
             >

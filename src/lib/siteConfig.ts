@@ -84,12 +84,11 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     typewriterSpeedMs: 40,
     audioUrl: '',
   },
-  // All Products-menu entries point at /shop (Wall Art) for now — per Brad,
-  // the other sections (Originals, Media, Rooms, Collections) aren't live
-  // yet, so every link should land on the one page that actually works.
+  // Original Works is live now. Media/Rooms/Collections still point at
+  // /shop since those sections aren't built yet.
   nav: [
     { label: 'Wall Art', href: '/shop', description: 'Canvas, framed, and paper prints' },
-    { label: 'Original Works', href: '/shop', description: 'One-of-a-kind paintings — collector pricing' },
+    { label: 'Original Works', href: '/originals', description: 'One-of-a-kind paintings — collector pricing' },
     { label: 'Media', href: '/shop', description: 'Charcoal, Acrylic, Liquid Lead, Oil' },
     { label: 'Rooms', href: '/shop', description: 'Room mockup previews' },
     { label: 'Collections', href: '/shop', description: 'Curated series like "New Earth"' },
