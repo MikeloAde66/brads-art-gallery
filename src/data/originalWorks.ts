@@ -15,8 +15,13 @@ export interface OriginalWork {
   image: string;
   medium: string;
   dimensions: string;
-  /** All-in price in cents — the only price Stripe ever sees comes from here, never the client. */
-  priceCents: number;
+  /**
+   * All-in price in cents — the only price Stripe ever sees comes from here,
+   * never the client. `null` means pricing hasn't been set yet: the piece
+   * shows as "price available upon request" and purchase is disabled until
+   * a real number goes here.
+   */
+  priceCents: number | null;
   sold: boolean;
 }
 
@@ -28,7 +33,7 @@ export const ORIGINAL_WORKS: OriginalWork[] = [
     image: '/images/works/red-sea-dance.jpg',
     medium: 'Oil on canvas, original',
     dimensions: '24" x 36"',
-    priceCents: 1250000,
+    priceCents: null,
     sold: false,
   },
   {

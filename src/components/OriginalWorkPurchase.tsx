@@ -5,9 +5,11 @@ import { useState } from 'react';
 interface OriginalWorkPurchaseProps {
   workId: string;
   sold: boolean;
+  /** False when priceCents is still null in the catalog — pricing isn't set yet. */
+  hasPrice: boolean;
 }
 
-export default function OriginalWorkPurchase({ workId, sold }: OriginalWorkPurchaseProps) {
+export default function OriginalWorkPurchase({ workId, sold, hasPrice }: OriginalWorkPurchaseProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -37,6 +39,14 @@ export default function OriginalWorkPurchase({ workId, sold }: OriginalWorkPurch
     return (
       <span className="inline-block rounded-full border border-neutral-700 px-6 py-2.5 text-xs uppercase tracking-wide text-neutral-500">
         Sold
+      </span>
+    );
+  }
+
+  if (!hasPrice) {
+    return (
+      <span className="inline-block rounded-full border border-neutral-700 px-6 py-2.5 text-xs uppercase tracking-wide text-neutral-500">
+        Pricing coming soon
       </span>
     );
   }

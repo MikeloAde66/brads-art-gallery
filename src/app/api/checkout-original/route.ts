@@ -26,6 +26,9 @@ export async function POST(request: NextRequest) {
   if (work.sold) {
     return NextResponse.json({ error: 'This piece has already sold.' }, { status: 409 });
   }
+  if (work.priceCents == null) {
+    return NextResponse.json({ error: 'Pricing for this piece has not been set yet.' }, { status: 400 });
+  }
 
   const origin = request.headers.get('origin') ?? new URL(request.url).origin;
 
