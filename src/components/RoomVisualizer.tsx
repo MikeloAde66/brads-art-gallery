@@ -9,11 +9,18 @@ import {
 
 interface RoomVisualizerProps {
   artworkOptions: RoomArtworkOption[];
+  /** Preselects a piece — e.g. arriving from a product page's "Rooms" link.
+   *  Falls back to the first option if the slug isn't in artworkOptions. */
+  initialArtworkSlug?: string;
 }
 
-export default function RoomVisualizer({ artworkOptions }: RoomVisualizerProps) {
+export default function RoomVisualizer({ artworkOptions, initialArtworkSlug }: RoomVisualizerProps) {
   const [roomId, setRoomId] = useState(ROOM_BACKGROUNDS[0].id);
-  const [artworkSlug, setArtworkSlug] = useState(artworkOptions[0]?.slug ?? '');
+  const [artworkSlug, setArtworkSlug] = useState(
+    (initialArtworkSlug && artworkOptions.some((a) => a.slug === initialArtworkSlug)
+      ? initialArtworkSlug
+      : artworkOptions[0]?.slug) ?? ''
+  );
 
   const room = useMemo(
     () => ROOM_BACKGROUNDS.find((r) => r.id === roomId) ?? ROOM_BACKGROUNDS[0],
@@ -30,7 +37,16 @@ export default function RoomVisualizer({ artworkOptions }: RoomVisualizerProps) 
 
   return (
     <div className="mx-auto max-w-4xl">
-      <div className="relative aspect-[8/5] w-full overflow-hidden bg-neutral-900">
+      {/* The container's aspect ratio must match the room photo's own ratio
+          exactly (see the comment on RoomBackground.aspectRatio) — otherwise
+          object-fit crops a different amount at different screen widths and
+          the art drifts off the wall. object-contain is the second
+          safety net: even a 1px rounding difference just letterboxes instead
+          of cropping into the placed artwork. */}
+      <div
+        className="relative w-full overflow-hidden bg-neutral-900"
+        style={{ aspectRatio: room.aspectRatio }}
+      >
         {/* eslint-disable-next-line @next/next/no-img-element -- fully
             dynamic Cloudinary transformation URL built at render time, not a
             static local asset next/image can optimize */}
@@ -38,7 +54,7 @@ export default function RoomVisualizer({ artworkOptions }: RoomVisualizerProps) 
           key={previewUrl}
           src={previewUrl ?? undefined}
           alt={`${artwork.title} previewed in a ${room.label.toLowerCase()}`}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-contain"
         />
       </div>
 

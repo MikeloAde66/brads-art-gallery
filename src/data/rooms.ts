@@ -41,6 +41,19 @@ export interface RoomBackground {
   /** Cloudinary public_id under the `rooms/` folder. */
   cloudinaryPublicId: string;
   placement: RoomOverlayPlacement;
+  /**
+   * The room photo's own native width/height ratio (e.g. 2400x1350 → 1.7778).
+   * The preview container must be sized to exactly this ratio — not a fixed
+   * ratio shared across rooms — or the browser crops the delivered image
+   * differently at different screen widths and the art drifts off the wall.
+   * This is exactly what went wrong before: a shared `aspect-[8/5]` box with
+   * `object-cover` looked fine in one narrow test and badly wrong at a wide
+   * desktop width, because object-cover crops however much is needed to fill
+   * a container whose ratio doesn't match the image's — and how much that is
+   * changes with viewport width. Keeping the container's ratio equal to the
+   * image's ratio means there is never anything to crop, at any width.
+   */
+  aspectRatio: number;
 }
 
 export const ROOM_BACKGROUNDS: RoomBackground[] = [
@@ -49,45 +62,39 @@ export const ROOM_BACKGROUNDS: RoomBackground[] = [
     label: 'Living Room',
     cloudinaryPublicId: 'rooms/room-living-room-2',
     placement: { width: 300, offsetX: -60, offsetY: -260 },
+    aspectRatio: 2400 / 1350,
   },
   {
     id: 'loft-wall',
     label: 'Loft Wall',
     cloudinaryPublicId: 'rooms/room-bedroom-1',
     placement: { width: 380, offsetX: -260, offsetY: 80 },
+    aspectRatio: 2400 / 3600,
   },
   {
     id: 'home-office',
     label: 'Home Office',
     cloudinaryPublicId: 'rooms/room-office-2',
     placement: { width: 340, offsetX: 0, offsetY: -280 },
+    aspectRatio: 2400 / 1600,
   },
 ];
 
-/** Artworks available in the Rooms preview, keyed by the same slug used in
- *  ARTWORKS / ORIGINAL_WORKS, mapped to their Cloudinary public_id under the
- *  `artworks/` folder. Only pieces with a real local image are included —
- *  the FinerWorks-hotlinked placeholder entries are left out on purpose. */
+/**
+ * Artworks available in the Rooms preview, keyed by the same slug used in
+ * ARTWORKS / ORIGINAL_WORKS, mapped to their Cloudinary public_id under the
+ * `artworks/` folder.
+ *
+ * Deliberately a short, curated list, not "every piece with a local image" —
+ * Brad asked for a few, picked by hand, rather than all of them dumped in.
+ * Tell me to swap any of these for a different piece.
+ */
 export const ROOM_ARTWORK_CLOUDINARY_IDS: Record<string, string> = {
   'red-sea-dance': 'artworks/red-sea-dance',
-  'pond-at-the-landing': 'artworks/pond-at-the-landing',
-  'charles-town-landing': 'artworks/charles-town-landing',
-  'charleston-cobblestone-alley': 'artworks/charleston-cobblestone-alley',
   'lowcountry-marsh': 'artworks/lowcountry-marsh',
-  'boat-harbor': 'artworks/boat-harbor',
-  'horse-carriage': 'artworks/horse-carriage',
-  'three-horses': 'artworks/three-horses',
-  'dune-path-view-1': 'artworks/dune-path-view-1',
-  'historic-cabin-meadow': 'artworks/historic-cabin-meadow',
-  'aerial-city-grid': 'artworks/aerial-city-grid',
+  'charleston-cobblestone-alley': 'artworks/charleston-cobblestone-alley',
   'basket-weaver': 'artworks/basket-weaver',
-  'bent-to-the-harvest': 'artworks/bent-to-the-harvest',
-  'breaking-the-surface': 'artworks/breaking-the-surface',
-  'through-the-rain': 'artworks/through-the-rain',
-  reverence: 'artworks/reverence',
-  'morning-weave': 'artworks/morning-weave',
-  'first-marks': 'artworks/first-marks',
-  'side-by-side': 'artworks/side-by-side',
+  'boat-harbor': 'artworks/boat-harbor',
 };
 
 export interface RoomArtworkOption {

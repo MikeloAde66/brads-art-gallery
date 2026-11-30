@@ -1,11 +1,13 @@
 'use client';
 
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Heart } from 'lucide-react';
+import Link from 'next/link';
+import { ChevronLeft, ChevronRight, Heart, Frame } from 'lucide-react';
 import type { Artwork, ArtworkVariant } from '@/data/artworks';
 import { FRAME_STYLES, MAT_OPTIONS, getSizePreset } from '@/data/printOptions';
 import { priceConfiguration } from '@/lib/pricing';
 import { useCartStore } from '@/store/useCartStore';
+import { ROOM_ARTWORK_CLOUDINARY_IDS } from '@/data/rooms';
 import PrintPreview from './PrintPreview';
 
 interface PrintConfiguratorProps {
@@ -127,9 +129,20 @@ export default function PrintConfigurator({ artwork, artistName, onPrev, onNext 
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
-          <button type="button" onClick={() => setSaved((s) => !s)} aria-label="Save to favorites">
-            <Heart className={`h-5 w-5 transition-colors ${saved ? 'fill-red-500 text-red-500' : 'text-neutral-500 hover:text-neutral-300'}`} />
-          </button>
+          <div className="flex items-center gap-3">
+            {ROOM_ARTWORK_CLOUDINARY_IDS[artwork.slug] && (
+              <Link
+                href={`/rooms?artwork=${artwork.slug}`}
+                className="flex items-center gap-1 rounded-full border border-neutral-700 px-3 py-1.5 text-[10px] uppercase tracking-wide text-neutral-300 transition-colors hover:border-neutral-500 hover:text-white"
+              >
+                <Frame className="h-3 w-3" />
+                Rooms
+              </Link>
+            )}
+            <button type="button" onClick={() => setSaved((s) => !s)} aria-label="Save to favorites">
+              <Heart className={`h-5 w-5 transition-colors ${saved ? 'fill-red-500 text-red-500' : 'text-neutral-500 hover:text-neutral-300'}`} />
+            </button>
+          </div>
         </div>
 
         <p className="mt-4 text-xs uppercase tracking-[0.15em] text-neutral-500">{artwork.theme}</p>

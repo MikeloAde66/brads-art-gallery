@@ -7,7 +7,15 @@ export const metadata: Metadata = {
   title: "Rooms — Brad's Art Gallery",
 };
 
-export default function RoomsPage() {
+interface RoomsPageProps {
+  // Lets a product page's small "Rooms" widget link straight to that piece
+  // already selected, e.g. /rooms?artwork=basket-weaver.
+  searchParams: Promise<{ artwork?: string }>;
+}
+
+export default async function RoomsPage({ searchParams }: RoomsPageProps) {
+  const { artwork: initialArtworkSlug } = await searchParams;
+
   const artworkOptions: RoomArtworkOption[] = ARTWORKS.filter(
     (a) => ROOM_ARTWORK_CLOUDINARY_IDS[a.slug]
   ).map((a) => ({
@@ -29,7 +37,7 @@ export default function RoomsPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-6 pb-24">
-        <RoomVisualizer artworkOptions={artworkOptions} />
+        <RoomVisualizer artworkOptions={artworkOptions} initialArtworkSlug={initialArtworkSlug} />
       </section>
     </main>
   );
