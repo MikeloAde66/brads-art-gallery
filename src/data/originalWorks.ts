@@ -38,11 +38,10 @@ export const ORIGINAL_WORKS: OriginalWork[] = [
     medium: 'Oil on canvas, original',
     dimensions: '16" x 20"',
     description:
-      'Inspired by a woman dancing on the shore of the Red Sea, this piece captures a single, ' +
-      'charged moment of movement — arms raised, a surrounding crowd caught mid-motion in loose, ' +
-      'expressive color. Painted in 2024, it reflects Brad’s idea of creating a "Red Sea moment" ' +
-      'in the present day.',
-    note: 'A previous piece from this body of work sold privately for more than $5,000 last Christmas.',
+      'A scripture-inspired piece, referencing the Hebrews’ crossing of the Red Sea in the ' +
+      'book of Exodus. The woman at the center is Moses’ wife, breaking into a holy dance of ' +
+      'celebration — free, after 400 years of oppression. The figures behind her move with her, ' +
+      'caught up in that same release.',
     priceCents: null,
     sold: false,
   },
