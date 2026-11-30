@@ -36,26 +36,6 @@ export const ORIGINAL_WORKS: OriginalWork[] = [
     priceCents: null,
     sold: false,
   },
-  {
-    id: 'orig-2',
-    slug: 'queenie-original',
-    title: 'Queenie',
-    image: '/images/works/queenie.jpg',
-    medium: 'Oil on canvas, original',
-    dimensions: '20" x 24"',
-    priceCents: 950000,
-    sold: false,
-  },
-  {
-    id: 'orig-3',
-    slug: 'trumpet-player-original',
-    title: 'Trumpet Player',
-    image: '/images/works/trumpet-player.jpg',
-    medium: 'Oil on canvas, original',
-    dimensions: '24" x 30"',
-    priceCents: 1495000,
-    sold: false,
-  },
 ];
 
 export function getOriginalWork(id: string): OriginalWork | undefined {
