@@ -15,6 +15,10 @@ export interface OriginalWork {
   image: string;
   medium: string;
   dimensions: string;
+  /** Optional story/description copy shown under the title on the Originals page. */
+  description?: string;
+  /** Optional short provenance line (prior sale, exhibition, etc.), shown below the description. */
+  note?: string;
   /**
    * All-in price in cents — the only price Stripe ever sees comes from here,
    * never the client. `null` means pricing hasn't been set yet: the piece
@@ -32,7 +36,13 @@ export const ORIGINAL_WORKS: OriginalWork[] = [
     title: 'Red Sea Dance',
     image: '/images/works/red-sea-dance.jpg',
     medium: 'Oil on canvas, original',
-    dimensions: '24" x 36"',
+    dimensions: '16" x 20"',
+    description:
+      'Inspired by a woman dancing on the shore of the Red Sea, this piece captures a single, ' +
+      'charged moment of movement — arms raised, a surrounding crowd caught mid-motion in loose, ' +
+      'expressive color. Painted in 2024, it reflects Brad’s idea of creating a "Red Sea moment" ' +
+      'in the present day.',
+    note: 'A previous piece from this body of work sold privately for more than $5,000 last Christmas.',
     priceCents: null,
     sold: false,
   },

@@ -29,6 +29,14 @@ export default function OriginalsPage() {
               <h2 className="font-serif text-2xl text-neutral-50 sm:text-3xl">{work.title}</h2>
               <p className="mt-2 text-sm text-neutral-400">{work.medium}</p>
               <p className="text-sm text-neutral-500">{work.dimensions}</p>
+              {work.description && (
+                <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-neutral-400 sm:text-base">
+                  {work.description}
+                </p>
+              )}
+              {work.note && (
+                <p className="mx-auto mt-3 max-w-xl text-xs italic text-neutral-500">{work.note}</p>
+              )}
               <p className="mt-6 font-serif text-2xl text-neutral-100">
                 {work.priceCents != null ? formatUsd(work.priceCents) : 'Price available upon request'}
               </p>

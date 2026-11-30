@@ -28,9 +28,8 @@ export default function Header({ navConfig }: HeaderProps) {
   const menuItems = navConfig && navConfig.length > 0 ? navConfig : DEFAULT_PRODUCTS_MENU;
   const productsRef = useRef<HTMLDivElement>(null);
 
-  // Close on an outside click/tap — needed because clicking the button no
-  // longer toggles (see below), so this is what dismisses the menu for
-  // anyone not using mouse hover to leave it.
+  // Close on an outside click/tap. This is the only way the menu closes
+  // now — see the note below on why hover was removed entirely.
   useEffect(() => {
     if (!isProductsOpen) return;
     function handleOutside(e: MouseEvent) {
@@ -64,15 +63,21 @@ export default function Header({ navConfig }: HeaderProps) {
             Gallery Listing
           </Link>
 
-          <div
-            ref={productsRef}
-            className="relative"
-            onMouseEnter={() => setIsProductsOpen(true)}
-            onMouseLeave={() => setIsProductsOpen(false)}
-          >
+          {/*
+            Click-only, deliberately no hover. The dropdown panel sits a
+            few pixels below the button (mt-3) — a `relative` parent's
+            hit-test box does not expand to cover an `absolute` child, so
+            hovering down from the button toward an item crosses a gap
+            that isn't "inside" the parent. That gap fired onMouseLeave
+            and unmounted the menu before the click could land on it,
+            which is exactly the "vanishes" bug Brad hit. Click-to-toggle
+            plus the outside-click handler above sidesteps the geometry
+            entirely.
+          */}
+          <div ref={productsRef} className="relative">
             <button
               type="button"
-              onClick={() => setIsProductsOpen(true)}
+              onClick={() => setIsProductsOpen((v) => !v)}
               aria-expanded={isProductsOpen}
               className="flex items-center gap-1 text-xs uppercase tracking-[0.15em] text-neutral-300 transition-colors hover:text-white"
             >
