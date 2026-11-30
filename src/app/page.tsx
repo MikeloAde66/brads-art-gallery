@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import ShopIntro from '@/components/ShopIntro';
 import HeroVideoReveal from '@/components/HeroVideoReveal';
+import SocialRow from '@/components/SocialRow';
+import LiveClock from '@/components/LiveClock';
 
 // Front door: full-bleed hero, with a single "enter" link through to the
 // Shop. HeroVideoReveal can play a video-then-image reveal, but no videoSrc
@@ -34,6 +36,13 @@ export default function HomePage() {
         <p className="absolute bottom-8 right-6 max-w-xs text-right font-serif text-lg italic text-violet-200 drop-shadow sm:bottom-12 sm:right-12 sm:text-xl">
           It only takes a second to imagine
         </p>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-16">
+        <SocialRow />
+        <div className="mt-4 flex justify-center">
+          <LiveClock />
+        </div>
       </section>
     </main>
   );
