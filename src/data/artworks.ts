@@ -1168,8 +1168,9 @@ export const ARTWORKS: Artwork[] = [
   },
   {
     id: 'art-61',
-    slug: 'acrylic-prints-706581',
-    title: "Acrylic Prints",
+    slug: 'old-church',
+    // Confirmed via Brad's FinerWorks asset library — Display Title "Old church".
+    title: "Old Church",
     theme: 'impasto',
     image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-c0444ea2-7cca-48e8-8342-f4d17bb8f7b6.png",
     variants: [
@@ -1186,8 +1187,9 @@ export const ARTWORKS: Artwork[] = [
   },
   {
     id: 'art-62',
-    slug: 'acrylic-prints-706582',
-    title: "Acrylic Prints",
+    slug: 'pineapple',
+    // Confirmed via Brad's FinerWorks asset library — Display Title "pineapple".
+    title: "Pineapple",
     theme: 'impasto',
     image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-15b9cea4-aeb6-44d7-aa30-0aac93a254e0.png",
     variants: [
@@ -1204,8 +1206,12 @@ export const ARTWORKS: Artwork[] = [
   },
   {
     id: 'art-63',
-    slug: 'framed-giclee-706583',
-    title: "Framed Giclee - Fine Art Paper Prints",
+    slug: 'row-boat-in-the-harbor',
+    // Confirmed via Brad's FinerWorks asset library — Display Title
+    // "row boat in the harbor". Same painting as the old art-64 entry
+    // (706587, a different print size/medium) — merged into one artwork
+    // with two variants instead of two separate catalog listings.
+    title: "Row Boat in the Harbor",
     theme: 'impasto',
     image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-2175763a-6ef5-4a1f-ac7a-a1ab12125959.png",
     variants: [
@@ -1218,17 +1224,8 @@ export const ARTWORKS: Artwork[] = [
         wholesalePrice: 261,
         retailPrice: 261,
       },
-    ],
-  },
-  {
-    id: 'art-64',
-    slug: 'acrylic-prints-706587',
-    title: "Acrylic Prints",
-    theme: 'impasto',
-    image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-112577ed-606a-4b1a-b0e8-4de05e4459d8.png",
-    variants: [
       {
-        id: 'var-64a',
+        id: 'var-63b',
         medium: 'acrylic',
         sizeId: '30x32',
         matId: 'none',
