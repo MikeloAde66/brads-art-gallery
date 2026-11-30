@@ -38,9 +38,16 @@ export interface RoomBackground {
   cloudinaryPublicId: string;
 }
 
+/**
+ * Only Home Office is live for now — Brad said it's the only one that
+ * looks right with the Segmind render. Living Room and Loft Wall are
+ * commented out, not deleted: the Cloudinary assets are still there
+ * (rooms/room-living-room-2, rooms/room-bedroom-1), so re-adding either
+ * is a one-line uncomment once they're sourced/fixed.
+ */
 export const ROOM_BACKGROUNDS: RoomBackground[] = [
-  { id: 'living-room', label: 'Living Room', cloudinaryPublicId: 'rooms/room-living-room-2' },
-  { id: 'loft-wall', label: 'Loft Wall', cloudinaryPublicId: 'rooms/room-bedroom-1' },
+  // { id: 'living-room', label: 'Living Room', cloudinaryPublicId: 'rooms/room-living-room-2' },
+  // { id: 'loft-wall', label: 'Loft Wall', cloudinaryPublicId: 'rooms/room-bedroom-1' },
   { id: 'home-office', label: 'Home Office', cloudinaryPublicId: 'rooms/room-office-2' },
 ];
 
