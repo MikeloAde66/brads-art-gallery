@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
   }
 
   const pollResponse = await fetch(pollUrl, {
-    headers: { Authorization: `Bearer ${segmindApiKey}` },
+    headers: { 'x-api-key': segmindApiKey },
   });
 
   if (!pollResponse.ok) {

@@ -47,7 +47,7 @@ export async function POST(request: NextRequest) {
   const segmindResponse = await fetch(SEGMIND_ENDPOINT, {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${segmindApiKey}`,
+      'x-api-key': segmindApiKey,
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({ wall_image: wallImage, art_image: artImage }),
