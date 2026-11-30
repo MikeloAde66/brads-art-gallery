@@ -29,7 +29,7 @@ export default function LiveClock() {
   }, []);
 
   return (
-    <p className="font-mono text-xs tracking-wide text-neutral-500" suppressHydrationWarning>
+    <p className="font-mono text-sm tracking-wide text-neutral-200" suppressHydrationWarning>
       {now}
     </p>
   );
