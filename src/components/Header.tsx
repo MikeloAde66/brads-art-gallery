@@ -7,14 +7,14 @@ import { useCartStore } from '@/store/useCartStore';
 import type { NavItem } from '@/lib/siteConfig';
 import CartDrawer from './CartDrawer';
 
-// Original Works is a real, live page now — only Media/Rooms/Collections
+// Original Works is a real, live page now — only Media/Rooms/Donations
 // still point at /shop because those sections aren't built yet.
 const DEFAULT_PRODUCTS_MENU: NavItem[] = [
   { label: 'Wall Art', href: '/shop', description: 'Canvas, framed, and paper prints' },
   { label: 'Original Works', href: '/originals', description: 'One-of-a-kind paintings — collector pricing' },
   { label: 'Media', href: '/shop', description: 'Charcoal, Acrylic, Liquid Lead, Oil' },
   { label: 'Rooms', href: '/shop', description: 'Room mockup previews' },
-  { label: 'Collections', href: '/shop', description: 'Curated series like "New Earth"' },
+  { label: 'Donations', href: '/shop', description: 'Support the gallery' },
 ];
 
 interface HeaderProps {
