@@ -50,6 +50,8 @@ export const SIZE_PRESETS: SizePreset[] = [
   { id: '32x24', label: '32" x 24"', widthIn: 32, heightIn: 24 },
   { id: '20x22', label: '20" x 22"', widthIn: 20, heightIn: 22 },
   { id: '30x32', label: '30" x 32"', widthIn: 30, heightIn: 32 },
+  // Added Nov 30 2026 — new sizes from the latest virtual-inventory sync.
+  { id: '20x27', label: '20" x 27"', widthIn: 20, heightIn: 27 },
 ];
 
 export interface FrameStyle {

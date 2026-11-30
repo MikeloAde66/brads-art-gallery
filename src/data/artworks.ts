@@ -1256,4 +1256,49 @@ export const ARTWORKS: Artwork[] = [
       },
     ],
   },
+  {
+    id: 'art-66',
+    slug: 'chillin-on-da-back-porch',
+    // Confirmed via Brad's FinerWorks asset library — Display Title
+    // "Chillin on da back porch" (GUID 3e061b24-3715-4dc9-a51a-82b11ae2cfbe),
+    // which matches this SKU's thumbnail from the virtual-inventory grid
+    // (two figures, B&W).
+    title: "Chillin on da Back Porch",
+    theme: 'impasto',
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/3e061b24-3715-4dc9-a51a-82b11ae2cfbe/preview.jpg",
+    variants: [
+      {
+        id: 'var-66a',
+        medium: 'acrylic',
+        sizeId: '20x27',
+        matId: 'none',
+        sku: 'AP76672P706613',
+        wholesalePrice: 189,
+        retailPrice: 189,
+      },
+    ],
+  },
+  {
+    id: 'art-67',
+    slug: 'in-da-field',
+    // Brad's FinerWorks asset library has this Display Title "in da field"
+    // (GUID b4540484-0c1d-4e2a-a0eb-b6a7a224a830). Tentatively matched to
+    // SKU AP76672P706608 by head wrap + warm skin tones — Brad: please
+    // confirm this is the right SKU, since the asset panel only showed a
+    // close head crop against the grid's full-figure thumbnail.
+    title: "In Da Field",
+    theme: 'impasto',
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/b4540484-0c1d-4e2a-a0eb-b6a7a224a830/preview.jpg",
+    variants: [
+      {
+        id: 'var-67a',
+        medium: 'paper',
+        sizeId: '16x20',
+        matId: 'none',
+        sku: 'AP76672P706608',
+        wholesalePrice: 47.5,
+        retailPrice: 47.5,
+      },
+    ],
+  },
 ];
