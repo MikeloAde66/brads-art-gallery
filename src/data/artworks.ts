@@ -53,15 +53,6 @@ export const ARTWORKS: Artwork[] = [
     notYetOrderable: true,
   },
   {
-    id: 'art-3',
-    slug: 'queenie',
-    title: 'Queenie',
-    theme: 'monochrome',
-    image: '/images/works/queenie.jpg',
-    variants: [], // real artwork, not yet in FinerWorks virtual inventory
-    notYetOrderable: true,
-  },
-  {
     id: 'art-4',
     slug: 'charles-town-landing',
     title: 'Charles Town Landing',
@@ -97,15 +88,6 @@ export const ARTWORKS: Artwork[] = [
         retailPrice: 213.5,
       },
     ],
-  },
-  {
-    id: 'art-7',
-    slug: 'trumpet-player',
-    title: 'Trumpet Player',
-    theme: 'impasto',
-    image: '/images/works/trumpet-player.jpg',
-    variants: [], // real artwork, not yet in FinerWorks virtual inventory
-    notYetOrderable: true,
   },
   {
     id: 'art-8',
