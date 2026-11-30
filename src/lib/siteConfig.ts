@@ -84,13 +84,13 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     typewriterSpeedMs: 40,
     audioUrl: '',
   },
-  // Original Works is live now. Media/Rooms/Donations still point at
+  // Original Works and Rooms are live now. Media/Donations still point at
   // /shop since those sections aren't built yet.
   nav: [
     { label: 'Wall Art', href: '/shop', description: 'Canvas, framed, and paper prints' },
     { label: 'Original Works', href: '/originals', description: 'One-of-a-kind paintings — collector pricing' },
     { label: 'Media', href: '/shop', description: 'Charcoal, Acrylic, Liquid Lead, Oil' },
-    { label: 'Rooms', href: '/shop', description: 'Room mockup previews' },
+    { label: 'Rooms', href: '/rooms', description: 'See a piece on your own wall' },
     { label: 'Donations', href: '/shop', description: 'Support the gallery' },
   ],
 };
