@@ -87,10 +87,11 @@ export const ROOM_BACKGROUNDS: RoomBackground[] = [
  *
  * Deliberately a short, curated list, not "every piece with a local image" —
  * Brad asked for a few, picked by hand, rather than all of them dumped in.
+ * Red Sea Dance is deliberately excluded — Brad said not to use it here.
  * Tell me to swap any of these for a different piece.
  */
 export const ROOM_ARTWORK_CLOUDINARY_IDS: Record<string, string> = {
-  'red-sea-dance': 'artworks/red-sea-dance',
+  'charles-town-landing': 'artworks/charles-town-landing',
   'lowcountry-marsh': 'artworks/lowcountry-marsh',
   'charleston-cobblestone-alley': 'artworks/charleston-cobblestone-alley',
   'basket-weaver': 'artworks/basket-weaver',

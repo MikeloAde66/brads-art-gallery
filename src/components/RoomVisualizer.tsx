@@ -61,22 +61,17 @@ export default function RoomVisualizer({ artworkOptions, initialArtworkSlug }: R
       <div className="mt-6 grid gap-6 sm:grid-cols-2">
         <div>
           <p className="text-xs uppercase tracking-[0.15em] text-neutral-500">Room</p>
-          <div className="mt-2 flex flex-wrap gap-2">
+          <select
+            value={roomId}
+            onChange={(e) => setRoomId(e.target.value)}
+            className="mt-2 w-full rounded-lg border border-neutral-700 bg-neutral-950 px-3 py-2 text-sm text-neutral-100"
+          >
             {ROOM_BACKGROUNDS.map((r) => (
-              <button
-                key={r.id}
-                type="button"
-                onClick={() => setRoomId(r.id)}
-                className={`rounded-full border px-4 py-1.5 text-xs uppercase tracking-wide transition-colors ${
-                  r.id === roomId
-                    ? 'border-neutral-100 bg-neutral-100 text-neutral-950'
-                    : 'border-neutral-700 text-neutral-300 hover:border-neutral-500'
-                }`}
-              >
+              <option key={r.id} value={r.id}>
                 {r.label}
-              </button>
+              </option>
             ))}
-          </div>
+          </select>
         </div>
 
         <div>
