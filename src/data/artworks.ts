@@ -1237,11 +1237,15 @@ export const ARTWORKS: Artwork[] = [
   },
   {
     id: 'art-65',
-    slug: 'acrylic-prints-706588',
-    // Confirmed pixel-identical to the existing "Charleston Cobblestone Alley"
-    // entry (art-5) — same street, same storefront signage. Same note as
-    // art-60: looks like a FinerWorks duplicate of an already-named piece.
-    title: "Charleston Cobblestone Alley",
+    slug: 'da-french-quadda',
+    // Correction: Brad's own FinerWorks asset library gives this exact image
+    // (same street, same storefront signage — SERHANT, Charleston Design
+    // Collective, PermCap) the Display Title "da french quadda"
+    // (GUID 80429AED-68BC-4B77-8405-465BD54BAB03), not "Charleston
+    // Cobblestone Alley" as previously guessed here. Left the separate,
+    // not-yet-orderable "Charleston Cobblestone Alley" entry (art-5) alone
+    // since that match was never confirmed.
+    title: "Da French Quadda",
     theme: 'impasto',
     image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-82d2fce9-7cd0-4dd7-affe-4f9a2c44afd4.png",
     variants: [
@@ -1298,6 +1302,31 @@ export const ARTWORKS: Artwork[] = [
         sku: 'AP76672P706608',
         wholesalePrice: 47.5,
         retailPrice: 47.5,
+      },
+    ],
+  },
+  {
+    id: 'art-68',
+    slug: 'this-cup',
+    // Confirmed via Brad's FinerWorks asset library — Display Title
+    // "This Cup" (GUID 3db060cc-059e-4f1e-8582-ea3b2ff58724), visually
+    // confirmed pixel-identical to SKU 706610's thumbnail in the virtual
+    // inventory grid (bearded, anguished face looking upward, same "ADE"
+    // signature). This is a different piece from "the crossing" — not the
+    // same artwork in a different size, despite both being B&W reflective
+    // portraits.
+    title: "This Cup",
+    theme: 'impasto',
+    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/3db060cc-059e-4f1e-8582-ea3b2ff58724/preview.jpg",
+    variants: [
+      {
+        id: 'var-68a',
+        medium: 'paper',
+        sizeId: '18x24',
+        matId: 'none',
+        sku: 'AP76672P706610',
+        wholesalePrice: 66,
+        retailPrice: 66,
       },
     ],
   },
