@@ -50,7 +50,7 @@ export default function FrameFit({
       {slots.map(({ frame, artworkImage }, i) => (
         <div
           key={i}
-          className="absolute overflow-hidden"
+          className="absolute overflow-hidden bg-white"
           style={{
             top: `${frame.top}%`,
             left: `${frame.left}%`,
