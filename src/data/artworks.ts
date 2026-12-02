@@ -169,6 +169,8 @@ export const ARTWORKS: Artwork[] = [
     title: 'The Basket Weaver',
     theme: 'monochrome',
     image: '/images/works/basket-weaver.jpg',
+    // Confirmed charcoal — matches the Behind the Easel process clip of this piece.
+    originalMedium: 'charcoal',
     variants: [
       {
         id: 'var-14a',
@@ -1304,6 +1306,103 @@ export const ARTWORKS: Artwork[] = [
         retailPrice: 47.5,
       },
     ],
+  },
+  // Original paintings/drawings — slideshow only, no print SKUs yet.
+  // Brad: tell me if these titles are matched to the wrong photo and I'll swap them.
+  {
+    id: 'art-69',
+    slug: 'da-zulu',
+    title: 'Da Zulu',
+    theme: 'impasto',
+    image: '/images/works/da-zulu.jpg',
+    variants: [],
+    notYetOrderable: true,
+  },
+  {
+    id: 'art-70',
+    slug: 'two-dolls',
+    title: 'Two Dolls',
+    theme: 'chiaroscuro',
+    image: '/images/works/two-dolls.jpg',
+    variants: [],
+    notYetOrderable: true,
+  },
+  {
+    id: 'art-71',
+    slug: 'italian-street',
+    title: 'Italian Street',
+    theme: 'impasto',
+    image: '/images/works/italian-street.jpg',
+    variants: [],
+    notYetOrderable: true,
+  },
+  {
+    id: 'art-72',
+    slug: 'roma',
+    title: 'Roma',
+    theme: 'chiaroscuro',
+    image: '/images/works/roma.jpg',
+    variants: [],
+    notYetOrderable: true,
+  },
+  {
+    id: 'art-73',
+    slug: 'the-model',
+    title: 'The Model',
+    theme: 'monochrome',
+    image: '/images/works/the-model.jpg',
+    variants: [],
+    notYetOrderable: true,
+  },
+  // Second batch of 5 — no titles given yet, these are placeholder working
+  // titles from what's in the photo. Brad: swap in the real names.
+  {
+    id: 'art-74',
+    slug: 'the-embrace',
+    title: 'The Embrace',
+    theme: 'chiaroscuro',
+    image: '/images/works/the-embrace.jpg',
+    variants: [],
+    notYetOrderable: true,
+  },
+  {
+    id: 'art-75',
+    slug: 'when-shadows-cry',
+    title: 'When Shadows Cry',
+    theme: 'monochrome',
+    image: '/images/works/when-shadows-cry.jpg',
+    // Confirmed charcoal & conte on paper, 11x14 — matches the Behind the
+    // Easel process clip of this piece and Brad's print mockup.
+    originalMedium: 'charcoal',
+    variants: [],
+    notYetOrderable: true,
+  },
+  {
+    id: 'art-76',
+    slug: 'the-likeness',
+    title: 'The Likeness',
+    theme: 'monochrome',
+    image: '/images/works/the-likeness.jpg',
+    variants: [],
+    notYetOrderable: true,
+  },
+  {
+    id: 'art-77',
+    slug: 'church-folks',
+    title: 'Church Folks',
+    theme: 'impasto',
+    image: '/images/works/church-folks.jpg',
+    variants: [],
+    notYetOrderable: true,
+  },
+  {
+    id: 'art-78',
+    slug: 'the-profile',
+    title: 'The Profile',
+    theme: 'impasto',
+    image: '/images/works/the-profile.jpg',
+    variants: [],
+    notYetOrderable: true,
   },
   {
     id: 'art-68',
