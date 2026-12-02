@@ -87,12 +87,12 @@ export interface MoreRoomOption {
 export const MORE_ROOMS: MoreRoomOption[] = [
   { id: 'vgkihh', label: 'Office Desk', cloudinaryPublicId: 'pexels-canvy-mockups-56805-205321_vgkihh' },
   { id: 'qq6gl1', label: 'Console Nook', cloudinaryPublicId: 'pexels-elizabeth-zernetska-86424040-9737342_qq6gl1' },
-  { id: 'ts5fo3', label: 'Room — ts5fo3', cloudinaryPublicId: 'pexels-merve-bayar-158520570-11066933_ts5fo3' },
+  // ts5fo3 and vrflhs removed (12/2) — both are tall portrait photos that
+  // blow up too far when cover-cropped to fill a wide full-bleed section.
   { id: 'vvshjw', label: 'Room — vvshjw', cloudinaryPublicId: 'pexels-peter-vang-2157328093-35430098_vvshjw' },
   { id: 'fzau2h', label: 'Room — fzau2h', cloudinaryPublicId: 'pexels-pu-ca-adryan-163345030-12991230_fzau2h' },
   { id: 'qvgn9r', label: 'Room — qvgn9r', cloudinaryPublicId: 'pexels-robin-schreiner-1188739-2261165_qvgn9r' },
   { id: 'c1s83v', label: 'Room — c1s83v', cloudinaryPublicId: 'pexels-technobulka-7836571_c1s83v' },
-  { id: 'vrflhs', label: 'Room — vrflhs', cloudinaryPublicId: 'pexels-tkirkgoz-17868940_vrflhs' },
   { id: 'hgmsf3', label: 'Room — hgmsf3', cloudinaryPublicId: 'pexels-zandatsu-18132318_hgmsf3' },
 ];
 
