@@ -98,7 +98,7 @@ export default function RoomVisualizer() {
       {/* Small ambient clip, bottom-right — not a hero, just a quiet touch.
        *  Silent and no controls on purpose (same rule as the Media page's
        *  ambient clip): no risk of a visitor unmuting it. */}
-      <div className="absolute bottom-6 right-6 z-10 w-36 overflow-hidden rounded-lg border border-neutral-300/30 shadow-lg sm:w-48">
+      <div className="absolute bottom-6 left-6 z-10 w-56 overflow-hidden rounded-lg border border-neutral-300/30 shadow-lg sm:w-72">
         <video
           className="aspect-video h-full w-full object-cover"
           src="https://res.cloudinary.com/dgz8wscjl/video/upload/v1796216273/7986314-hd_1920_1080_25fps_ryzroc.mp4"
