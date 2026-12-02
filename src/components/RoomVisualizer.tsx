@@ -2,9 +2,11 @@
 
 import { useMemo, useState } from 'react';
 import {
+  MORE_ROOMS,
   ROOM_BACKGROUNDS,
   ROOM_CATEGORY_LABELS,
   ROOM_CATEGORY_ORDER,
+  buildCloudinaryDeliveryUrl,
   resolveRoomImage,
   type RoomCategory,
 } from '@/data/rooms';
@@ -28,12 +30,23 @@ export default function RoomVisualizer() {
   const [photoIndex, setPhotoIndex] = useState(0);
   const photo = photos[photoIndex] ?? photos[0];
 
+  // A separate flat picker for Brad's additional room photos — not sorted
+  // into a category yet. Picking one overrides the category tabs below;
+  // picking a category tab clears it again.
+  const [moreRoomId, setMoreRoomId] = useState<string>('');
+  const moreRoom = MORE_ROOMS.find((r) => r.id === moreRoomId);
+
   const handleSelectCategory = (category: RoomCategory) => {
     setActive(category);
     setPhotoIndex(0);
+    setMoreRoomId('');
   };
 
   if (!activeCategory || !photo) return null;
+
+  const backgroundImage = moreRoom
+    ? buildCloudinaryDeliveryUrl(moreRoom.cloudinaryPublicId)
+    : resolveRoomImage(photo);
 
   return (
     // The photo IS the page background — full-bleed, behind everything in
@@ -41,7 +54,7 @@ export default function RoomVisualizer() {
     // FOR THE ENTIRE PAGE."
     <div
       className="relative flex min-h-[80vh] w-full flex-col bg-neutral-950 bg-cover bg-center"
-      style={{ backgroundImage: `url(${resolveRoomImage(photo)})` }}
+      style={{ backgroundImage: `url(${backgroundImage})` }}
     >
       {/* Dark scrim so the heading/tabs stay readable over any photo. */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/60" />
@@ -69,9 +82,22 @@ export default function RoomVisualizer() {
               {ROOM_CATEGORY_LABELS[category]}
             </button>
           ))}
+
+          <select
+            value={moreRoomId}
+            onChange={(e) => setMoreRoomId(e.target.value)}
+            className="rounded-full border border-neutral-300/50 bg-neutral-950/60 px-4 py-1.5 text-xs uppercase tracking-[0.1em] text-neutral-100 backdrop-blur-sm transition-colors hover:border-neutral-100"
+          >
+            <option value="">More Rooms</option>
+            {MORE_ROOMS.map((room) => (
+              <option key={room.id} value={room.id}>
+                {room.label}
+              </option>
+            ))}
+          </select>
         </div>
 
-        {photos.length > 1 && (
+        {!moreRoom && photos.length > 1 && (
           <div className="mt-auto flex items-center gap-3 pt-24">
             <button
               type="button"
