@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ORIGINAL_WORKS, formatUsd } from '@/data/originalWorks';
 import OriginalWorkPurchase from '@/components/OriginalWorkPurchase';
 import OriginalWorkImage from '@/components/OriginalWorkImage';
+import TypewriterCaption from '@/components/TypewriterCaption';
 
 export const metadata: Metadata = {
   title: "Original Works — Brad's Art Gallery",
@@ -27,12 +28,15 @@ export default function OriginalsPage() {
             <OriginalWorkImage src={work.image} alt={work.title} />
             <div className="mt-10">
               <h2 className="font-serif text-2xl text-neutral-50 sm:text-3xl">{work.title}</h2>
-              <p className="mt-2 text-sm text-neutral-400">{work.medium}</p>
-              <p className="text-sm text-neutral-500">{work.dimensions}</p>
+              {work.medium && <p className="mt-2 text-sm text-neutral-400">{work.medium}</p>}
+              {work.dimensions && <p className="text-sm text-neutral-500">{work.dimensions}</p>}
               {work.description && (
-                <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-neutral-400 sm:text-base">
-                  {work.description}
-                </p>
+                <TypewriterCaption
+                  key={work.id}
+                  captionKey={work.id}
+                  text={work.description}
+                  className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-neutral-400 sm:text-base"
+                />
               )}
               {work.note && (
                 <p className="mx-auto mt-3 max-w-xl text-xs italic text-neutral-500">{work.note}</p>
