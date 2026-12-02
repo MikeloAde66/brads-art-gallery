@@ -23,14 +23,23 @@ export interface FrameRect {
   skewYDeg?: number;
 }
 
-export default function FrameFit({
-  roomImage,
-  frame,
-  artworkImage,
-}: {
-  roomImage: string;
+export interface FrameSlot {
   frame: FrameRect;
   artworkImage: string;
+}
+
+/**
+ * One room photo can have more than one gateway on it — a gallery wall or a
+ * triptych has 2-3 frames, a bare wall has just one (sized for a big
+ * painting rather than a small frame). Pass one slot per opening; each is
+ * positioned and filled independently.
+ */
+export default function FrameFit({
+  roomImage,
+  slots,
+}: {
+  roomImage: string;
+  slots: FrameSlot[];
 }) {
   return (
     <div className="relative inline-block w-full leading-none">
@@ -38,31 +47,32 @@ export default function FrameFit({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={roomImage} alt="Room" className="block w-full h-auto" />
 
-      {/* The gateway: artwork lands inside this box, positioned purely by
-          percentage so it always lines up with the frame opening above. */}
-      <div
-        className="absolute overflow-hidden"
-        style={{
-          top: `${frame.top}%`,
-          left: `${frame.left}%`,
-          width: `${frame.width}%`,
-          height: `${frame.height}%`,
-          transform: [
-            frame.rotateDeg ? `rotate(${frame.rotateDeg}deg)` : '',
-            frame.skewXDeg ? `skewX(${frame.skewXDeg}deg)` : '',
-            frame.skewYDeg ? `skewY(${frame.skewYDeg}deg)` : '',
-          ]
-            .filter(Boolean)
-            .join(' ') || undefined,
-        }}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={artworkImage}
-          alt="Artwork"
-          className="h-full w-full object-cover"
-        />
-      </div>
+      {slots.map(({ frame, artworkImage }, i) => (
+        <div
+          key={i}
+          className="absolute overflow-hidden"
+          style={{
+            top: `${frame.top}%`,
+            left: `${frame.left}%`,
+            width: `${frame.width}%`,
+            height: `${frame.height}%`,
+            transform: [
+              frame.rotateDeg ? `rotate(${frame.rotateDeg}deg)` : '',
+              frame.skewXDeg ? `skewX(${frame.skewXDeg}deg)` : '',
+              frame.skewYDeg ? `skewY(${frame.skewYDeg}deg)` : '',
+            ]
+              .filter(Boolean)
+              .join(' ') || undefined,
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={artworkImage}
+            alt="Artwork"
+            className="h-full w-full object-cover"
+          />
+        </div>
+      ))}
     </div>
   );
 }
