@@ -275,6 +275,8 @@ export const ARTWORKS: Artwork[] = [
     theme: 'impasto',
     // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
     image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/50c54815-4bf7-4f75-b6a7-bad8e7277437/preview.jpg",
+    curatorNote:
+      "The iconic span of the Charleston harbor is reborn in a fiery, textured dreamscape. High above the marshy lowlands, the dual towers of the Ravenel Bridge reach into a sky of molten amber and bruised indigo, silhouetted against a setting sun that ignites the Southern horizon. Bradley's rich impasto strokes capture the restless energy of the coastal twilight, transforming a marvel of modern engineering into a poetic monument of journey, homecoming, and the eternal, glowing spirit of the Lowcountry.",
     variants: [
       {
         id: 'var-22a',
