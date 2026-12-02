@@ -82,12 +82,12 @@ export default function RoomVisualizer() {
        *  No frame-fit, no gateway math, nothing built — per Brad: route the
        *  painting to the room, that's it. */}
       {sentArt && (
-        <div className="pointer-events-none absolute inset-0 z-[5] flex items-center justify-center p-10">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[40%] z-[5] flex items-center justify-center p-6 sm:top-[46%]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={sentArt}
             alt="Selected painting"
-            className="max-h-[55%] max-w-[45%] rounded-sm object-contain shadow-2xl"
+            className="max-h-full max-w-[42%] rounded-sm object-contain shadow-2xl"
           />
         </div>
       )}
