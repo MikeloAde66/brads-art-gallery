@@ -67,7 +67,7 @@ export const ARTWORKS: Artwork[] = [
     variants: [], // real artwork, not yet in FinerWorks virtual inventory
     notYetOrderable: true,
     curatorNote:
-      "Beneath a cathedral of ancient live oaks and whispering Spanish moss, sunlight dances across sacred ground at Charles Town Landing. A testament to the Lowcountry's poignant beauty, where nature's timeless grace stands watch over profound history.",
+      "Beneath a cathedral of ancient live oaks and whispering Spanish moss, sunlight dances across sacred ground at Charles Town Landing. A testament to the Lowcountry's poignant beauty, where nature's timeless grace stands watch over profound history. This composition highlights the dramatic, arching silhouettes of native oaks against a sunlit clearing. The piece celebrates the Lowcountry's iconic scenery—a landscape defined by quiet dignity, rich heritage, and enduring natural elegance.",
   },
   {
     id: 'art-5',
@@ -807,7 +807,7 @@ export const ARTWORKS: Artwork[] = [
     // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
     image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/e0b19712-e19e-4413-aa2f-42bde12860e4/preview.jpg",
     curatorNote:
-      "Beneath a cathedral of ancient live oaks and whispering Spanish moss, sunlight dances across sacred ground at Charles Town Landing. A testament to the Lowcountry's poignant beauty, where nature's timeless grace stands watch over profound history.",
+      "Beneath a cathedral of ancient live oaks and whispering Spanish moss, sunlight dances across sacred ground at Charles Town Landing. A testament to the Lowcountry's poignant beauty, where nature's timeless grace stands watch over profound history. This composition highlights the dramatic, arching silhouettes of native oaks against a sunlit clearing. The piece celebrates the Lowcountry's iconic scenery—a landscape defined by quiet dignity, rich heritage, and enduring natural elegance.",
     variants: [
       {
         id: 'var-42a',
