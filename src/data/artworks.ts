@@ -485,27 +485,8 @@ export const ARTWORKS: Artwork[] = [
       },
     ],
   },
-  {
-    id: 'art-26',
-    slug: 'cubanist',
-    title: "Cubanist",
-    // Theme not yet tagged by Brad — defaulted; please correct.
-    theme: 'impasto',
-    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
-    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/7c96d824-5226-4167-9a96-59a58b86854c/preview.png",
-    variants: [
-      {
-        id: 'var-26a',
-        medium: 'acrylic',
-        sizeId: '16x20',
-        matId: 'none',
-        sku: 'AP76672P706206',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 140,
-        retailPrice: 140,
-      },
-    ],
-  },
+  // art-26 "Cubanist" removed (12/2) — duplicate of art-35 "Cubanist style",
+  // same face/subject; Brad kept the other one.
   {
     id: 'art-27',
     slug: 'lion-heart',
