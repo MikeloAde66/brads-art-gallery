@@ -74,9 +74,6 @@ export default function MediaPage() {
       {originalWorks.length > 0 && (
         <section className="mx-auto max-w-6xl px-6 py-16">
           <h2 className="font-serif text-xl text-neutral-100">Originals</h2>
-          <p className="mt-2 text-sm text-neutral-500">
-            One-of-a-kind paintings and drawings — the piece itself, not a print.
-          </p>
           <div className="mt-6">
             <OriginalWorksSlideshow artworks={originalWorks} />
           </div>

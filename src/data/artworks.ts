@@ -1321,6 +1321,9 @@ export const ARTWORKS: Artwork[] = [
   {
     id: 'art-70',
     slug: 'two-dolls',
+    // Brad: historical piece referencing Hannibal's, a Black-owned business in
+    // downtown Charleston — inspired by a plate of shrimp and grits. Depicts a
+    // mask of a Zulu warrior.
     title: 'Two Dolls',
     theme: 'chiaroscuro',
     image: '/images/works/two-dolls.jpg',
@@ -1380,8 +1383,8 @@ export const ARTWORKS: Artwork[] = [
   {
     id: 'art-76',
     slug: 'the-likeness',
-    // Brad: portrait of his granddaughter Izzy — untitled is fine for now.
-    title: 'Izzy (Untitled)',
+    // Brad: portrait of his granddaughter Izzy. Untitled — leave the title blank.
+    title: '',
     theme: 'monochrome',
     image: '/images/works/the-likeness.jpg',
     variants: [],

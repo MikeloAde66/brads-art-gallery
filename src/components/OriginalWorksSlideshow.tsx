@@ -53,7 +53,7 @@ export default function OriginalWorksSlideshow({ artworks }: OriginalWorksSlides
           >
             <Image
               src={artwork.image}
-              alt={artwork.title}
+              alt={artwork.title || 'Original painting'}
               fill
               sizes="(min-width: 768px) 768px, 100vw"
               className="object-contain"
@@ -93,7 +93,7 @@ export default function OriginalWorksSlideshow({ artworks }: OriginalWorksSlides
                 key={artwork.id}
                 type="button"
                 onClick={() => goTo(i)}
-                aria-label={`Show ${artwork.title}`}
+                aria-label={`Show ${artwork.title || `piece ${i + 1}`}`}
                 className={`h-1.5 w-5 transition-colors ${
                   i === index ? 'bg-neutral-200' : 'bg-neutral-700 hover:bg-neutral-500'
                 }`}
