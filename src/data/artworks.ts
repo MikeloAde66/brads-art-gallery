@@ -468,6 +468,8 @@ export const ARTWORKS: Artwork[] = [
     theme: 'impasto',
     // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
     image: "https://inventory.finerworks.com/e4473aae-0a52-4b20-b496-e8580694d7e3/p173828030467155179__painting-flowers-black-background-generative-ai_902639-74_Original/preview/p173828030467155179__painting-flowers-black-background-generative-ai_902639-74_Original.JPG",
+    curatorNote:
+      "A nocturnal garden awakens in a breathless dance of shadow and gold. Like a memory of autumn preserved in amber, these velvety, dark-petaled blossoms unfold with luminous resilience, their delicate forms traced in metallic filigree that catches the mind's fading light. Dripping with natural grace and gilded accents, this evocative piece feels less like a simple floral study and more like a captured fragment of a twilight dream—rich, textured, and eternally opulent.",
     variants: [
       {
         id: 'var-25a',
