@@ -53,9 +53,10 @@ export default function FrameDemoPage() {
             pexels-ekrulila-2232117_u4n10b — the dresser photo frame
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-neutral-300">
-            One frame. What was in it is whited out; the box is my best read
-            of where the actual frame opening sits in this photo, not a
-            generic guess. Tell me which way to move it if it&rsquo;s off.
+            One frame. What was in it is whited out. The box is now locked to
+            an 8x10 ratio (0.8) — a real print size, not a stretched custom
+            shape — centered on where the frame actually sits. Drop in any
+            8x10 and it lands clean, every time.
           </p>
         </div>
 
@@ -63,7 +64,7 @@ export default function FrameDemoPage() {
           <FrameFit
             roomImage={dresserRoom}
             slots={[
-              { frame: { top: 47.5, left: 37.7, width: 32.2, height: 35.1 }, artworkImage: ARTWORK },
+              { frame: { top: 47.5, left: 39.76, width: 28.08, height: 35.1 }, artworkImage: ARTWORK },
             ]}
           />
         </div>
@@ -77,7 +78,9 @@ export default function FrameDemoPage() {
             table frame
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-neutral-300">
-            Same thing, one frame, on this one.
+            Locked to 16x20 this time, as you said — ratio 0.8, same shape as
+            8x10, just the bigger size. Same center point as the frame in
+            the photo.
           </p>
         </div>
 
@@ -85,7 +88,7 @@ export default function FrameDemoPage() {
           <FrameFit
             roomImage={consoleRoom}
             slots={[
-              { frame: { top: 13.3, left: 32.7, width: 16.1, height: 38.3 }, artworkImage: ARTWORK },
+              { frame: { top: 13.3, left: 25.43, width: 30.64, height: 38.3 }, artworkImage: ARTWORK },
             ]}
           />
         </div>
