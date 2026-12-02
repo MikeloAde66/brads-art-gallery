@@ -90,7 +90,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     { label: 'Wall Art', href: '/shop', description: 'Canvas, framed, and paper prints' },
     { label: 'Original Works', href: '/originals', description: 'One-of-a-kind paintings — collector pricing' },
     { label: 'Media', href: '/products/media', description: 'Charcoal, Acrylic, Liquid Lead, Oil' },
-    { label: 'Rooms', href: '/rooms', description: 'See a piece on your own wall' },
+    { label: 'Rooms', href: '/rooms', description: 'Browse room settings by type' },
     { label: 'Donations', href: '/shop', description: 'Support the gallery' },
   ],
 };

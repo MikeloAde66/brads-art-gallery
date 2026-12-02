@@ -1,76 +1,80 @@
 /**
- * "Rooms" preview feature: composites one of Brad's artworks onto a photo of
- * a real room.
+ * "Rooms" page: a plain browser of real room photos, by category, so a
+ * buyer can picture their own wall before ordering — no AI render, no
+ * artwork compositing, no picking a piece for them.
  *
- * v1 of this used Cloudinary's layer-overlay transformations (a flat paste
- * of the artwork, framed with a white border + drop shadow, at a hand-tuned
- * pixel offset). Brad flagged it as looking "totally AI generated" next to a
- * Placeit mockup — because it was a flat overlay, not a real re-render of
- * the scene, so there was never going to be correct perspective or lighting
- * no matter how the offsets were tuned.
+ * Per Brad: "DO NOT MATCH ARTWORK! ... The users get to pick what they
+ * want to see not us deciding for them" — this page shows room
+ * backgrounds only. There is no v3 render step and nothing here is
+ * artwork-specific. (v1 was a flat Cloudinary overlay; v2 sent the photo
+ * to a third-party AI service, Segmind, to re-render the scene — both are
+ * gone. Segmind was slow (15–30s) and failed outright when the vendor
+ * hiccuped — "Couldn't render this preview." This version has no render
+ * step at all, so there's nothing to fail.)
  *
- * v2 (current) sends the room photo and the artwork to Segmind's "Wall Art
- * Mock Up" workflow — an AI model that actually re-renders the artwork onto
- * the wall with real perspective, lighting, and shadow (pay-per-render, no
- * monthly subscription; see src/app/api/rooms/compose and /poll). The model
- * decides placement and scale itself, so there's no more manual offset
- * tuning here — just which room photo and which artwork.
- *
- * Room photos are stock photos (Unsplash License — free for commercial use,
- * no attribution required): not Brad's own space. If he later wants his own
- * walls in here, re-upload to Cloudinary under the `rooms/` folder and add
- * an entry below.
+ * Room photos are licensed free-for-commercial-use stock (Unsplash/Pexels/
+ * Pixabay licenses — no attribution required, no watermark) uploaded to
+ * Cloudinary under the `rooms/` folder; tell me to swap any of these for
+ * a different photo.
  */
 
 export const CLOUDINARY_CLOUD_NAME =
   process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || 'dgz8wscjl';
 
-/** A plain, optimized Cloudinary delivery URL for a public_id — no overlay
- *  transformations, since compositing now happens via the Segmind API. */
+/** A plain, optimized Cloudinary delivery URL for a public_id. */
 export function buildCloudinaryDeliveryUrl(publicId: string): string {
   return `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/image/upload/f_auto,q_auto/${publicId}.jpg`;
 }
 
+export type RoomCategory =
+  | 'living-room'
+  | 'dining-room'
+  | 'family-room'
+  | 'gallery-wall'
+  | 'bedroom'
+  | 'office'
+  | 'kitchen';
+
+export const ROOM_CATEGORY_LABELS: Record<RoomCategory, string> = {
+  'living-room': 'Living Room',
+  'dining-room': 'Dining Room',
+  'family-room': 'Family Room',
+  'gallery-wall': 'Gallery Wall',
+  bedroom: 'Bedroom',
+  office: 'Office',
+  kitchen: 'Kitchen',
+};
+
+// Fixed tab order; a category with zero photos simply doesn't get a tab
+// (see RoomVisualizer) rather than showing a blank, dead-end filter.
+export const ROOM_CATEGORY_ORDER: RoomCategory[] = [
+  'living-room',
+  'dining-room',
+  'family-room',
+  'gallery-wall',
+  'bedroom',
+  'office',
+  'kitchen',
+];
+
 export interface RoomBackground {
   id: string;
-  label: string;
+  category: RoomCategory;
   /** Cloudinary public_id under the `rooms/` folder. */
   cloudinaryPublicId: string;
 }
 
-/**
- * Only Home Office is live for now — Brad said it's the only one that
- * looks right with the Segmind render. Living Room and Loft Wall are
- * commented out, not deleted: the Cloudinary assets are still there
- * (rooms/room-living-room-2, rooms/room-bedroom-1), so re-adding either
- * is a one-line uncomment once they're sourced/fixed.
- */
 export const ROOM_BACKGROUNDS: RoomBackground[] = [
-  // { id: 'living-room', label: 'Living Room', cloudinaryPublicId: 'rooms/room-living-room-2' },
-  // { id: 'loft-wall', label: 'Loft Wall', cloudinaryPublicId: 'rooms/room-bedroom-1' },
-  { id: 'home-office', label: 'Home Office', cloudinaryPublicId: 'rooms/room-office-2' },
+  { id: 'living-room-1', category: 'living-room', cloudinaryPublicId: 'rooms/room-living-room-1' },
+  { id: 'living-room-2', category: 'living-room', cloudinaryPublicId: 'rooms/room-living-room-2' },
+  { id: 'office-1', category: 'office', cloudinaryPublicId: 'rooms/room-office-1' },
+  { id: 'office-2', category: 'office', cloudinaryPublicId: 'rooms/room-office-2' },
+  { id: 'bedroom-1', category: 'bedroom', cloudinaryPublicId: 'rooms/room-bedroom-1' },
+  // Dining Room, Family Room, Kitchen, and Gallery Wall have no photos
+  // uploaded yet — their tabs won't appear until at least one does.
+  // The dark industrial-room photo Brad sent on 12/2 is queued for
+  // Gallery Wall as `rooms/room-gallery-wall-1` once it's actually in
+  // Cloudinary (my sandbox can't push the file there directly — network
+  // policy blocks a direct upload from here — so it's on Brad to add it,
+  // or send a URL I can pull from instead).
 ];
-
-/**
- * Artworks available in the Rooms preview, keyed by the same slug used in
- * ARTWORKS / ORIGINAL_WORKS, mapped to their Cloudinary public_id under the
- * `artworks/` folder.
- *
- * Deliberately a short, curated list, not "every piece with a local image" —
- * Brad asked for a few, picked by hand, rather than all of them dumped in.
- * Red Sea Dance is deliberately excluded — Brad said not to use it here.
- * Tell me to swap any of these for a different piece.
- */
-export const ROOM_ARTWORK_CLOUDINARY_IDS: Record<string, string> = {
-  'charles-town-landing': 'artworks/charles-town-landing',
-  'lowcountry-marsh': 'artworks/lowcountry-marsh',
-  'charleston-cobblestone-alley': 'artworks/charleston-cobblestone-alley',
-  'basket-weaver': 'artworks/basket-weaver',
-  'boat-harbor': 'artworks/boat-harbor',
-};
-
-export interface RoomArtworkOption {
-  slug: string;
-  title: string;
-  cloudinaryPublicId: string;
-}
