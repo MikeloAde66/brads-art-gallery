@@ -107,13 +107,12 @@ export default function MediaPage() {
         </div>
       </section>
 
-      {MEDIUM_SECTIONS.map(({ id, label }) => {
+      {MEDIUM_SECTIONS.map(({ id }) => {
         const pieces = ARTWORKS.filter((a) => a.originalMedium === id);
         if (pieces.length === 0) return null; // don't show empty sections to visitors
         return (
           <section key={id} className="mx-auto max-w-6xl px-6 py-16">
-            <h2 className="font-serif text-xl text-neutral-100">{label}</h2>
-            <div className="mt-6">
+            <div>
               <GalleryGrid
                 artworks={pieces}
                 hideAmbientVideo
