@@ -31,6 +31,12 @@ export interface Artwork {
   /** True when this piece has no real FinerWorks SKU yet — real image, not yet
    *  orderable. Site should hide Add to Cart / show 'coming soon' for these. */
   notYetOrderable?: boolean;
+  /** A short curator's description, locked to this specific piece — shown
+   *  with a typewriter effect on the Rooms page when this artwork is sent
+   *  there. Per Brad: "lock the quote to the image" — each image gets its
+   *  own small curator description, not a shared/generic one. Unset until
+   *  he writes one for a given piece. */
+  curatorNote?: string;
 }
 
 export const ARTWORKS: Artwork[] = [
@@ -60,6 +66,8 @@ export const ARTWORKS: Artwork[] = [
     image: '/images/works/charles-town-landing.jpg',
     variants: [], // real artwork, not yet in FinerWorks virtual inventory
     notYetOrderable: true,
+    curatorNote:
+      "Beneath a cathedral of ancient live oaks and whispering Spanish moss, sunlight dances across sacred ground at Charles Town Landing. A testament to the Lowcountry's poignant beauty, where nature's timeless grace stands watch over profound history.",
   },
   {
     id: 'art-5',

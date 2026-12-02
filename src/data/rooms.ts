@@ -65,6 +65,10 @@ export interface RoomBackground {
    *  photo Brad sent directly rather than uploading to Cloudinary. */
   cloudinaryPublicId?: string;
   image?: string;
+  /** A short curator's description locked to this specific room photo —
+   *  typed out once on screen, not a shared caption. Unset until Brad
+   *  writes one for this photo. */
+  caption?: string;
 }
 
 /** Resolves a RoomBackground to the actual <img> src. */
@@ -82,6 +86,10 @@ export interface MoreRoomOption {
   id: string;
   label: string;
   cloudinaryPublicId: string;
+  /** A short curator's description locked to this specific room photo —
+   *  typed out once on screen, not a shared caption. Unset until Brad
+   *  writes one for this photo. */
+  caption?: string;
 }
 
 export const MORE_ROOMS: MoreRoomOption[] = [

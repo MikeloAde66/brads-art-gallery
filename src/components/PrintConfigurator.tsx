@@ -154,7 +154,9 @@ export default function PrintConfigurator({ artwork, artistName, onPrev, onNext 
         </div>
 
         <Link
-          href={`/rooms?room=hgmsf3&art=${encodeURIComponent(artwork.image)}`}
+          href={`/rooms?room=hgmsf3&art=${encodeURIComponent(artwork.image)}${
+            artwork.curatorNote ? `&caption=${encodeURIComponent(artwork.curatorNote)}` : ''
+          }`}
           className="mt-4 inline-block w-fit rounded-full border border-neutral-700 px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-neutral-300 transition-colors hover:border-neutral-500 hover:text-neutral-100"
         >
           See It In This Room

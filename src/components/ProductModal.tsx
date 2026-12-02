@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
+import Link from 'next/link';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Artwork } from '@/data/artworks';
 import PrintConfigurator from './PrintConfigurator';
@@ -97,6 +98,14 @@ export default function ProductModal({ artwork, onClose, onPrev, onNext }: Produ
                   <p className="mt-6 text-sm text-neutral-400">
                     Display only — not currently available as a print.
                   </p>
+                  <Link
+                    href={`/rooms?room=hgmsf3&art=${encodeURIComponent(artwork.image)}${
+                      artwork.curatorNote ? `&caption=${encodeURIComponent(artwork.curatorNote)}` : ''
+                    }`}
+                    className="mt-4 inline-block w-fit rounded-full border border-neutral-700 px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-neutral-300 transition-colors hover:border-neutral-500 hover:text-neutral-100"
+                  >
+                    See It In This Room
+                  </Link>
                 </div>
               </>
             )}

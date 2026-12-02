@@ -11,6 +11,7 @@ import {
   resolveRoomImage,
   type RoomCategory,
 } from '@/data/rooms';
+import TypewriterCaption from './TypewriterCaption';
 
 export default function RoomVisualizer() {
   const searchParams = useSearchParams();
@@ -42,15 +43,21 @@ export default function RoomVisualizer() {
   // url>. Plain overlay only — no frame-fit, no gateway, nothing built.
   // Just shows the picked room and drops the image on top of it.
   const [sentArt, setSentArt] = useState<string | null>(null);
+  // The sent painting's own curator note — locked to that specific image,
+  // never a shared/generic caption. Comes through as its own query param
+  // alongside the image, so it travels with that exact piece.
+  const [sentCaption, setSentCaption] = useState<string | null>(null);
 
   useEffect(() => {
     const roomParam = searchParams.get('room');
     const artParam = searchParams.get('art');
+    const captionParam = searchParams.get('caption');
     if (roomParam && MORE_ROOMS.some((r) => r.id === roomParam)) {
       setActive(null);
       setMoreRoomId(roomParam);
     }
     if (artParam) setSentArt(artParam);
+    if (captionParam) setSentCaption(captionParam);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
@@ -59,9 +66,16 @@ export default function RoomVisualizer() {
     setPhotoIndex(0);
     setMoreRoomId('');
     setSentArt(null);
+    setSentCaption(null);
   };
 
   if (!activeCategory || !photo) return null;
+
+  // Whichever image is actually on screen gets its own caption and its own
+  // key — switching images swaps in that image's caption and restarts the
+  // typewriter, rather than carrying over the previous one.
+  const activeCaption = sentArt ? sentCaption : moreRoom?.caption ?? photo.caption;
+  const captionKey = sentArt ?? moreRoom?.id ?? photo.id;
 
   const backgroundImage = moreRoom
     ? buildCloudinaryDeliveryUrl(moreRoom.cloudinaryPublicId)
@@ -82,12 +96,27 @@ export default function RoomVisualizer() {
        *  No frame-fit, no gateway math, nothing built — per Brad: route the
        *  painting to the room, that's it. */}
       {sentArt && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[40%] z-[5] flex items-center justify-center p-6 sm:top-[46%]">
+        <div className="pointer-events-none absolute inset-x-0 bottom-24 top-[40%] z-[5] flex items-center justify-center p-6 sm:top-[46%]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={sentArt}
             alt="Selected painting"
             className="max-h-full max-w-[42%] rounded-sm object-contain shadow-2xl"
+          />
+        </div>
+      )}
+
+      {/* Curator's note — locked to whichever image is on screen, typed out
+       *  once and left showing (no loop, no repeat). Per Brad: "lock the
+       *  quote to the image... each image gets a small curator
+       *  description." */}
+      {activeCaption && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-10 z-10 flex justify-center px-6">
+          <TypewriterCaption
+            key={captionKey}
+            captionKey={captionKey}
+            text={activeCaption}
+            className="max-w-xl text-center font-serif text-base italic leading-relaxed text-neutral-100 drop-shadow-lg sm:text-lg"
           />
         </div>
       )}
@@ -121,6 +150,7 @@ export default function RoomVisualizer() {
             onChange={(e) => {
               setMoreRoomId(e.target.value);
               setSentArt(null);
+              setSentCaption(null);
             }}
             className="rounded-full border border-neutral-300/50 bg-neutral-950/60 px-4 py-1.5 text-xs uppercase tracking-[0.1em] text-neutral-100 backdrop-blur-sm transition-colors hover:border-neutral-100"
           >
