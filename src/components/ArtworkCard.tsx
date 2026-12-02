@@ -48,13 +48,19 @@ export default function ArtworkCard({ artwork, index, onSelect, compact = false,
       viewport={{ once: true, margin: '-80px' }}
       variants={cardVariants}
     >
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-900">
+      <div
+        className={
+          hideCaption
+            ? 'relative aspect-square w-full overflow-hidden border border-neutral-800 bg-neutral-900'
+            : 'relative aspect-[4/5] w-full overflow-hidden bg-neutral-900'
+        }
+      >
         <Image
           src={artwork.image}
           alt={artwork.title}
           fill
           sizes={compact ? '(min-width: 1024px) 16vw, (min-width: 640px) 33vw, 50vw' : '(min-width: 768px) 50vw, 100vw'}
-          className="object-contain transition-opacity duration-500"
+          className={hideCaption ? 'object-cover transition-opacity duration-500' : 'object-contain transition-opacity duration-500'}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
       </div>

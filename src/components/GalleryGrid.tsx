@@ -45,7 +45,13 @@ export default function GalleryGrid({ artworks, hideAmbientVideo, enlargeOnly, h
     <>
       {/* Temporary: no hero slot for now — keeping the top clean while we test the bg video. */}
       {artworks.length > 0 && (
-        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
+        <div
+          className={
+            hideCaption
+              ? 'grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6'
+              : 'grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6'
+          }
+        >
           {visibleArtworks.map((artwork, index) => (
             <ArtworkCard
               key={artwork.id}

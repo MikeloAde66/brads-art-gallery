@@ -36,6 +36,13 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 's3.us-east-1.amazonaws.com',
       },
+      // Missing this is why the 19 new raw photos Brad added to the Acrylic
+      // section on 12/2 showed as broken thumbnails — same failure mode as
+      // the two entries above, just a different host. Added same day.
+      {
+        protocol: 'https',
+        hostname: 'res.cloudinary.com',
+      },
     ],
   },
   // This project lives nested inside the protolabsglobal-main-shell repo,
