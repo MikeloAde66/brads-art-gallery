@@ -1380,7 +1380,8 @@ export const ARTWORKS: Artwork[] = [
   {
     id: 'art-76',
     slug: 'the-likeness',
-    title: 'The Likeness',
+    // Brad: portrait of his granddaughter Izzy — untitled is fine for now.
+    title: 'Izzy (Untitled)',
     theme: 'monochrome',
     image: '/images/works/the-likeness.jpg',
     variants: [],

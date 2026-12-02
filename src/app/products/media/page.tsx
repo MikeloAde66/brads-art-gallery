@@ -39,14 +39,14 @@ const PROCESS_VIDEOS: Array<{ src: string; poster: string; alt: string; artworkS
     poster:
       'https://res.cloudinary.com/dgz8wscjl/video/upload/c_fill,g_auto,w_800,h_1000,so_auto,f_jpg,q_auto/v1795725092/brads41_clip1_3min_fsntsq.jpg',
     alt: 'Brad at work on a piece',
-    artworkSlug: 'when-shadows-cry',
+    artworkSlug: 'basket-weaver',
   },
   {
     src: 'https://res.cloudinary.com/dgz8wscjl/video/upload/v1795724850/clip1_3min_xvtj1c.mp4',
     poster:
       'https://res.cloudinary.com/dgz8wscjl/video/upload/c_fill,g_auto,w_800,h_1000,so_auto,f_jpg,q_auto/v1795724850/clip1_3min_xvtj1c.jpg',
     alt: 'Brad at work on a piece',
-    artworkSlug: 'basket-weaver',
+    artworkSlug: 'when-shadows-cry',
   },
   {
     src: 'https://res.cloudinary.com/dgz8wscjl/video/upload/v1795714535/compressed_ykysqw.mp4',
@@ -117,22 +117,13 @@ export default function MediaPage() {
 
       {MEDIUM_SECTIONS.map(({ id, label }) => {
         const pieces = ARTWORKS.filter((a) => a.originalMedium === id);
+        if (pieces.length === 0) return null; // don't show empty sections to visitors
         return (
           <section key={id} className="mx-auto max-w-6xl px-6 py-16">
             <h2 className="font-serif text-xl text-neutral-100">{label}</h2>
-            {pieces.length > 0 ? (
-              <div className="mt-6">
-                <GalleryGrid artworks={pieces} />
-              </div>
-            ) : (
-              <p className="mt-4 text-sm text-neutral-500">
-                No pieces tagged as {label} yet — add{' '}
-                <code className="rounded bg-neutral-900 px-1.5 py-0.5 text-neutral-400">
-                  originalMedium: &apos;{id}&apos;
-                </code>{' '}
-                to a piece in <code className="text-neutral-400">src/data/artworks.ts</code> to show it here.
-              </p>
-            )}
+            <div className="mt-6">
+              <GalleryGrid artworks={pieces} hideAmbientVideo />
+            </div>
           </section>
         );
       })}
