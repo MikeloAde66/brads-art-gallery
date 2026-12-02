@@ -105,7 +105,7 @@ export const ROOM_BACKGROUNDS: RoomBackground[] = [
   { id: 'living-room-2', category: 'living-room', cloudinaryPublicId: 'rooms/room-living-room-2' },
   { id: 'office-1', category: 'office', cloudinaryPublicId: 'rooms/room-office-1' },
   { id: 'office-2', category: 'office', cloudinaryPublicId: 'rooms/room-office-2' },
-  { id: 'bedroom-1', category: 'bedroom', cloudinaryPublicId: 'rooms/room-bedroom-1' },
-  // Dining Room, Family Room, and Kitchen have no photos yet — their
+  // Bedroom removed (12/2) — tab and photo pulled at Brad's request.
+  // Dining Room, Family Room, Bedroom, and Kitchen have no photos — their
   // tabs won't appear until at least one does.
 ];
