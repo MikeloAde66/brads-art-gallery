@@ -169,8 +169,10 @@ export const ARTWORKS: Artwork[] = [
     title: 'The Basket Weaver',
     theme: 'monochrome',
     image: '/images/works/basket-weaver.jpg',
-    // Confirmed charcoal — matches the Behind the Easel process clip of this piece.
-    originalMedium: 'charcoal',
+    // Already shown in the Shop as a purchasable print — Brad doesn't want
+    // it duplicated on the Media page's Charcoal grid. Untagging it from
+    // 'charcoal' removes it from that grid only; it's untouched everywhere
+    // else (Shop, Behind the Easel pairing still works off the slug).
     variants: [
       {
         id: 'var-14a',
