@@ -1312,7 +1312,8 @@ export const ARTWORKS: Artwork[] = [
   {
     id: 'art-69',
     slug: 'da-zulu',
-    title: 'Da Zulu',
+    // Brad: the two-women-with-baskets piece is "Two Dolls", not this one — titles were swapped.
+    title: 'Two Dolls',
     theme: 'impasto',
     image: '/images/works/da-zulu.jpg',
     variants: [],
@@ -1323,8 +1324,9 @@ export const ARTWORKS: Artwork[] = [
     slug: 'two-dolls',
     // Brad: historical piece referencing Hannibal's, a Black-owned business in
     // downtown Charleston — inspired by a plate of shrimp and grits. Depicts a
-    // mask of a Zulu warrior.
-    title: 'Two Dolls',
+    // mask of a Zulu warrior. (This is the abstract face piece — titles were
+    // swapped with the two-women-with-baskets piece above.)
+    title: 'Da Zulu',
     theme: 'chiaroscuro',
     image: '/images/works/two-dolls.jpg',
     variants: [],
