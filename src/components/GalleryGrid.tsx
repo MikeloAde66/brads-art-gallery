@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { Artwork } from '@/data/artworks';
 import ArtworkCard from './ArtworkCard';
 import ProductModal from './ProductModal';
+import ImageLightbox from './ImageLightbox';
 
 interface GalleryGridProps {
   artworks: Artwork[];
@@ -12,9 +13,13 @@ interface GalleryGridProps {
    *  footage, not a piece in that medium). Defaults to showing it, so Shop
    *  is unaffected. */
   hideAmbientVideo?: boolean;
+  /** Media page per-medium sections: clicking a piece just enlarges the
+   *  photo (no title/price/product text) — per Brad, this page isn't a
+   *  sales page. Shop page keeps the full ProductModal when this is unset. */
+  enlargeOnly?: boolean;
 }
 
-export default function GalleryGrid({ artworks, hideAmbientVideo }: GalleryGridProps) {
+export default function GalleryGrid({ artworks, hideAmbientVideo, enlargeOnly }: GalleryGridProps) {
   const [selectedArtwork, setSelectedArtwork] = useState<Artwork | null>(null);
 
   const selectedIndex = selectedArtwork ? artworks.findIndex((a) => a.id === selectedArtwork.id) : -1;
@@ -64,12 +69,21 @@ export default function GalleryGrid({ artworks, hideAmbientVideo }: GalleryGridP
         </div>
       )}
 
-      <ProductModal
-        artwork={selectedArtwork}
-        onClose={() => setSelectedArtwork(null)}
-        onPrev={handlePrev}
-        onNext={handleNext}
-      />
+      {enlargeOnly ? (
+        <ImageLightbox
+          artwork={selectedArtwork}
+          onClose={() => setSelectedArtwork(null)}
+          onPrev={handlePrev}
+          onNext={handleNext}
+        />
+      ) : (
+        <ProductModal
+          artwork={selectedArtwork}
+          onClose={() => setSelectedArtwork(null)}
+          onPrev={handlePrev}
+          onNext={handleNext}
+        />
+      )}
     </>
   );
 }

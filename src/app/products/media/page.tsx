@@ -119,7 +119,7 @@ export default function MediaPage() {
           <section key={id} className="mx-auto max-w-6xl px-6 py-16">
             <h2 className="font-serif text-xl text-neutral-100">{label}</h2>
             <div className="mt-6">
-              <GalleryGrid artworks={pieces} hideAmbientVideo />
+              <GalleryGrid artworks={pieces} hideAmbientVideo enlargeOnly />
             </div>
           </section>
         );
