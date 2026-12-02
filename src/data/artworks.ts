@@ -619,6 +619,8 @@ export const ARTWORKS: Artwork[] = [
     theme: 'impasto',
     // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
     image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/41cee8bf-4e5e-4680-bbd3-00e5477348dc/preview.jpg",
+    curatorNote:
+      "A kaleidoscope of human emotion, rendered in bold, fracturing planes of color and memory. This striking portrait of a woman's face is a tapestry of vivid expression, where deep teal, fiery crimson, and sunburst yellow collide in thick, sculptural brushwork. Her soulful, searching eyes anchor a chaotic mosaic of identity, capturing the complex, multi-layered strength of the human spirit. It is a powerful, visual song of resilience—passionate, fragmented, and unapologetically alive.",
     variants: [
       {
         id: 'var-35a',
