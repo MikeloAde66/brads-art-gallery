@@ -1484,16 +1484,6 @@ export const ARTWORKS: Artwork[] = [
     notYetOrderable: true,
   },
   {
-    id: 'art-83',
-    slug: 'img-1048',
-    title: '',
-    theme: 'impasto',
-    image: 'https://res.cloudinary.com/dgz8wscjl/image/upload/v1796182397/IMG_1048_u21vdp.jpg',
-    originalMedium: 'acrylic',
-    variants: [],
-    notYetOrderable: true,
-  },
-  {
     id: 'art-84',
     slug: 'img-1046',
     title: '',
