@@ -78,9 +78,9 @@ export default function FrameDemoPage() {
             table frame
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-neutral-300">
-            Locked to 16x20 this time, as you said — ratio 0.8, same shape as
-            8x10, just the bigger size. Same center point as the frame in
-            the photo.
+            Pulled back to the real opening — the box now sits just inside
+            the wood frame&rsquo;s own border, so the frame stays visible around
+            the art instead of getting covered by it.
           </p>
         </div>
 
@@ -88,7 +88,7 @@ export default function FrameDemoPage() {
           <FrameFit
             roomImage={consoleRoom}
             slots={[
-              { frame: { top: 13.3, left: 25.43, width: 30.64, height: 38.3 }, artworkImage: ARTWORK },
+              { frame: { top: 15.8, left: 31.1, width: 14.8, height: 32.8 }, artworkImage: ARTWORK },
             ]}
           />
         </div>
