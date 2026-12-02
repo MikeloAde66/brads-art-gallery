@@ -36,56 +36,64 @@ export default function RoomVisualizer() {
   if (!activeCategory || !photo) return null;
 
   return (
-    <div className="mx-auto max-w-4xl">
-      <div className="mb-8 flex flex-wrap gap-2">
-        {availableCategories.map((category) => (
-          <button
-            key={category}
-            type="button"
-            onClick={() => handleSelectCategory(category)}
-            className={`rounded-full border px-4 py-1.5 text-xs uppercase tracking-[0.1em] transition-colors ${
-              activeCategory === category
-                ? 'border-neutral-100 bg-neutral-100 text-neutral-950'
-                : 'border-neutral-700 text-neutral-300 hover:border-neutral-500'
-            }`}
-          >
-            {ROOM_CATEGORY_LABELS[category]}
-          </button>
-        ))}
-      </div>
+    // The photo IS the page background — full-bleed, behind everything in
+    // this section, not a framed box inset in the page. Per Brad: "THE CSS
+    // FOR THE ENTIRE PAGE."
+    <div
+      className="relative flex min-h-[80vh] w-full flex-col bg-neutral-950 bg-cover bg-center"
+      style={{ backgroundImage: `url(${resolveRoomImage(photo)})` }}
+    >
+      {/* Dark scrim so the heading/tabs stay readable over any photo. */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/60" />
 
-      <div className="relative flex min-h-[420px] w-full items-center justify-center overflow-hidden bg-neutral-900">
-        {/* Plain room photo — a static Cloudinary delivery URL, not a render. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={resolveRoomImage(photo)}
-          alt={`${ROOM_CATEGORY_LABELS[activeCategory]} setting`}
-          className="h-full w-full object-contain"
-        />
-      </div>
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-16 pt-24 sm:pt-32">
+        <p className="text-xs uppercase tracking-[0.25em] text-neutral-300">See It On Your Wall</p>
+        <h1 className="mt-4 font-serif text-4xl leading-tight text-neutral-50 sm:text-5xl">Rooms</h1>
+        <p className="mt-5 max-w-2xl text-sm leading-relaxed text-neutral-200 sm:text-base">
+          Browse real room settings by type — living room, dining room, family room, gallery
+          wall, bedroom, office, kitchen — to get a feel for scale and placement before you buy.
+        </p>
 
-      {photos.length > 1 && (
-        <div className="mt-4 flex items-center justify-end gap-3">
-          <button
-            type="button"
-            onClick={() => setPhotoIndex((i) => Math.max(0, i - 1))}
-            disabled={photoIndex === 0}
-            aria-label="Previous photo"
-            className="rounded-full border border-neutral-700 p-1.5 text-neutral-300 transition-colors hover:border-neutral-500 disabled:opacity-30"
-          >
-            &lt;
-          </button>
-          <button
-            type="button"
-            onClick={() => setPhotoIndex((i) => Math.min(photos.length - 1, i + 1))}
-            disabled={photoIndex >= photos.length - 1}
-            aria-label="Next photo"
-            className="rounded-full border border-neutral-700 p-1.5 text-neutral-300 transition-colors hover:border-neutral-500 disabled:opacity-30"
-          >
-            &gt;
-          </button>
+        <div className="mt-8 flex flex-wrap gap-2">
+          {availableCategories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              onClick={() => handleSelectCategory(category)}
+              className={`rounded-full border px-4 py-1.5 text-xs uppercase tracking-[0.1em] backdrop-blur-sm transition-colors ${
+                activeCategory === category
+                  ? 'border-neutral-100 bg-neutral-100 text-neutral-950'
+                  : 'border-neutral-300/50 text-neutral-100 hover:border-neutral-100'
+              }`}
+            >
+              {ROOM_CATEGORY_LABELS[category]}
+            </button>
+          ))}
         </div>
-      )}
+
+        {photos.length > 1 && (
+          <div className="mt-auto flex items-center gap-3 pt-24">
+            <button
+              type="button"
+              onClick={() => setPhotoIndex((i) => Math.max(0, i - 1))}
+              disabled={photoIndex === 0}
+              aria-label="Previous photo"
+              className="rounded-full border border-neutral-300/50 p-1.5 text-neutral-100 backdrop-blur-sm transition-colors hover:border-neutral-100 disabled:opacity-30"
+            >
+              &lt;
+            </button>
+            <button
+              type="button"
+              onClick={() => setPhotoIndex((i) => Math.min(photos.length - 1, i + 1))}
+              disabled={photoIndex >= photos.length - 1}
+              aria-label="Next photo"
+              className="rounded-full border border-neutral-300/50 p-1.5 text-neutral-100 backdrop-blur-sm transition-colors hover:border-neutral-100 disabled:opacity-30"
+            >
+              &gt;
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
