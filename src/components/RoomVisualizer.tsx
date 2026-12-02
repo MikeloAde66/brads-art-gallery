@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import {
   MORE_ROOMS,
   ROOM_BACKGROUNDS,
@@ -12,6 +13,7 @@ import {
 } from '@/data/rooms';
 
 export default function RoomVisualizer() {
+  const searchParams = useSearchParams();
   // Only show a tab for a category that actually has at least one photo —
   // no blank, dead-end filters.
   const availableCategories = useMemo(() => {
@@ -36,10 +38,27 @@ export default function RoomVisualizer() {
   const [moreRoomId, setMoreRoomId] = useState<string>('');
   const moreRoom = MORE_ROOMS.find((r) => r.id === moreRoomId);
 
+  // A painting "sent" here from a product page via ?room=<id>&art=<image
+  // url>. Plain overlay only — no frame-fit, no gateway, nothing built.
+  // Just shows the picked room and drops the image on top of it.
+  const [sentArt, setSentArt] = useState<string | null>(null);
+
+  useEffect(() => {
+    const roomParam = searchParams.get('room');
+    const artParam = searchParams.get('art');
+    if (roomParam && MORE_ROOMS.some((r) => r.id === roomParam)) {
+      setActive(null);
+      setMoreRoomId(roomParam);
+    }
+    if (artParam) setSentArt(artParam);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+
   const handleSelectCategory = (category: RoomCategory) => {
     setActive(category);
     setPhotoIndex(0);
     setMoreRoomId('');
+    setSentArt(null);
   };
 
   if (!activeCategory || !photo) return null;
@@ -58,6 +77,20 @@ export default function RoomVisualizer() {
     >
       {/* Dark scrim so the heading/tabs stay readable over any photo. */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/60" />
+
+      {/* Plain "sent" painting — just the image shown over the room photo.
+       *  No frame-fit, no gateway math, nothing built — per Brad: route the
+       *  painting to the room, that's it. */}
+      {sentArt && (
+        <div className="pointer-events-none absolute inset-0 z-[5] flex items-center justify-center p-10">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={sentArt}
+            alt="Selected painting"
+            className="max-h-[55%] max-w-[45%] rounded-sm object-contain shadow-2xl"
+          />
+        </div>
+      )}
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-16 pt-24 sm:pt-32">
         <p className="text-xs uppercase tracking-[0.25em] text-neutral-300">See It On Your Wall</p>
@@ -85,7 +118,10 @@ export default function RoomVisualizer() {
 
           <select
             value={moreRoomId}
-            onChange={(e) => setMoreRoomId(e.target.value)}
+            onChange={(e) => {
+              setMoreRoomId(e.target.value);
+              setSentArt(null);
+            }}
             className="rounded-full border border-neutral-300/50 bg-neutral-950/60 px-4 py-1.5 text-xs uppercase tracking-[0.1em] text-neutral-100 backdrop-blur-sm transition-colors hover:border-neutral-100"
           >
             <option value="">More Rooms</option>

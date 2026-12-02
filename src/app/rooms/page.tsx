@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import RoomVisualizer from '@/components/RoomVisualizer';
 
 export const metadata: Metadata = {
@@ -8,7 +9,9 @@ export const metadata: Metadata = {
 export default function RoomsPage() {
   return (
     <main className="flex-1">
-      <RoomVisualizer />
+      <Suspense fallback={null}>
+        <RoomVisualizer />
+      </Suspense>
     </main>
   );
 }

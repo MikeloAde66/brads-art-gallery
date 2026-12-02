@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { ChevronLeft, ChevronRight, Heart } from 'lucide-react';
 import type { Artwork, ArtworkVariant } from '@/data/artworks';
 import { FRAME_STYLES, MAT_OPTIONS, getSizePreset } from '@/data/printOptions';
@@ -151,6 +152,13 @@ export default function PrintConfigurator({ artwork, artistName, onPrev, onNext 
             {justAdded ? 'Added' : 'Add to Cart'}
           </button>
         </div>
+
+        <Link
+          href={`/rooms?room=hgmsf3&art=${encodeURIComponent(artwork.image)}`}
+          className="mt-4 inline-block w-fit rounded-full border border-neutral-700 px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-neutral-300 transition-colors hover:border-neutral-500 hover:text-neutral-100"
+        >
+          See It In This Room
+        </Link>
 
         <div className="mt-6">
           <p className="text-xs uppercase tracking-widest text-neutral-500">Print Type</p>
