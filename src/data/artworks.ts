@@ -720,6 +720,8 @@ export const ARTWORKS: Artwork[] = [
     theme: 'impasto',
     // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
     image: "https://inventory.finerworks.com/e4473aae-0a52-4b20-b496-e8580694d7e3/f172098606637225998__fantasy_thingy/preview/f172098606637225998__fantasy_thingy.JPG",
+    curatorNote:
+      "Electric cobalt and midnight shadows rise like a dream-built metropolis through a pastel dawn. Sharp architectural lines dissolve into mist and stray sparks of gold and magenta, capturing the restless pulse of a city caught between waking and memory.",
     variants: [
       {
         id: 'var-39a',
