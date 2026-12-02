@@ -48,10 +48,10 @@ export const ROOM_CATEGORY_LABELS: Record<RoomCategory, string> = {
 // Fixed tab order; a category with zero photos simply doesn't get a tab
 // (see RoomVisualizer) rather than showing a blank, dead-end filter.
 export const ROOM_CATEGORY_ORDER: RoomCategory[] = [
+  'gallery-wall',
   'living-room',
   'dining-room',
   'family-room',
-  'gallery-wall',
   'bedroom',
   'office',
   'kitchen',
@@ -60,21 +60,30 @@ export const ROOM_CATEGORY_ORDER: RoomCategory[] = [
 export interface RoomBackground {
   id: string;
   category: RoomCategory;
-  /** Cloudinary public_id under the `rooms/` folder. */
-  cloudinaryPublicId: string;
+  /** Either a Cloudinary public_id under the `rooms/` folder, or a local
+   *  path under /public (e.g. '/images/rooms/gallery-wall-1.jpg') for a
+   *  photo Brad sent directly rather than uploading to Cloudinary. */
+  cloudinaryPublicId?: string;
+  image?: string;
+}
+
+/** Resolves a RoomBackground to the actual <img> src. */
+export function resolveRoomImage(room: RoomBackground): string {
+  if (room.image) return room.image;
+  if (room.cloudinaryPublicId) return buildCloudinaryDeliveryUrl(room.cloudinaryPublicId);
+  return '';
 }
 
 export const ROOM_BACKGROUNDS: RoomBackground[] = [
+  // Brad sent this one directly (12/2) rather than uploading to
+  // Cloudinary — it's checked into the repo at public/images/rooms/ and
+  // listed first so it's what shows when the page loads.
+  { id: 'gallery-wall-1', category: 'gallery-wall', image: '/images/rooms/gallery-wall-1.jpg' },
   { id: 'living-room-1', category: 'living-room', cloudinaryPublicId: 'rooms/room-living-room-1' },
   { id: 'living-room-2', category: 'living-room', cloudinaryPublicId: 'rooms/room-living-room-2' },
   { id: 'office-1', category: 'office', cloudinaryPublicId: 'rooms/room-office-1' },
   { id: 'office-2', category: 'office', cloudinaryPublicId: 'rooms/room-office-2' },
   { id: 'bedroom-1', category: 'bedroom', cloudinaryPublicId: 'rooms/room-bedroom-1' },
-  // Dining Room, Family Room, Kitchen, and Gallery Wall have no photos
-  // uploaded yet — their tabs won't appear until at least one does.
-  // The dark industrial-room photo Brad sent on 12/2 is queued for
-  // Gallery Wall as `rooms/room-gallery-wall-1` once it's actually in
-  // Cloudinary (my sandbox can't push the file there directly — network
-  // policy blocks a direct upload from here — so it's on Brad to add it,
-  // or send a URL I can pull from instead).
+  // Dining Room, Family Room, and Kitchen have no photos yet — their
+  // tabs won't appear until at least one does.
 ];

@@ -5,7 +5,7 @@ import {
   ROOM_BACKGROUNDS,
   ROOM_CATEGORY_LABELS,
   ROOM_CATEGORY_ORDER,
-  buildCloudinaryDeliveryUrl,
+  resolveRoomImage,
   type RoomCategory,
 } from '@/data/rooms';
 
@@ -58,7 +58,7 @@ export default function RoomVisualizer() {
         {/* Plain room photo — a static Cloudinary delivery URL, not a render. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={buildCloudinaryDeliveryUrl(photo.cloudinaryPublicId)}
+          src={resolveRoomImage(photo)}
           alt={`${ROOM_CATEGORY_LABELS[activeCategory]} setting`}
           className="h-full w-full object-contain"
         />
