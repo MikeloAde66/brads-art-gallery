@@ -806,6 +806,8 @@ export const ARTWORKS: Artwork[] = [
     theme: 'impasto',
     // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
     image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/e0b19712-e19e-4413-aa2f-42bde12860e4/preview.jpg",
+    curatorNote:
+      "Beneath a cathedral of ancient live oaks and whispering Spanish moss, sunlight dances across sacred ground at Charles Town Landing. A testament to the Lowcountry's poignant beauty, where nature's timeless grace stands watch over profound history.",
     variants: [
       {
         id: 'var-42a',
