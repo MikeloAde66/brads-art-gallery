@@ -37,6 +37,13 @@ export interface Artwork {
    *  own small curator description, not a shared/generic one. Unset until
    *  he writes one for a given piece. */
   curatorNote?: string;
+  /** Which MORE_ROOMS id the "See It In This Room" button sends this piece
+   *  to. Per Brad (12/2): "designate files so they all don't go to this
+   *  wall. only the files close to this frame size" — not every painting
+   *  should land on the same room; a piece should go to the frame whose
+   *  shape actually fits it. Defaults to 'hgmsf3' (the original room) when
+   *  unset. */
+  roomId?: string;
 }
 
 export const ARTWORKS: Artwork[] = [
@@ -720,6 +727,12 @@ export const ARTWORKS: Artwork[] = [
     theme: 'impasto',
     // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
     image: "https://inventory.finerworks.com/e4473aae-0a52-4b20-b496-e8580694d7e3/f172098606637225998__fantasy_thingy/preview/f172098606637225998__fantasy_thingy.JPG",
+    curatorNote:
+      "Electric cobalt and midnight shadows rise like a dream-built metropolis through a pastel dawn. Sharp architectural lines dissolve into mist and stray sparks of gold and magenta, capturing the restless pulse of a city caught between waking and memory.",
+    // Portrait-shaped piece — close to the Office Desk mockup's frame, so
+    // it routes there instead of the default hgmsf3 wall (12/2: "only the
+    // files close to this frame size").
+    roomId: 'vgkihh',
     variants: [
       {
         id: 'var-39a',
