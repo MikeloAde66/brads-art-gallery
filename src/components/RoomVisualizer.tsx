@@ -82,9 +82,10 @@ export default function RoomVisualizer() {
     : resolveRoomImage(photo);
 
   return (
-    // The photo IS the page background — full-bleed, behind everything in
-    // this section, not a framed box inset in the page. Per Brad: "THE CSS
-    // FOR THE ENTIRE PAGE."
+    <>
+    {/* The photo IS the page background — full-bleed, behind everything in
+        this section, not a framed box inset in the page. Per Brad: "THE CSS
+        FOR THE ENTIRE PAGE." */}
     <div
       className="relative flex min-h-[80vh] w-full flex-col bg-neutral-950 bg-cover bg-center"
       style={{ backgroundImage: `url(${backgroundImage})` }}
@@ -96,27 +97,12 @@ export default function RoomVisualizer() {
        *  No frame-fit, no gateway math, nothing built — per Brad: route the
        *  painting to the room, that's it. */}
       {sentArt && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-24 top-[40%] z-[5] flex items-center justify-center p-6 sm:top-[46%]">
+        <div className="pointer-events-none absolute inset-x-0 bottom-6 top-[40%] z-[5] flex items-center justify-center p-6 sm:top-[46%]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={sentArt}
             alt="Selected painting"
             className="max-h-full max-w-[42%] rounded-sm object-contain shadow-2xl"
-          />
-        </div>
-      )}
-
-      {/* Curator's note — locked to whichever image is on screen, typed out
-       *  once and left showing (no loop, no repeat). Per Brad: "lock the
-       *  quote to the image... each image gets a small curator
-       *  description." */}
-      {activeCaption && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-10 z-10 flex justify-center px-6">
-          <TypewriterCaption
-            key={captionKey}
-            captionKey={captionKey}
-            text={activeCaption}
-            className="max-w-xl text-center font-serif text-base italic leading-relaxed text-neutral-100 drop-shadow-lg sm:text-lg"
           />
         </div>
       )}
@@ -202,5 +188,21 @@ export default function RoomVisualizer() {
         />
       </div>
     </div>
+
+    {/* Curator's note — kept in the plain black band below the photo (per
+     *  Brad: "stay in the black so people can read it"), never over the
+     *  image itself. Locked to whichever image is on screen, typed out
+     *  once and left showing (no loop, no repeat). */}
+    {activeCaption && (
+      <div className="w-full bg-neutral-950 px-6 py-10">
+        <TypewriterCaption
+          key={captionKey}
+          captionKey={captionKey}
+          text={activeCaption}
+          className="mx-auto max-w-xl text-center font-serif text-base italic leading-relaxed text-neutral-100 sm:text-lg"
+        />
+      </div>
+    )}
+    </>
   );
 }
