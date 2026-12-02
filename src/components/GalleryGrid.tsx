@@ -17,10 +17,21 @@ interface GalleryGridProps {
    *  photo (no title/price/product text) — per Brad, this page isn't a
    *  sales page. Shop page keeps the full ProductModal when this is unset. */
   enlargeOnly?: boolean;
+  /** Media page per-medium sections: no title/medium/price caption under the
+   *  thumbnails — just the photo, per Brad. */
+  hideCaption?: boolean;
+  /** Show only this many thumbnails at a time, with a next/prev arrow to
+   *  page through the rest, instead of the whole set at once. Unset shows
+   *  everything (current behavior — used for Acrylic for now). */
+  pageSize?: number;
 }
 
-export default function GalleryGrid({ artworks, hideAmbientVideo, enlargeOnly }: GalleryGridProps) {
+export default function GalleryGrid({ artworks, hideAmbientVideo, enlargeOnly, hideCaption, pageSize }: GalleryGridProps) {
   const [selectedArtwork, setSelectedArtwork] = useState<Artwork | null>(null);
+  const [page, setPage] = useState(0);
+
+  const pageCount = pageSize ? Math.max(1, Math.ceil(artworks.length / pageSize)) : 1;
+  const visibleArtworks = pageSize ? artworks.slice(page * pageSize, page * pageSize + pageSize) : artworks;
 
   const selectedIndex = selectedArtwork ? artworks.findIndex((a) => a.id === selectedArtwork.id) : -1;
   const handlePrev =
@@ -35,15 +46,39 @@ export default function GalleryGrid({ artworks, hideAmbientVideo, enlargeOnly }:
       {/* Temporary: no hero slot for now — keeping the top clean while we test the bg video. */}
       {artworks.length > 0 && (
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
-          {artworks.map((artwork, index) => (
+          {visibleArtworks.map((artwork, index) => (
             <ArtworkCard
               key={artwork.id}
               artwork={artwork}
               index={index}
               onSelect={setSelectedArtwork}
               compact
+              hideCaption={hideCaption}
             />
           ))}
+        </div>
+      )}
+
+      {pageSize && pageCount > 1 && (
+        <div className="mt-6 flex items-center justify-end gap-3">
+          <button
+            type="button"
+            onClick={() => setPage((p) => Math.max(0, p - 1))}
+            disabled={page === 0}
+            aria-label="Previous"
+            className="rounded-full border border-neutral-700 p-1.5 text-neutral-300 transition-colors hover:border-neutral-500 disabled:opacity-30"
+          >
+            &lt;
+          </button>
+          <button
+            type="button"
+            onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
+            disabled={page >= pageCount - 1}
+            aria-label="Next"
+            className="rounded-full border border-neutral-700 p-1.5 text-neutral-300 transition-colors hover:border-neutral-500 disabled:opacity-30"
+          >
+            &gt;
+          </button>
         </div>
       )}
 

@@ -64,11 +64,7 @@ export default function MediaPage() {
   return (
     <main className="relative flex-1">
       <section className="mx-auto max-w-6xl px-6 pb-8 pt-24 text-center sm:pt-32">
-        <p className="text-xs uppercase tracking-[0.25em] text-neutral-500">Original Mediums</p>
-        <h1 className="mt-4 font-serif text-3xl text-neutral-50">Charcoal · Acrylic · Liquid Lead · Oil</h1>
-        <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-neutral-400">
-          Browse originals grouped by how they were made.
-        </p>
+        <h1 className="font-serif text-3xl text-neutral-50">Charcoal · Acrylic · Liquid Lead · Oil</h1>
       </section>
 
       {originalWorks.length > 0 && (
@@ -82,7 +78,6 @@ export default function MediaPage() {
 
       <section className="mx-auto max-w-6xl px-6 py-16">
         <h2 className="font-serif text-xl text-neutral-100">Behind the Easel</h2>
-        <p className="mt-2 text-sm text-neutral-500">Raw clips of Brad at work — sort these into the mediums above as they&apos;re identified.</p>
         <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
           {PROCESS_VIDEOS.map((video) => {
             const finished = video.artworkSlug ? ARTWORKS.find((a) => a.slug === video.artworkSlug) : undefined;
@@ -119,7 +114,13 @@ export default function MediaPage() {
           <section key={id} className="mx-auto max-w-6xl px-6 py-16">
             <h2 className="font-serif text-xl text-neutral-100">{label}</h2>
             <div className="mt-6">
-              <GalleryGrid artworks={pieces} hideAmbientVideo enlargeOnly />
+              <GalleryGrid
+                artworks={pieces}
+                hideAmbientVideo
+                enlargeOnly
+                hideCaption
+                pageSize={id === 'acrylic' ? undefined : 9}
+              />
             </div>
           </section>
         );

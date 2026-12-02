@@ -9,6 +9,8 @@ interface ArtworkCardProps {
   index: number;
   onSelect: (artwork: Artwork) => void;
   compact?: boolean;
+  /** Media page per-medium grids: just the photo, no title/medium/price caption. */
+  hideCaption?: boolean;
 }
 
 const cardVariants = {
@@ -31,7 +33,7 @@ function uniqueInOrder<T>(values: T[]): T[] {
   return Array.from(new Set(values));
 }
 
-export default function ArtworkCard({ artwork, index, onSelect, compact = false }: ArtworkCardProps) {
+export default function ArtworkCard({ artwork, index, onSelect, compact = false, hideCaption = false }: ArtworkCardProps) {
   const hasPrints = artwork.variants.length > 0;
   const mediumLabel = uniqueInOrder(artwork.variants.map((v) => MEDIUM_LABELS[v.medium] ?? v.medium)).join(' & ');
 
@@ -57,28 +59,30 @@ export default function ArtworkCard({ artwork, index, onSelect, compact = false 
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
       </div>
 
-      <div className={compact ? 'mt-3' : 'mt-6 max-w-md'}>
-        <h3 className={compact ? 'font-serif text-sm text-neutral-100' : 'font-serif text-xl text-neutral-100'}>
-          {artwork.title}
-        </h3>
-        {mediumLabel && (
-          <p className={compact ? 'mt-1 text-[10px] uppercase tracking-[0.1em] text-neutral-500' : 'mt-1 text-xs uppercase tracking-[0.15em] text-neutral-500'}>
-            {mediumLabel}
-          </p>
-        )}
+      {!hideCaption && (
+        <div className={compact ? 'mt-3' : 'mt-6 max-w-md'}>
+          <h3 className={compact ? 'font-serif text-sm text-neutral-100' : 'font-serif text-xl text-neutral-100'}>
+            {artwork.title}
+          </h3>
+          {mediumLabel && (
+            <p className={compact ? 'mt-1 text-[10px] uppercase tracking-[0.1em] text-neutral-500' : 'mt-1 text-xs uppercase tracking-[0.15em] text-neutral-500'}>
+              {mediumLabel}
+            </p>
+          )}
 
-        {!compact && (
-          <p className="mt-4 text-xs uppercase tracking-[0.1em] text-neutral-300">
-            Original Work Available <span className="text-neutral-600">·</span> Inquire for Private Acquisition
-          </p>
-        )}
+          {!compact && (
+            <p className="mt-4 text-xs uppercase tracking-[0.1em] text-neutral-300">
+              Original Work Available <span className="text-neutral-600">·</span> Inquire for Private Acquisition
+            </p>
+          )}
 
-        {hasPrints && (
-          <p className={compact ? 'mt-1 text-[10px] text-neutral-500' : 'mt-1 text-xs text-neutral-500'}>
-            {compact ? 'Prints from $180' : 'Archival Prints Available from $180'}
-          </p>
-        )}
-      </div>
+          {hasPrints && (
+            <p className={compact ? 'mt-1 text-[10px] text-neutral-500' : 'mt-1 text-xs text-neutral-500'}>
+              {compact ? 'Prints from $180' : 'Archival Prints Available from $180'}
+            </p>
+          )}
+        </div>
+      )}
     </motion.button>
   );
 }
