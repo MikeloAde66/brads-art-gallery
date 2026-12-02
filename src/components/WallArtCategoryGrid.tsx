@@ -60,7 +60,15 @@ export default function WallArtCategoryGrid({ artworks }: WallArtCategoryGridPro
         ))}
       </div>
 
-      <GalleryGrid artworks={filtered} />
+      {/* key=activeMedium: forces a fresh GalleryGrid (page 0) each time the
+          tab changes, so switching back to Acrylic doesn't reopen on
+          whatever page you'd scrolled to before. */}
+      <GalleryGrid
+        key={activeMedium}
+        artworks={filtered}
+        pageSize={activeMedium === 'acrylic' ? 12 : undefined}
+        paginationStyle="numbered"
+      />
     </div>
   );
 }

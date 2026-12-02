@@ -24,9 +24,20 @@ interface GalleryGridProps {
    *  page through the rest, instead of the whole set at once. Unset shows
    *  everything (current behavior — used for Acrylic for now). */
   pageSize?: number;
+  /** 'arrows' (default) = the Media page's plain </> buttons. 'numbered' =
+   *  Shop's Acrylic Prints tab — a Previous / 1 2 3… / Next bar, since that
+   *  category has far more pieces than Canvas/Paper/Metal. */
+  paginationStyle?: 'arrows' | 'numbered';
 }
 
-export default function GalleryGrid({ artworks, hideAmbientVideo, enlargeOnly, hideCaption, pageSize }: GalleryGridProps) {
+export default function GalleryGrid({
+  artworks,
+  hideAmbientVideo,
+  enlargeOnly,
+  hideCaption,
+  pageSize,
+  paginationStyle = 'arrows',
+}: GalleryGridProps) {
   const [selectedArtwork, setSelectedArtwork] = useState<Artwork | null>(null);
   const [page, setPage] = useState(0);
 
@@ -65,7 +76,7 @@ export default function GalleryGrid({ artworks, hideAmbientVideo, enlargeOnly, h
         </div>
       )}
 
-      {pageSize && pageCount > 1 && (
+      {pageSize && pageCount > 1 && paginationStyle === 'arrows' && (
         <div className="mt-6 flex items-center justify-end gap-3">
           <button
             type="button"
@@ -84,6 +95,42 @@ export default function GalleryGrid({ artworks, hideAmbientVideo, enlargeOnly, h
             className="rounded-full border border-neutral-700 p-1.5 text-neutral-300 transition-colors hover:border-neutral-500 disabled:opacity-30"
           >
             &gt;
+          </button>
+        </div>
+      )}
+
+      {pageSize && pageCount > 1 && paginationStyle === 'numbered' && (
+        <div className="mx-auto mt-10 flex w-fit items-center gap-1 rounded-full border border-neutral-700 px-2 py-2 text-sm">
+          <button
+            type="button"
+            onClick={() => setPage((p) => Math.max(0, p - 1))}
+            disabled={page === 0}
+            className="rounded-full px-3 py-1.5 text-neutral-400 transition-colors hover:text-neutral-200 disabled:opacity-30"
+          >
+            Previous
+          </button>
+          {Array.from({ length: pageCount }, (_, i) => i).map((i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => setPage(i)}
+              aria-current={i === page ? 'page' : undefined}
+              className={`h-8 w-8 rounded-full transition-colors ${
+                i === page
+                  ? 'bg-neutral-100 text-neutral-950'
+                  : 'text-neutral-300 hover:bg-neutral-800'
+              }`}
+            >
+              {i + 1}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
+            disabled={page >= pageCount - 1}
+            className="rounded-full px-3 py-1.5 text-emerald-400 transition-colors hover:text-emerald-300 disabled:opacity-30"
+          >
+            Next
           </button>
         </div>
       )}
