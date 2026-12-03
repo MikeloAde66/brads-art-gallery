@@ -102,6 +102,12 @@ export const MORE_ROOMS: MoreRoomOption[] = [
   { id: 'qvgn9r', label: 'Room — qvgn9r', cloudinaryPublicId: 'pexels-robin-schreiner-1188739-2261165_qvgn9r' },
   { id: 'c1s83v', label: 'Room — c1s83v', cloudinaryPublicId: 'pexels-technobulka-7836571_c1s83v' },
   { id: 'hgmsf3', label: 'Room — hgmsf3', cloudinaryPublicId: 'pexels-zandatsu-18132318_hgmsf3' },
+  // Two naked walls Brad added (12/2) — bare concrete/plaster with gallery
+  // spotlights, no baked-in frame graphic. Per Brad: these are "place an
+  // image and get a curator output" walls, meant to break up the pattern
+  // with a different lighting atmosphere from the others.
+  { id: 'c2asvu', label: 'Spotlight Wall — Dark', cloudinaryPublicId: 'Gemini_Generated_Image_1otbxg1otbxg1otb_copy_c2asvu' },
+  { id: 'syvvv9', label: 'Spotlight Wall — Bright', cloudinaryPublicId: 'Gemini_Generated_Image_1otbxg1otbxg1otb_syvvv9' },
 ];
 
 export const ROOM_BACKGROUNDS: RoomBackground[] = [
