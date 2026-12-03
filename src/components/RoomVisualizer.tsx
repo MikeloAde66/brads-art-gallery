@@ -13,6 +13,22 @@ import {
 } from '@/data/rooms';
 import TypewriterCaption from './TypewriterCaption';
 
+// Where the "sent" painting sits on a given wall, and how big — per Brad
+// (12/2): "you don't have to stay stuck in the middle on every print...
+// use the right side to place the painting away from the text... this has
+// to be loose." Default (no artPlacement on the room) leans right at a
+// medium size, clear of the left-side heading/tab text.
+const ANCHOR_JUSTIFY: Record<'left' | 'center' | 'right', string> = {
+  left: 'justify-start pl-6 sm:pl-12',
+  center: 'justify-center',
+  right: 'justify-end pr-6 sm:pr-12',
+};
+const SIZE_MAX_WIDTH: Record<'sm' | 'md' | 'lg', string> = {
+  sm: 'max-w-[26%]',
+  md: 'max-w-[36%]',
+  lg: 'max-w-[46%]',
+};
+
 export default function RoomVisualizer() {
   const searchParams = useSearchParams();
   // Only show a tab for a category that actually has at least one photo —
@@ -81,6 +97,8 @@ export default function RoomVisualizer() {
     ? buildCloudinaryDeliveryUrl(moreRoom.cloudinaryPublicId)
     : resolveRoomImage(photo);
 
+  const artPlacement = moreRoom?.artPlacement ?? { anchor: 'right' as const, size: 'md' as const };
+
   return (
     <>
     {/* The photo IS the page background — full-bleed, behind everything in
@@ -101,12 +119,14 @@ export default function RoomVisualizer() {
        *  object for you is to get the picture position on the wall not
        *  half way on the wall... don't make my work look tacky." */}
       {sentArt && (
-        <div className="pointer-events-none absolute inset-x-0 top-[14%] bottom-[24%] z-[5] flex items-center justify-center p-6">
+        <div
+          className={`pointer-events-none absolute inset-x-0 top-[14%] bottom-[24%] z-[5] flex items-center p-6 ${ANCHOR_JUSTIFY[artPlacement.anchor]}`}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={sentArt}
             alt="Selected painting"
-            className="max-h-full max-w-[38%] rounded-sm object-contain shadow-2xl"
+            className={`max-h-full rounded-sm object-contain shadow-2xl ${SIZE_MAX_WIDTH[artPlacement.size]}`}
           />
         </div>
       )}

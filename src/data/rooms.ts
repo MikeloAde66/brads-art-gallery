@@ -90,6 +90,15 @@ export interface MoreRoomOption {
    *  typed out once on screen, not a shared caption. Unset until Brad
    *  writes one for this photo. */
   caption?: string;
+  /** Where/how big the "sent" painting sits on this specific wall. Per
+   *  Brad (12/2): "You don't have to stay stuck in the middle on every
+   *  print. Go with different sizes. Use the right side to place the
+   *  painting away from the text... This has to be loose." Unset falls
+   *  back to RoomVisualizer's default (right side, medium). */
+  artPlacement?: {
+    anchor: 'left' | 'center' | 'right';
+    size: 'sm' | 'md' | 'lg';
+  };
 }
 
 export const MORE_ROOMS: MoreRoomOption[] = [
@@ -101,14 +110,17 @@ export const MORE_ROOMS: MoreRoomOption[] = [
   { id: 'fzau2h', label: 'Room — fzau2h', cloudinaryPublicId: 'pexels-pu-ca-adryan-163345030-12991230_fzau2h' },
   { id: 'qvgn9r', label: 'Room — qvgn9r', cloudinaryPublicId: 'pexels-robin-schreiner-1188739-2261165_qvgn9r' },
   { id: 'c1s83v', label: 'Room — c1s83v', cloudinaryPublicId: 'pexels-technobulka-7836571_c1s83v' },
-  { id: 'hgmsf3', label: 'Room — hgmsf3', cloudinaryPublicId: 'pexels-zandatsu-18132318_hgmsf3' },
+  { id: 'hgmsf3', label: 'Room — hgmsf3', cloudinaryPublicId: 'pexels-zandatsu-18132318_hgmsf3', artPlacement: { anchor: 'right', size: 'md' } },
   // Two naked walls Brad added (12/2) — bare concrete/plaster with gallery
   // spotlights, no baked-in frame graphic. Per Brad: these are "place an
   // image and get a curator output" walls, meant to break up the pattern
-  // with a different lighting atmosphere from the others.
-  { id: 'c2asvu', label: 'Spotlight Wall — Dark', cloudinaryPublicId: 'Gemini_Generated_Image_1otbxg1otbxg1otb_copy_c2asvu' },
-  { id: 'syvvv9', label: 'Spotlight Wall — Bright', cloudinaryPublicId: 'Gemini_Generated_Image_1otbxg1otbxg1otb_syvvv9' },
-  { id: 'u1zuus', label: 'Spotlight Wall — u1zuus', cloudinaryPublicId: 'Gemini_Generated_Image_q7czqrq7czqrq7cz_u1zuus' },
+  // with a different lighting atmosphere from the others. Each one gets
+  // its own placement/size (12/2: "you don't have to stay stuck in the
+  // middle on every print... this has to be loose") so the four panels
+  // actually look different from each other, not the same box reused.
+  { id: 'c2asvu', label: 'Spotlight Wall — Dark', cloudinaryPublicId: 'Gemini_Generated_Image_1otbxg1otbxg1otb_copy_c2asvu', artPlacement: { anchor: 'right', size: 'lg' } },
+  { id: 'syvvv9', label: 'Spotlight Wall — Bright', cloudinaryPublicId: 'Gemini_Generated_Image_1otbxg1otbxg1otb_syvvv9', artPlacement: { anchor: 'right', size: 'sm' } },
+  { id: 'u1zuus', label: 'Spotlight Wall — u1zuus', cloudinaryPublicId: 'Gemini_Generated_Image_q7czqrq7czqrq7cz_u1zuus', artPlacement: { anchor: 'right', size: 'md' } },
 ];
 
 /** The "place an image and get a curator output" walls — bare walls with no
