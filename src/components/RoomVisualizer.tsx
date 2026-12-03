@@ -17,15 +17,20 @@ import TypewriterCaption from './TypewriterCaption';
 // (12/2): "you don't have to stay stuck in the middle on every print...
 // use the right side to place the painting away from the text... this has
 // to be loose." Default (no artPlacement on the room) leans right at a
-// medium size, clear of the left-side heading/tab text. Pulled further in
-// from the right edge (12/2: "line the picture up with the P on the
-// product text... move to your left") and capped in px so it doesn't bleed
-// past the edge on a narrow phone screen the way a pure percentage width
-// could.
-const ANCHOR_JUSTIFY: Record<'left' | 'center' | 'right', string> = {
-  left: 'justify-start pl-[192px]',
+// medium size, clear of the left-side heading/tab text.
+//
+// The "right" anchor is tuned to Brad's most precise ask yet (12/2): "place
+// right where the p begins to spell product. there" — pointing at the "P"
+// in the header's "Products" nav item. Measured live against the deployed
+// header (same `mx-auto max-w-6xl px-6` container used below and in
+// Header.tsx): the "P" sits ~66% across that container's content width.
+// Wrapping this overlay in the identical container/padding (instead of
+// raw px pulled off the viewport edge) means the image lines up with that
+// same "P" at any screen width, not just the one screenshot was taken at.
+const ANCHOR_CLASSES: Record<'left' | 'center' | 'right', string> = {
+  left: 'justify-start',
   center: 'justify-center',
-  right: 'justify-end pr-[192px]',
+  right: 'justify-start pl-[66%]',
 };
 const SIZE_MAX_WIDTH: Record<'sm' | 'md' | 'lg', string> = {
   sm: 'max-w-[min(26%,220px)]',
@@ -123,15 +128,15 @@ export default function RoomVisualizer() {
        *  object for you is to get the picture position on the wall not
        *  half way on the wall... don't make my work look tacky." */}
       {sentArt && (
-        <div
-          className={`pointer-events-none absolute inset-x-0 top-[14%] bottom-[24%] z-[5] flex items-center p-6 ${ANCHOR_JUSTIFY[artPlacement.anchor]}`}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={sentArt}
-            alt="Selected painting"
-            className={`max-h-full rounded-sm object-contain shadow-2xl ${SIZE_MAX_WIDTH[artPlacement.size]}`}
-          />
+        <div className="pointer-events-none absolute inset-x-0 top-[14%] bottom-[24%] z-[5] mx-auto w-full max-w-6xl px-6">
+          <div className={`flex h-full items-center ${ANCHOR_CLASSES[artPlacement.anchor]}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={sentArt}
+              alt="Selected painting"
+              className={`max-h-full rounded-sm object-contain shadow-2xl ${SIZE_MAX_WIDTH[artPlacement.size]}`}
+            />
+          </div>
         </div>
       )}
 
