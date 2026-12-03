@@ -23,9 +23,9 @@ import TypewriterCaption from './TypewriterCaption';
 // past the edge on a narrow phone screen the way a pure percentage width
 // could.
 const ANCHOR_JUSTIFY: Record<'left' | 'center' | 'right', string> = {
-  left: 'justify-start pl-10 sm:pl-16',
+  left: 'justify-start pl-24',
   center: 'justify-center',
-  right: 'justify-end pr-10 sm:pr-16',
+  right: 'justify-end pr-24',
 };
 const SIZE_MAX_WIDTH: Record<'sm' | 'md' | 'lg', string> = {
   sm: 'max-w-[min(26%,220px)]',
