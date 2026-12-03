@@ -95,14 +95,18 @@ export default function RoomVisualizer() {
 
       {/* Plain "sent" painting — just the image shown over the room photo.
        *  No frame-fit, no gateway math, nothing built — per Brad: route the
-       *  painting to the room, that's it. */}
+       *  painting to the room, that's it. Anchored in the upper-middle of
+       *  the frame (not down near the bottom edge) so it reads as hung on
+       *  the wall at eye level, clear of the floor line — per Brad: "the
+       *  object for you is to get the picture position on the wall not
+       *  half way on the wall... don't make my work look tacky." */}
       {sentArt && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-6 top-[40%] z-[5] flex items-center justify-center p-6 sm:top-[46%]">
+        <div className="pointer-events-none absolute inset-x-0 top-[14%] bottom-[24%] z-[5] flex items-center justify-center p-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={sentArt}
             alt="Selected painting"
-            className="max-h-full max-w-[42%] rounded-sm object-contain shadow-2xl"
+            className="max-h-full max-w-[38%] rounded-sm object-contain shadow-2xl"
           />
         </div>
       )}
