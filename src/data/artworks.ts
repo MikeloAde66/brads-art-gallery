@@ -1114,7 +1114,9 @@ export const ARTWORKS: Artwork[] = [
     // library entry "Two dolls 2" (white head wrap, basket, yellow background).
     title: "Two Dolls 2",
     theme: 'impasto',
-    image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-dc41daa8-cd8a-485e-91ef-5597ad164ddc.png",
+    // Swapped the vendor's angled "buynow" mockup for the flat image Brad
+    // sent directly (12/2) after the catalog thumbnail showed up crooked.
+    image: "/images/works/two-dolls-2.png",
     variants: [
       {
         id: 'var-58a',
@@ -1134,7 +1136,9 @@ export const ARTWORKS: Artwork[] = [
     // library entry "Two Dolls 1" (orange head wrap, basket, grey background).
     title: "Two Dolls 1",
     theme: 'impasto',
-    image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-5fb653df-4e0f-4d49-a4c0-192803f0cb34.png",
+    // Swapped the vendor's angled "buynow" mockup for the flat image Brad
+    // sent directly (12/2) after the catalog thumbnail showed up crooked.
+    image: "/images/works/two-dolls-1.png",
     variants: [
       {
         id: 'var-59a',
@@ -1156,7 +1160,9 @@ export const ARTWORKS: Artwork[] = [
     // rather than merging them since that'd change what shows on the shop page.
     title: "Red Sea Dance",
     theme: 'impasto',
-    image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-4c5d919c-750b-4cfa-b413-61d9930844c2.png",
+    // Swapped the vendor's angled "buynow" mockup for the flat image Brad
+    // sent directly (12/2) after the catalog thumbnail showed up crooked.
+    image: "/images/works/red-sea-dance.png",
     variants: [
       {
         id: 'var-60a',
@@ -1175,7 +1181,9 @@ export const ARTWORKS: Artwork[] = [
     // Confirmed via Brad's FinerWorks asset library — Display Title "Old church".
     title: "Old Church",
     theme: 'impasto',
-    image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-c0444ea2-7cca-48e8-8342-f4d17bb8f7b6.png",
+    // Swapped the vendor's angled "buynow" mockup for the flat image Brad
+    // sent directly (12/2) after the catalog thumbnail showed up crooked.
+    image: "/images/works/old-church.png",
     variants: [
       {
         id: 'var-61a',
@@ -1194,7 +1202,9 @@ export const ARTWORKS: Artwork[] = [
     // Confirmed via Brad's FinerWorks asset library — Display Title "pineapple".
     title: "Pineapple",
     theme: 'impasto',
-    image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-15b9cea4-aeb6-44d7-aa30-0aac93a254e0.png",
+    // Swapped the vendor's angled "buynow" mockup for the flat image Brad
+    // sent directly (12/2) after the catalog thumbnail showed up crooked.
+    image: "/images/works/pineapple-fountain.jpg",
     variants: [
       {
         id: 'var-62a',
@@ -1216,7 +1226,10 @@ export const ARTWORKS: Artwork[] = [
     // with two variants instead of two separate catalog listings.
     title: "Row Boat in the Harbor",
     theme: 'impasto',
-    image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-2175763a-6ef5-4a1f-ac7a-a1ab12125959.png",
+    // Swapped the vendor's angled "buynow" mockup for the flat image Brad
+    // sent directly (12/2, via Cloudinary) after the catalog thumbnail
+    // showed up crooked.
+    image: "https://res.cloudinary.com/dgz8wscjl/image/upload/v1796269417/IMG_0483_ephwc7.png",
     variants: [
       {
         id: 'var-63a',
@@ -1250,7 +1263,10 @@ export const ARTWORKS: Artwork[] = [
     // since that match was never confirmed.
     title: "Da French Quadda",
     theme: 'impasto',
-    image: "https://s3.us-east-1.amazonaws.com/images.yakmonkey.com/76672/buynow-82d2fce9-7cd0-4dd7-affe-4f9a2c44afd4.png",
+    // Swapped the vendor's angled "buynow" mockup for the flat image Brad
+    // sent directly (12/2, via Cloudinary) after the catalog thumbnail
+    // showed up crooked.
+    image: "https://res.cloudinary.com/dgz8wscjl/image/upload/v1796002792/artworks/charleston-cobblestone-alley.jpg",
     variants: [
       {
         id: 'var-65a',
