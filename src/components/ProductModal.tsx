@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Artwork } from '@/data/artworks';
+import { NAKED_WALL_ROOM_IDS, pickRandomNakedWallRoomId } from '@/data/rooms';
 import PrintConfigurator from './PrintConfigurator';
 
 const ARTIST_NAME = 'Michael Bradley';
@@ -28,6 +29,16 @@ export default function ProductModal({ artwork, onClose, onPrev, onNext }: Produ
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [onClose, onPrev, onNext]);
+
+  // "See It In This Room" shouldn't always land on the same wall — per
+  // Brad: "all of the painting can be viewed on these walls... how come
+  // they only play on 1 wall?" Pick one of the naked curator walls at
+  // random whenever the piece on screen changes (client-side only, so the
+  // server-rendered and hydrated markup still match on first paint).
+  const [roomId, setRoomId] = useState(NAKED_WALL_ROOM_IDS[0]);
+  useEffect(() => {
+    setRoomId(pickRandomNakedWallRoomId());
+  }, [artwork?.id]);
 
   return (
     <AnimatePresence>
@@ -99,7 +110,7 @@ export default function ProductModal({ artwork, onClose, onPrev, onNext }: Produ
                     Display only — not currently available as a print.
                   </p>
                   <Link
-                    href={`/rooms?room=hgmsf3&art=${encodeURIComponent(artwork.image)}${
+                    href={`/rooms?room=${roomId}&art=${encodeURIComponent(artwork.image)}${
                       artwork.curatorNote ? `&caption=${encodeURIComponent(artwork.curatorNote)}` : ''
                     }`}
                     className="mt-4 inline-block w-fit rounded-full border border-neutral-700 px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-neutral-300 transition-colors hover:border-neutral-500 hover:text-neutral-100"

@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, Heart } from 'lucide-react';
 import type { Artwork, ArtworkVariant } from '@/data/artworks';
+import { NAKED_WALL_ROOM_IDS, pickRandomNakedWallRoomId } from '@/data/rooms';
 import { FRAME_STYLES, MAT_OPTIONS, getSizePreset } from '@/data/printOptions';
 import { priceConfiguration } from '@/lib/pricing';
 import { useCartStore } from '@/store/useCartStore';
@@ -49,6 +50,16 @@ export default function PrintConfigurator({ artwork, artistName, onPrev, onNext 
   const [frameId, setFrameId] = useState('none');
   const [justAdded, setJustAdded] = useState(false);
   const [saved, setSaved] = useState(false);
+
+  // "See It In This Room" shouldn't always land on the same wall — per
+  // Brad: "all of the painting can be viewed on these walls... how come
+  // they only play on 1 wall?" Pick one of the naked curator walls at
+  // random on mount (client-side only, so the server-rendered and
+  // hydrated markup still match).
+  const [roomId, setRoomId] = useState(NAKED_WALL_ROOM_IDS[0]);
+  useEffect(() => {
+    setRoomId(pickRandomNakedWallRoomId());
+  }, [artwork.id]);
 
   const sizeOptions = sizeOptionsFor(medium);
   const matOptions = matOptionsFor(medium, sizeId);
@@ -154,7 +165,7 @@ export default function PrintConfigurator({ artwork, artistName, onPrev, onNext 
         </div>
 
         <Link
-          href={`/rooms?room=hgmsf3&art=${encodeURIComponent(artwork.image)}${
+          href={`/rooms?room=${roomId}&art=${encodeURIComponent(artwork.image)}${
             artwork.curatorNote ? `&caption=${encodeURIComponent(artwork.curatorNote)}` : ''
           }`}
           className="mt-4 inline-block w-fit rounded-full border border-neutral-700 px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-neutral-300 transition-colors hover:border-neutral-500 hover:text-neutral-100"

@@ -110,6 +110,22 @@ export const MORE_ROOMS: MoreRoomOption[] = [
   { id: 'syvvv9', label: 'Spotlight Wall — Bright', cloudinaryPublicId: 'Gemini_Generated_Image_1otbxg1otbxg1otb_syvvv9' },
 ];
 
+/** The "place an image and get a curator output" walls — bare walls with no
+ *  baked-in frame graphic, as opposed to a mockup like Office Desk where
+ *  the art has to nest into a specific frame shape. Per Brad: "all of the
+ *  painting can be viewed on these walls" — every painting's "See It In
+ *  This Room" button should be able to land on any of these, not just one
+ *  fixed room. Add a new naked wall's id here (and to MORE_ROOMS above) and
+ *  every painting's button can start landing there too — including the
+ *  infrared/black and UV/purple walls Brad's planning. */
+export const NAKED_WALL_ROOM_IDS: string[] = ['hgmsf3', 'c2asvu', 'syvvv9'];
+
+/** Picks one of the naked walls at random, so paintings spread across all
+ *  of them instead of always landing on the same one. */
+export function pickRandomNakedWallRoomId(): string {
+  return NAKED_WALL_ROOM_IDS[Math.floor(Math.random() * NAKED_WALL_ROOM_IDS.length)];
+}
+
 export const ROOM_BACKGROUNDS: RoomBackground[] = [
   // Brad sent this one directly (12/2) rather than uploading to
   // Cloudinary — it's checked into the repo at public/images/rooms/ and
