@@ -36,8 +36,9 @@ const ANCHOR_CLASSES: Record<'left' | 'center' | 'right', string> = {
 // (12/2): "Undo this. I rather have the size I had before this," after the
 // per-wall sm/md/lg sizing read as the painting's own size changing
 // between walls. Then, same night: "Too Small. Bigger keep going. you are
-// way off." — pushed well past the old max-w-[38%] baseline.
-const SENT_ART_MAX_WIDTH = 'max-w-[62%]';
+// way off." — pushed well past the old max-w-[38%] baseline. Followed by
+// "a tad bigger. almost there keep going" — one more small step up.
+const SENT_ART_MAX_WIDTH = 'max-w-[68%]';
 
 export default function RoomVisualizer() {
   const searchParams = useSearchParams();
