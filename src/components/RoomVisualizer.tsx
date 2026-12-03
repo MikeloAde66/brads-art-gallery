@@ -17,16 +17,20 @@ import TypewriterCaption from './TypewriterCaption';
 // (12/2): "you don't have to stay stuck in the middle on every print...
 // use the right side to place the painting away from the text... this has
 // to be loose." Default (no artPlacement on the room) leans right at a
-// medium size, clear of the left-side heading/tab text.
+// medium size, clear of the left-side heading/tab text. Pulled further in
+// from the right edge (12/2: "line the picture up with the P on the
+// product text... move to your left") and capped in px so it doesn't bleed
+// past the edge on a narrow phone screen the way a pure percentage width
+// could.
 const ANCHOR_JUSTIFY: Record<'left' | 'center' | 'right', string> = {
-  left: 'justify-start pl-6 sm:pl-12',
+  left: 'justify-start pl-10 sm:pl-16',
   center: 'justify-center',
-  right: 'justify-end pr-6 sm:pr-12',
+  right: 'justify-end pr-10 sm:pr-16',
 };
 const SIZE_MAX_WIDTH: Record<'sm' | 'md' | 'lg', string> = {
-  sm: 'max-w-[26%]',
-  md: 'max-w-[36%]',
-  lg: 'max-w-[46%]',
+  sm: 'max-w-[min(26%,220px)]',
+  md: 'max-w-[min(36%,320px)]',
+  lg: 'max-w-[min(46%,420px)]',
 };
 
 export default function RoomVisualizer() {
