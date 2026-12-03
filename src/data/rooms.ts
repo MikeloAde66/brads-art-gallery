@@ -108,6 +108,7 @@ export const MORE_ROOMS: MoreRoomOption[] = [
   // with a different lighting atmosphere from the others.
   { id: 'c2asvu', label: 'Spotlight Wall — Dark', cloudinaryPublicId: 'Gemini_Generated_Image_1otbxg1otbxg1otb_copy_c2asvu' },
   { id: 'syvvv9', label: 'Spotlight Wall — Bright', cloudinaryPublicId: 'Gemini_Generated_Image_1otbxg1otbxg1otb_syvvv9' },
+  { id: 'u1zuus', label: 'Spotlight Wall — u1zuus', cloudinaryPublicId: 'Gemini_Generated_Image_q7czqrq7czqrq7cz_u1zuus' },
 ];
 
 /** The "place an image and get a curator output" walls — bare walls with no
@@ -118,7 +119,7 @@ export const MORE_ROOMS: MoreRoomOption[] = [
  *  fixed room. Add a new naked wall's id here (and to MORE_ROOMS above) and
  *  every painting's button can start landing there too — including the
  *  infrared/black and UV/purple walls Brad's planning. */
-export const NAKED_WALL_ROOM_IDS: string[] = ['hgmsf3', 'c2asvu', 'syvvv9'];
+export const NAKED_WALL_ROOM_IDS: string[] = ['hgmsf3', 'c2asvu', 'syvvv9', 'u1zuus'];
 
 /** Picks one of the naked walls at random, so paintings spread across all
  *  of them instead of always landing on the same one. */
