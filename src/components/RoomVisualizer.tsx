@@ -32,11 +32,12 @@ const ANCHOR_CLASSES: Record<'left' | 'center' | 'right', string> = {
   center: 'justify-center',
   right: 'justify-start pl-[66%]',
 };
-const SIZE_MAX_WIDTH: Record<'sm' | 'md' | 'lg', string> = {
-  sm: 'max-w-[min(26%,220px)]',
-  md: 'max-w-[min(36%,320px)]',
-  lg: 'max-w-[min(46%,420px)]',
-};
+// One consistent size for the sent painting on every wall — per Brad
+// (12/2): "Undo this. I rather have the size I had before this," after the
+// per-wall sm/md/lg sizing read as the painting's own size changing
+// between walls. Back to the single max-w-[38%] it was before that
+// variation was added.
+const SENT_ART_MAX_WIDTH = 'max-w-[38%]';
 
 export default function RoomVisualizer() {
   const searchParams = useSearchParams();
@@ -106,7 +107,7 @@ export default function RoomVisualizer() {
     ? buildCloudinaryDeliveryUrl(moreRoom.cloudinaryPublicId)
     : resolveRoomImage(photo);
 
-  const artPlacement = moreRoom?.artPlacement ?? { anchor: 'right' as const, size: 'md' as const };
+  const artAnchor = moreRoom?.artPlacement?.anchor ?? 'right';
 
   return (
     <>
@@ -129,12 +130,12 @@ export default function RoomVisualizer() {
        *  half way on the wall... don't make my work look tacky." */}
       {sentArt && (
         <div className="pointer-events-none absolute inset-x-0 top-[14%] bottom-[24%] z-[5] mx-auto w-full max-w-6xl px-6">
-          <div className={`flex h-full items-center ${ANCHOR_CLASSES[artPlacement.anchor]}`}>
+          <div className={`flex h-full items-center ${ANCHOR_CLASSES[artAnchor]}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={sentArt}
               alt="Selected painting"
-              className={`max-h-full rounded-sm object-contain shadow-2xl ${SIZE_MAX_WIDTH[artPlacement.size]}`}
+              className={`max-h-full rounded-sm object-contain shadow-2xl ${SENT_ART_MAX_WIDTH}`}
             />
           </div>
         </div>
