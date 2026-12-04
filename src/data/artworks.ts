@@ -92,6 +92,8 @@ export const ARTWORKS: Artwork[] = [
     title: 'Lowcountry Marsh',
     theme: 'coastal',
     image: '/images/works/lowcountry-marsh.jpg',
+    // Real photograph — per Brad (12/4) goes in the Photo Prints tab.
+    isPhoto: true,
     variants: [
       {
         id: 'var-6a',
@@ -111,6 +113,8 @@ export const ARTWORKS: Artwork[] = [
     title: 'Boat Harbor',
     theme: 'coastal',
     image: '/images/works/boat-harbor.jpg',
+    // Real photograph — per Brad (12/4) goes in the Photo Prints tab.
+    isPhoto: true,
     variants: [
       {
         id: 'var-8a',
@@ -803,6 +807,8 @@ export const ARTWORKS: Artwork[] = [
     theme: 'impasto',
     // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
     image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/e0b19712-e19e-4413-aa2f-42bde12860e4/preview.jpg",
+    // Real photograph — per Brad (12/4) goes in the Photo Prints tab.
+    isPhoto: true,
     curatorNote:
       "Beneath a cathedral of ancient live oaks and whispering Spanish moss, sunlight dances across sacred ground at Charles Town Landing. A testament to the Lowcountry's poignant beauty, where nature's timeless grace stands watch over profound history. This composition highlights the dramatic, arching silhouettes of native oaks against a sunlit clearing. The piece celebrates the Lowcountry's iconic scenery—a landscape defined by quiet dignity, rich heritage, and enduring natural elegance.",
     variants: [
@@ -826,6 +832,8 @@ export const ARTWORKS: Artwork[] = [
     theme: 'impasto',
     // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
     image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/c361cc00-7ae8-400c-bccb-9d28bee6de59/preview.jpg",
+    // Real photograph — per Brad (12/4) goes in the Photo Prints tab.
+    isPhoto: true,
     variants: [
       {
         id: 'var-43a',
@@ -868,6 +876,8 @@ export const ARTWORKS: Artwork[] = [
     theme: 'impasto',
     // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
     image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/f9ac36ca-d355-4a74-bc78-24d28b9194b2/preview.jpg",
+    // Real photograph — per Brad (12/4) goes in the Photo Prints tab.
+    isPhoto: true,
     variants: [
       {
         id: 'var-45a',
@@ -1025,6 +1035,8 @@ export const ARTWORKS: Artwork[] = [
     theme: 'impasto',
     // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
     image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/3811ca1d-f9b8-4e66-8262-bbc67a2c74ee/preview.jpg",
+    // Real photograph — per Brad (12/4) goes in the Photo Prints tab.
+    isPhoto: true,
     variants: [
       {
         id: 'var-52a',
