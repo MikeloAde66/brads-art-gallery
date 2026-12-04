@@ -1241,9 +1241,8 @@ export const ARTWORKS: Artwork[] = [
     // sent directly (12/2, via Cloudinary) after the catalog thumbnail
     // showed up crooked.
     image: "https://res.cloudinary.com/dgz8wscjl/image/upload/v1796269417/IMG_0483_ephwc7.png",
-    // Real photograph, not a painting — per Brad (12/4) goes in the Photo
-    // Prints tab.
-    isPhoto: true,
+    // Not a photo — Brad confirmed (12/4) this is a painted/impressionist
+    // piece, not a real-world photograph. Stays out of Photo Prints.
     variants: [
       {
         id: 'var-63a',
