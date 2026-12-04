@@ -9,64 +9,84 @@ interface WallArtCategoryGridProps {
   artworks: Artwork[];
 }
 
-const CATEGORY_LABELS: Record<Medium, string> = {
+// 'photo' is a content-type category (real photographs), layered on top of
+// the print-medium categories below — not itself a Medium from printOptions.
+type Category = Medium | 'photo';
+
+const CATEGORY_LABELS: Record<Category, string> = {
+  photo: 'Photo Prints',
   canvas: 'Canvas Prints',
   paper: 'Fine Art Paper Prints',
   acrylic: 'Acrylic Prints',
   metal: 'Metal Prints',
 };
 
-// Fixed display order, per Brad: Acrylic, Canvas, Paper, Metal. No "All" tab —
-// a piece with no real FinerWorks SKU belongs to none of these and simply
-// doesn't appear, rather than showing users a blank/unavailable thumbnail.
-const CATEGORY_ORDER: Medium[] = ['acrylic', 'canvas', 'paper', 'metal'];
+// Fixed display order, per Brad (12/4): "add a photo prints button, all of
+// the photo prints go in there" / "move from acrylic prints redirect to
+// photo prints" / "keep all the photo prints together" — Photo Prints now
+// takes the front/default slot Acrylic used to hold. No "All" tab — a piece
+// with no real FinerWorks SKU belongs to none of these and simply doesn't
+// appear, rather than showing users a blank/unavailable thumbnail.
+const CATEGORY_ORDER: Category[] = ['photo', 'acrylic', 'canvas', 'paper', 'metal'];
 
 export default function WallArtCategoryGrid({ artworks }: WallArtCategoryGridProps) {
-  // Only show category tabs for mediums that at least one piece actually offers.
+  // Only show category tabs for categories that at least one piece actually
+  // offers. A piece tagged isPhoto counts only toward Photo Prints — pulled
+  // out of its medium tab so it isn't listed twice (per "keep all the photo
+  // prints together").
   const availableCategories = useMemo(() => {
-    const mediums = new Set<Medium>();
+    const categories = new Set<Category>();
     for (const artwork of artworks) {
+      if (artwork.isPhoto && artwork.variants.length > 0) {
+        categories.add('photo');
+        continue;
+      }
       for (const variant of artwork.variants) {
-        mediums.add(variant.medium);
+        categories.add(variant.medium);
       }
     }
-    return CATEGORY_ORDER.filter((m) => mediums.has(m));
+    return CATEGORY_ORDER.filter((c) => categories.has(c));
   }, [artworks]);
 
-  const [active, setActive] = useState<Medium | null>(null);
-  const activeMedium = active ?? availableCategories[0] ?? null;
+  const [active, setActive] = useState<Category | null>(null);
+  const activeCategory = active ?? availableCategories[0] ?? null;
 
   const filtered = useMemo(() => {
-    if (!activeMedium) return [];
-    return artworks.filter((artwork) => artwork.variants.some((v) => v.medium === activeMedium));
-  }, [artworks, activeMedium]);
+    if (!activeCategory) return [];
+    if (activeCategory === 'photo') {
+      return artworks.filter((artwork) => artwork.isPhoto && artwork.variants.length > 0);
+    }
+    return artworks.filter(
+      (artwork) => !artwork.isPhoto && artwork.variants.some((v) => v.medium === activeCategory)
+    );
+  }, [artworks, activeCategory]);
 
   return (
     <div>
       <div className="mb-8 flex flex-wrap gap-2">
-        {availableCategories.map((medium) => (
+        {availableCategories.map((category) => (
           <button
-            key={medium}
+            key={category}
             type="button"
-            onClick={() => setActive(medium)}
+            onClick={() => setActive(category)}
             className={`rounded-full border px-4 py-1.5 text-xs uppercase tracking-[0.1em] transition-colors ${
-              activeMedium === medium
+              activeCategory === category
                 ? 'border-neutral-100 bg-neutral-100 text-neutral-950'
                 : 'border-neutral-700 text-neutral-300 hover:border-neutral-500'
             }`}
           >
-            {CATEGORY_LABELS[medium]}
+            {CATEGORY_LABELS[category]}
           </button>
         ))}
       </div>
 
-      {/* key=activeMedium: forces a fresh GalleryGrid (page 0) each time the
-          tab changes, so switching back to Acrylic doesn't reopen on
-          whatever page you'd scrolled to before. */}
+      {/* key=activeCategory: forces a fresh GalleryGrid (page 0) each time the
+          tab changes, so switching back to a tab doesn't reopen on whatever
+          page you'd scrolled to before. */}
       <GalleryGrid
-        key={activeMedium}
+        key={activeCategory}
         artworks={filtered}
-        pageSize={activeMedium === 'acrylic' ? 12 : undefined}
+        pageSize={activeCategory === 'acrylic' ? 12 : undefined}
         paginationStyle="numbered"
       />
     </div>

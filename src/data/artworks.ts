@@ -31,6 +31,14 @@ export interface Artwork {
   /** True when this piece has no real FinerWorks SKU yet — real image, not yet
    *  orderable. Site should hide Add to Cart / show 'coming soon' for these. */
   notYetOrderable?: boolean;
+  /** True for an actual photograph (a real-world shot), as opposed to one of
+   *  Brad's paintings. Per Brad (12/4): "add a photo prints button, all of
+   *  the photo prints go in there" / "keep all the photo prints together" —
+   *  powers a dedicated Photo Prints tab on the Shop page instead of these
+   *  showing up mixed into the Acrylic/Canvas/Paper/Metal tabs by print
+   *  medium. Only set where confirmed (real camera-shot subject, not an
+   *  AI-generated or painted piece) — not guessed across the whole catalog. */
+  isPhoto?: boolean;
   /** A short curator's description, locked to this specific piece — shown
    *  with a typewriter effect on the Rooms page when this artwork is sent
    *  there. Per Brad: "lock the quote to the image" — each image gets its
@@ -1205,6 +1213,9 @@ export const ARTWORKS: Artwork[] = [
     // Swapped the vendor's angled "buynow" mockup for the flat image Brad
     // sent directly (12/2) after the catalog thumbnail showed up crooked.
     image: "/images/works/pineapple-fountain.jpg",
+    // Real photograph (Waterfront Park pineapple fountain), not a painting —
+    // per Brad (12/4) goes in the Photo Prints tab.
+    isPhoto: true,
     variants: [
       {
         id: 'var-62a',
@@ -1230,6 +1241,9 @@ export const ARTWORKS: Artwork[] = [
     // sent directly (12/2, via Cloudinary) after the catalog thumbnail
     // showed up crooked.
     image: "https://res.cloudinary.com/dgz8wscjl/image/upload/v1796269417/IMG_0483_ephwc7.png",
+    // Real photograph, not a painting — per Brad (12/4) goes in the Photo
+    // Prints tab.
+    isPhoto: true,
     variants: [
       {
         id: 'var-63a',
@@ -1267,6 +1281,9 @@ export const ARTWORKS: Artwork[] = [
     // sent directly (12/2, via Cloudinary) after the catalog thumbnail
     // showed up crooked.
     image: "https://res.cloudinary.com/dgz8wscjl/image/upload/v1796002792/artworks/charleston-cobblestone-alley.jpg",
+    // Real photograph (Charleston street scene), not a painting — per Brad
+    // (12/4) goes in the Photo Prints tab.
+    isPhoto: true,
     variants: [
       {
         id: 'var-65a',
