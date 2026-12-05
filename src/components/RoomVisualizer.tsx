@@ -38,7 +38,12 @@ const ANCHOR_CLASSES: Record<'left' | 'center' | 'right', string> = {
 // between walls. Then, same night: "Too Small. Bigger keep going. you are
 // way off." — pushed well past the old max-w-[38%] baseline. Followed by
 // "a tad bigger. almost there keep going", then an exact value: "72 %".
-const SENT_ART_MAX_WIDTH = 'max-w-[72%]';
+// Bumped again (12/4): "stretch to the size of the square of the screenshot
+// img 2... you now control the size and the size has to be bigger than what
+// you have" — raised the width cap and opened up the height band it sits in
+// so a landscape photo (height-bound via object-contain) has more room to
+// grow, not just the width ceiling.
+const SENT_ART_MAX_WIDTH = 'max-w-[88%]';
 
 export default function RoomVisualizer() {
   const searchParams = useSearchParams();
@@ -130,7 +135,7 @@ export default function RoomVisualizer() {
        *  object for you is to get the picture position on the wall not
        *  half way on the wall... don't make my work look tacky." */}
       {sentArt && (
-        <div className="pointer-events-none absolute inset-x-0 top-[14%] bottom-[24%] z-[5] mx-auto w-full max-w-6xl px-6">
+        <div className="pointer-events-none absolute inset-x-0 top-[6%] bottom-[10%] z-[5] mx-auto w-full max-w-6xl px-6">
           <div className={`flex h-full items-center ${ANCHOR_CLASSES[artAnchor]}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

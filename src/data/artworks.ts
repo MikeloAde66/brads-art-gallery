@@ -62,7 +62,9 @@ export const ARTWORKS: Artwork[] = [
     slug: 'pond-at-the-landing',
     title: 'Pond at the Landing',
     theme: 'coastal',
-    image: '/images/works/pond-at-the-landing.jpg',
+    // Higher-res flat file Brad sent directly (12/4), replacing the smaller
+    // local copy, for enlarging on the Rooms page.
+    image: 'https://res.cloudinary.com/dgz8wscjl/image/upload/v1796002790/artworks/pond-at-the-landing.jpg',
     variants: [], // real artwork, not yet in FinerWorks virtual inventory
     notYetOrderable: true,
   },
@@ -112,7 +114,9 @@ export const ARTWORKS: Artwork[] = [
     slug: 'boat-harbor',
     title: 'Boat Harbor',
     theme: 'coastal',
-    image: '/images/works/boat-harbor.jpg',
+    // Higher-res flat file Brad sent directly (12/4), replacing the smaller
+    // local copy, for enlarging on the Rooms page.
+    image: 'https://res.cloudinary.com/dgz8wscjl/image/upload/v1796002795/artworks/boat-harbor.jpg',
     // Real photograph — per Brad (12/4) goes in the Photo Prints tab.
     isPhoto: true,
     variants: [
@@ -874,8 +878,10 @@ export const ARTWORKS: Artwork[] = [
     title: "Water front park",
     // Theme not yet tagged by Brad — defaulted; please correct.
     theme: 'impasto',
-    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
-    image: "https://finerworks-inventory-files.s3.us-east-1.amazonaws.com/76672/f9ac36ca-d355-4a74-bc78-24d28b9194b2/preview.jpg",
+    // Higher-res flat file Brad sent directly (12/4) — this is the piece
+    // behind the "stretch to the size of img 2" reference screenshot — for
+    // enlarging on the Rooms page, replacing the smaller FinerWorks hotlink.
+    image: "https://res.cloudinary.com/dgz8wscjl/image/upload/v1795747510/967653AC-0326-4505-96F1-29C884267F69_b1zssd.jpg",
     // Real photograph — per Brad (12/4) goes in the Photo Prints tab.
     isPhoto: true,
     variants: [
