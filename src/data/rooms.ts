@@ -26,8 +26,9 @@ export function buildCloudinaryDeliveryUrl(publicId: string): string {
   return `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/image/upload/f_auto,q_auto/${publicId}.jpg`;
 }
 
+// Living Room removed (12/4) — per Brad: "we're using Walls because we're
+// displaying Wall Art," so Gallery Wall is the only room-photo category now.
 export type RoomCategory =
-  | 'living-room'
   | 'dining-room'
   | 'family-room'
   | 'gallery-wall'
@@ -36,7 +37,6 @@ export type RoomCategory =
   | 'kitchen';
 
 export const ROOM_CATEGORY_LABELS: Record<RoomCategory, string> = {
-  'living-room': 'Living Room',
   'dining-room': 'Dining Room',
   'family-room': 'Family Room',
   'gallery-wall': 'Gallery Wall',
@@ -49,7 +49,6 @@ export const ROOM_CATEGORY_LABELS: Record<RoomCategory, string> = {
 // (see RoomVisualizer) rather than showing a blank, dead-end filter.
 export const ROOM_CATEGORY_ORDER: RoomCategory[] = [
   'gallery-wall',
-  'living-room',
   'dining-room',
   'family-room',
   'bedroom',
@@ -102,14 +101,15 @@ export interface MoreRoomOption {
 }
 
 export const MORE_ROOMS: MoreRoomOption[] = [
+  // Per Brad (12/4): keep these two, but they're just place-holding for now
+  // — not wired up to display anything (no painting ever gets sent here;
+  // they're mockup frames, not naked walls — see NAKED_WALL_ROOM_IDS below).
   { id: 'vgkihh', label: 'Office Desk', cloudinaryPublicId: 'pexels-canvy-mockups-56805-205321_vgkihh' },
   { id: 'qq6gl1', label: 'Console Nook', cloudinaryPublicId: 'pexels-elizabeth-zernetska-86424040-9737342_qq6gl1' },
   // ts5fo3 and vrflhs removed (12/2) — both are tall portrait photos that
   // blow up too far when cover-cropped to fill a wide full-bleed section.
-  { id: 'vvshjw', label: 'Room — vvshjw', cloudinaryPublicId: 'pexels-peter-vang-2157328093-35430098_vvshjw' },
-  { id: 'fzau2h', label: 'Room — fzau2h', cloudinaryPublicId: 'pexels-pu-ca-adryan-163345030-12991230_fzau2h' },
-  { id: 'qvgn9r', label: 'Room — qvgn9r', cloudinaryPublicId: 'pexels-robin-schreiner-1188739-2261165_qvgn9r' },
-  { id: 'c1s83v', label: 'Room — c1s83v', cloudinaryPublicId: 'pexels-technobulka-7836571_c1s83v' },
+  // vvshjw, fzau2h, qvgn9r, and c1s83v removed (12/4) — per Brad, delete
+  // these unlabeled "Room — <id>" entries.
   { id: 'hgmsf3', label: 'Room — hgmsf3', cloudinaryPublicId: 'pexels-zandatsu-18132318_hgmsf3', artPlacement: { anchor: 'right', size: 'md' } },
   // Two naked walls Brad added (12/2) — bare concrete/plaster with gallery
   // spotlights, no baked-in frame graphic. Per Brad: these are "place an
@@ -144,10 +144,9 @@ export const ROOM_BACKGROUNDS: RoomBackground[] = [
   // Cloudinary — it's checked into the repo at public/images/rooms/ and
   // listed first so it's what shows when the page loads.
   { id: 'gallery-wall-1', category: 'gallery-wall', image: '/images/rooms/gallery-wall-1.jpg' },
-  { id: 'living-room-1', category: 'living-room', cloudinaryPublicId: 'rooms/room-living-room-1' },
-  { id: 'living-room-2', category: 'living-room', cloudinaryPublicId: 'rooms/room-living-room-2' },
   // Office and Bedroom removed (12/2) — tabs and photos pulled at Brad's
-  // request.
+  // request. Living Room removed (12/4) — per Brad: "we're using Walls
+  // because we're displaying Wall Art."
   // Dining Room, Family Room, Bedroom, and Kitchen have no photos — their
   // tabs won't appear until at least one does.
 ];
