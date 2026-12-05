@@ -13,7 +13,7 @@ export interface FinerWorksRecipient {
 }
 
 export interface FinerWorksOrder {
-  stripeSessionId: string;
+  orderReference: string;
   customerEmail: string | null;
   lineItems: FinerWorksLineItem[];
   recipient: FinerWorksRecipient | null;
@@ -54,7 +54,7 @@ export async function dispatchFinerWorksOrder(
   if (!webApiKey || !appKey) {
     console.error(
       '[FinerWorks] FINERWORKS_WEB_API_KEY or FINERWORKS_APP_KEY is not configured — order NOT submitted:',
-      order.stripeSessionId
+      order.orderReference
     );
     return { ok: false, error: 'FinerWorks API credentials not configured.' };
   }
@@ -62,7 +62,7 @@ export async function dispatchFinerWorksOrder(
   if (!order.recipient) {
     console.error(
       '[FinerWorks] No shipping address on Stripe session — order NOT submitted:',
-      order.stripeSessionId
+      order.orderReference
     );
     return { ok: false, error: 'No shipping address on this order.' };
   }
@@ -76,21 +76,21 @@ export async function dispatchFinerWorksOrder(
   const skippedFrames = order.lineItems.filter((item) => item.frameSku && item.frameSku.startsWith('TBD'));
   if (skippedFrames.length > 0) {
     console.warn(
-      `[FinerWorks] Order ${order.stripeSessionId} includes ${skippedFrames.length} framed item(s) with placeholder ` +
+      `[FinerWorks] Order ${order.orderReference} includes ${skippedFrames.length} framed item(s) with placeholder ` +
         `frame SKUs (no real FinerWorks frame catalog code yet) — frame NOT submitted to FinerWorks. ` +
         `Customer paid for framing; fulfill the frame by hand: ${JSON.stringify(skippedFrames)}`
     );
   }
 
   if (realLineItems.length === 0) {
-    console.error('[FinerWorks] No orderable line items left after filtering — order NOT submitted:', order.stripeSessionId);
+    console.error('[FinerWorks] No orderable line items left after filtering — order NOT submitted:', order.orderReference);
     return { ok: false, error: 'No orderable line items.' };
   }
 
   const body = {
     orders: [
       {
-        order_po: order.stripeSessionId,
+        order_po: order.orderReference,
         order_key: null,
         recipient: {
           first_name: order.recipient.firstName,
@@ -105,16 +105,16 @@ export async function dispatchFinerWorksOrder(
           country_code: order.recipient.countryCode,
           phone: order.recipient.phone,
           email: order.customerEmail,
-          address_order_po: order.stripeSessionId,
+          address_order_po: order.orderReference,
         },
         order_items: realLineItems.map((item) => ({
-          product_order_po: order.stripeSessionId,
+          product_order_po: order.orderReference,
           product_qty: item.quantity,
           product_sku: item.printSku,
           product_title: item.title,
         })),
         shipping_code: DEFAULT_SHIPPING_CODE,
-        custom_data_1: order.stripeSessionId,
+        custom_data_1: order.orderReference,
       },
     ],
     validate_only: false,
@@ -135,7 +135,7 @@ export async function dispatchFinerWorksOrder(
 
     if (!response.ok || !data.status?.success) {
       console.error(
-        `[FinerWorks] Order ${order.stripeSessionId} rejected (HTTP ${response.status}):`,
+        `[FinerWorks] Order ${order.orderReference} rejected (HTTP ${response.status}):`,
         data.status?.message || JSON.stringify(data)
       );
       return { ok: false, error: data.status?.message || `FinerWorks returned HTTP ${response.status}.` };
@@ -143,11 +143,11 @@ export async function dispatchFinerWorksOrder(
 
     const confirmation = data.orders?.[0]?.order_confirmation_id;
     console.log(
-      `[FinerWorks] Order ${order.stripeSessionId} submitted — confirmation id ${confirmation ?? 'unknown'}.`
+      `[FinerWorks] Order ${order.orderReference} submitted — confirmation id ${confirmation ?? 'unknown'}.`
     );
     return { ok: true, orderConfirmationId: confirmation };
   } catch (err) {
-    console.error(`[FinerWorks] Order ${order.stripeSessionId} failed to submit:`, err);
+    console.error(`[FinerWorks] Order ${order.orderReference} failed to submit:`, err);
     return { ok: false, error: err instanceof Error ? err.message : 'Unknown error calling FinerWorks.' };
   }
 }

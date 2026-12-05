@@ -18,17 +18,18 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
   const removeItem = useCartStore((state) => state.removeItem);
   const updateQuantity = useCartStore((state) => state.updateQuantity);
   const total = useCartStore((state) => state.getTotal());
-  const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const [checkingOutProvider, setCheckingOutProvider] = useState<'stripe' | 'square' | null>(null);
   const [checkoutError, setCheckoutError] = useState('');
 
-  const handleCheckout = async () => {
+  const handleCheckout = async (provider: 'stripe' | 'square') => {
     setCheckoutError('');
-    setIsCheckingOut(true);
+    setCheckingOutProvider(provider);
     try {
       const res = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          provider,
           items: items.map((item) => ({
             configuration: item.configuration,
             quantity: item.quantity,
@@ -45,7 +46,7 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
     } catch {
       setCheckoutError('Failed to reach checkout — check your connection and try again.');
     } finally {
-      setIsCheckingOut(false);
+      setCheckingOutProvider(null);
     }
   };
 
@@ -162,14 +163,24 @@ export default function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                   <span className="text-lg font-serif text-neutral-100">${total.toFixed(2)}</span>
                 </div>
                 {checkoutError && <p className="mb-3 text-xs text-red-400">{checkoutError}</p>}
-                <button
-                  type="button"
-                  onClick={handleCheckout}
-                  disabled={isCheckingOut}
-                  className="w-full rounded-full bg-neutral-100 py-3 text-sm font-semibold uppercase tracking-wide text-black transition-colors hover:bg-white disabled:opacity-50"
-                >
-                  {isCheckingOut ? 'Redirecting…' : 'Proceed to Checkout'}
-                </button>
+                <div className="flex flex-col gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleCheckout('stripe')}
+                    disabled={checkingOutProvider !== null}
+                    className="w-full rounded-full bg-neutral-100 py-3 text-sm font-semibold uppercase tracking-wide text-black transition-colors hover:bg-white disabled:opacity-50"
+                  >
+                    {checkingOutProvider === 'stripe' ? 'Redirecting…' : 'Pay with Card (Stripe)'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleCheckout('square')}
+                    disabled={checkingOutProvider !== null}
+                    className="w-full rounded-full border border-neutral-100 py-3 text-sm font-semibold uppercase tracking-wide text-neutral-100 transition-colors hover:bg-neutral-100 hover:text-black disabled:opacity-50"
+                  >
+                    {checkingOutProvider === 'square' ? 'Redirecting…' : 'Pay with Square'}
+                  </button>
+                </div>
               </div>
             )}
           </motion.div>

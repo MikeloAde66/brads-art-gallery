@@ -85,7 +85,7 @@ export async function POST(request: NextRequest) {
 
     try {
       const result = await dispatchFinerWorksOrder({
-        stripeSessionId: session.id,
+        orderReference: session.id,
         customerEmail: session.customer_details?.email ?? null,
         lineItems,
         recipient: buildRecipient(session),
