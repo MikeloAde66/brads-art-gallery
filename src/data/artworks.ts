@@ -1271,15 +1271,12 @@ export const ARTWORKS: Artwork[] = [
         wholesalePrice: 261,
         retailPrice: 261,
       },
-      {
-        id: 'var-63b',
-        medium: 'acrylic',
-        sizeId: '30x32',
-        matId: 'none',
-        sku: 'AP76672P706587',
-        wholesalePrice: 420,
-        retailPrice: 420,
-      },
+      // var-63b (acrylic, 30x32, SKU AP76672P706587, $420) pulled from sale
+      // (12/4) — source photo is only 1459x1722, which works out to ~50 DPI
+      // at 30x32. Too low to print well. The SKU still exists in FinerWorks;
+      // don't re-add this variant until Brad gets a sharper master attached
+      // to it (or a smaller-size SKU cut instead). The 20x22 size above is
+      // weaker too (~75-80 DPI) but not low enough to pull outright.
     ],
   },
   {
@@ -1301,17 +1298,16 @@ export const ARTWORKS: Artwork[] = [
     // Real photograph (Charleston street scene), not a painting — per Brad
     // (12/4) goes in the Photo Prints tab.
     isPhoto: true,
-    variants: [
-      {
-        id: 'var-65a',
-        medium: 'acrylic',
-        sizeId: '32x24',
-        matId: 'none',
-        sku: 'AP76672P706588',
-        wholesalePrice: 335,
-        retailPrice: 335,
-      },
-    ],
+    // Pulled from sale (12/4) — this SKU prints the source photo (2000x1500)
+    // at 32x24, which works out to only ~62 DPI (Brad saw this as a 45 DPI
+    // warning directly in FinerWorks). Below print quality. The underlying
+    // FinerWorks SKU still exists (AP76672P706588, acrylic, $335) but should
+    // not be sold until Brad either gets FinerWorks to swap in a sharper
+    // master for that SKU, or has them cut a new SKU at a smaller size (a
+    // 20x16 master is ready — see charleston-cobblestone-alley-20x16-
+    // print-master.jpg). Re-add the variant once that's resolved.
+    notYetOrderable: true,
+    variants: [],
   },
   {
     id: 'art-66',
