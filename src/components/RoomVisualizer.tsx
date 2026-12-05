@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import {
   MORE_ROOMS,
+  NAKED_WALL_ROOM_IDS,
   ROOM_BACKGROUNDS,
   ROOM_CATEGORY_LABELS,
   ROOM_CATEGORY_ORDER,
@@ -107,11 +108,18 @@ export default function RoomVisualizer() {
 
   if (!activeCategory || !photo) return null;
 
+  // Office Desk and Console Nook are mockup-frame photos, not naked walls —
+  // per Brad (12/4): "the office and the console are not got to be used
+  // for displaying anything... they are just there for now." So the sent
+  // painting only overlays on Gallery Wall or one of the actual naked
+  // walls, never on those two placeholder rooms.
+  const showSentArt = Boolean(sentArt) && (!moreRoom || NAKED_WALL_ROOM_IDS.includes(moreRoom.id));
+
   // Whichever image is actually on screen gets its own caption and its own
   // key — switching images swaps in that image's caption and restarts the
   // typewriter, rather than carrying over the previous one.
-  const activeCaption = sentArt ? sentCaption : moreRoom?.caption ?? photo.caption;
-  const captionKey = sentArt ?? moreRoom?.id ?? photo.id;
+  const activeCaption = showSentArt ? sentCaption : moreRoom?.caption ?? photo.caption;
+  const captionKey = showSentArt && sentArt ? sentArt : moreRoom?.id ?? photo.id;
 
   const backgroundImage = moreRoom
     ? moreRoom.image ?? buildCloudinaryDeliveryUrl(moreRoom.cloudinaryPublicId!)
@@ -138,7 +146,7 @@ export default function RoomVisualizer() {
        *  the wall at eye level, clear of the floor line — per Brad: "the
        *  object for you is to get the picture position on the wall not
        *  half way on the wall... don't make my work look tacky." */}
-      {sentArt && (
+      {showSentArt && sentArt && (
         <div className="pointer-events-none absolute inset-x-0 top-[6%] bottom-[10%] z-[5] mx-auto w-full max-w-6xl px-6">
           <div className={`flex h-full items-center ${ANCHOR_CLASSES[artAnchor]}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
