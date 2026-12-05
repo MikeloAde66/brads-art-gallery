@@ -29,6 +29,7 @@ export const SIZE_PRESETS: SizePreset[] = [
   { id: '18x26', label: '18" x 26"', widthIn: 18, heightIn: 26 },
   { id: '19x13', label: '19" x 13"', widthIn: 19, heightIn: 13 },
   { id: '19x14', label: '19" x 14"', widthIn: 19, heightIn: 14 },
+  { id: '19x15', label: '19" x 15"', widthIn: 19, heightIn: 15 },
   { id: '20x24', label: '20" x 24"', widthIn: 20, heightIn: 24 },
   { id: '20x28', label: '20" x 28"', widthIn: 20, heightIn: 28 },
   { id: '20x30', label: '20" x 30"', widthIn: 20, heightIn: 30 },

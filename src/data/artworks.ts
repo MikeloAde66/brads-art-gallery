@@ -1298,16 +1298,22 @@ export const ARTWORKS: Artwork[] = [
     // Real photograph (Charleston street scene), not a painting — per Brad
     // (12/4) goes in the Photo Prints tab.
     isPhoto: true,
-    // Pulled from sale (12/4) — this SKU prints the source photo (2000x1500)
-    // at 32x24, which works out to only ~62 DPI (Brad saw this as a 45 DPI
-    // warning directly in FinerWorks). Below print quality. The underlying
-    // FinerWorks SKU still exists (AP76672P706588, acrylic, $335) but should
-    // not be sold until Brad either gets FinerWorks to swap in a sharper
-    // master for that SKU, or has them cut a new SKU at a smaller size (a
-    // 20x16 master is ready — see charleston-cobblestone-alley-20x16-
-    // print-master.jpg). Re-add the variant once that's resolved.
-    notYetOrderable: true,
-    variants: [],
+    // Re-fixed (12/4) — Brad swapped SKU AP76672P706588's master for the
+    // sharper 20x16 print-ready file and resized the product in FinerWorks'
+    // Print Online Setup Tool to 19x15 (closest offered size), confirmed at
+    // 157 DPI there (was 45 DPI / ~62 DPI at the old 32x24). Same SKU,
+    // new size and price.
+    variants: [
+      {
+        id: 'var-65a',
+        medium: 'acrylic',
+        sizeId: '19x15',
+        matId: 'none',
+        sku: 'AP76672P706588',
+        wholesalePrice: 123.75,
+        retailPrice: 123.75,
+      },
+    ],
   },
   {
     id: 'art-66',
