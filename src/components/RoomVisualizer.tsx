@@ -110,7 +110,7 @@ export default function RoomVisualizer() {
   const captionKey = sentArt ?? moreRoom?.id ?? photo.id;
 
   const backgroundImage = moreRoom
-    ? buildCloudinaryDeliveryUrl(moreRoom.cloudinaryPublicId)
+    ? moreRoom.image ?? buildCloudinaryDeliveryUrl(moreRoom.cloudinaryPublicId!)
     : resolveRoomImage(photo);
 
   const artAnchor = moreRoom?.artPlacement?.anchor ?? 'right';
