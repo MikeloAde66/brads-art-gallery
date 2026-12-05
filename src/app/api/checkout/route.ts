@@ -117,6 +117,12 @@ export async function POST(request: NextRequest) {
       success_url: `${origin}/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/?checkout=cancelled`,
       metadata,
+      // Needed to actually fulfill prints: FinerWorks requires a shipping
+      // name/address/phone on every order. US only for now — Brad hasn't
+      // asked for international shipping and FinerWorks shipping codes
+      // (EC/SD/FS) are domestic.
+      shipping_address_collection: { allowed_countries: ['US'] },
+      phone_number_collection: { enabled: true },
     });
 
     return NextResponse.json({ url: session.url });

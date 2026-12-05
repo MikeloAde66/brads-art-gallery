@@ -1,7 +1,32 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import type { FinerWorksLineItem } from '@/lib/pricing';
-import { dispatchFinerWorksOrder } from '@/lib/finerworks';
+import { dispatchFinerWorksOrder, type FinerWorksRecipient } from '@/lib/finerworks';
+
+/** Builds the FinerWorks recipient from whatever Stripe Checkout collected.
+ *  Returns null if the shipping name/address isn't there (e.g. an older
+ *  session created before shipping collection was turned on) rather than
+ *  submitting a half-filled address to FinerWorks. */
+function buildRecipient(session: Stripe.Checkout.Session): FinerWorksRecipient | null {
+  const shipping = session.collected_information?.shipping_details;
+  const address = shipping?.address;
+  if (!shipping?.name || !address?.line1 || !address.city || !address.postal_code || !address.country) {
+    return null;
+  }
+
+  const [firstName, ...rest] = shipping.name.trim().split(/\s+/);
+  return {
+    firstName: firstName || shipping.name,
+    lastName: rest.join(' ') || firstName || shipping.name,
+    address1: address.line1,
+    address2: address.line2 ?? null,
+    city: address.city,
+    stateCode: address.state ?? null,
+    zipPostalCode: address.postal_code,
+    countryCode: address.country,
+    phone: session.customer_details?.phone ?? null,
+  };
+}
 
 export async function POST(request: NextRequest) {
   const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
@@ -59,20 +84,25 @@ export async function POST(request: NextRequest) {
     }
 
     try {
-      await dispatchFinerWorksOrder({
+      const result = await dispatchFinerWorksOrder({
         stripeSessionId: session.id,
         customerEmail: session.customer_details?.email ?? null,
         lineItems,
+        recipient: buildRecipient(session),
       });
+      if (!result.ok) {
+        // Surface it loudly — this is a real paid order that did NOT reach
+        // FinerWorks, so it needs a human to submit it by hand or retry.
+        console.error(`FINERWORKS ORDER FAILED for Stripe session ${session.id}: ${result.error}`);
+      }
     } catch (err) {
-      // The stub can't really fail, but guard anyway so a future real
-      // implementation's errors can't crash the webhook response.
-      console.error('dispatchFinerWorksOrder threw:', err);
+      console.error(`FINERWORKS ORDER THREW for Stripe session ${session.id}:`, err);
     }
   }
 
-  // Always 200 for now — dispatchFinerWorksOrder is a stub that cannot really
-  // fail. Once it makes a real FinerWorks call, reconsider returning 500 on
-  // failure so Stripe retries delivery.
+  // Always 200 — Stripe retries delivery on a non-2xx response, and a
+  // FinerWorks failure is already logged loudly above for manual follow-up
+  // rather than left to a blind Stripe retry (which could double-submit the
+  // order once credentials/address issues are fixed).
   return NextResponse.json({ received: true });
 }
