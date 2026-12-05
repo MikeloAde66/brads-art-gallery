@@ -93,12 +93,16 @@ export default function RoomVisualizer() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
+  // Switching the room/wall on screen should never drop the sent painting —
+  // per Brad (12/4): "you are controlling which room the user gets to view
+  // a piece. They should be able to choose any room at any time... even if
+  // a room is pre-selected, the user should be able to see the art in the
+  // other windows." So this only swaps the background; sentArt/sentCaption
+  // carry over untouched.
   const handleSelectCategory = (category: RoomCategory) => {
     setActive(category);
     setPhotoIndex(0);
     setMoreRoomId('');
-    setSentArt(null);
-    setSentCaption(null);
   };
 
   if (!activeCategory || !photo) return null;
@@ -174,9 +178,9 @@ export default function RoomVisualizer() {
           <select
             value={moreRoomId}
             onChange={(e) => {
+              // Same rule as handleSelectCategory above — picking a
+              // different room keeps whatever painting is currently shown.
               setMoreRoomId(e.target.value);
-              setSentArt(null);
-              setSentCaption(null);
             }}
             className="rounded-full border border-neutral-300/50 bg-neutral-950/60 px-4 py-1.5 text-xs uppercase tracking-[0.1em] text-neutral-100 backdrop-blur-sm transition-colors hover:border-neutral-100"
           >
