@@ -72,6 +72,7 @@ export const SIZE_PRESETS: SizePreset[] = [
   // (wider than tall) — NOT the same as 24x30 (portrait) — so this needs
   // its own preset, not a reuse of 24x30.
   { id: '30x24', label: '30" x 24"', widthIn: 30, heightIn: 24 },
+  { id: '12x12', label: '12" x 12"', widthIn: 12, heightIn: 12 },
 ];
 
 export interface FrameStyle {
