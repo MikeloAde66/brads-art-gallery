@@ -103,9 +103,9 @@ export const ARTWORKS: Artwork[] = [
         sizeId: '24x18',
         matId: 'none',
         sku: 'AP76672P706395',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 213.5,
-        retailPrice: 213.5,
+        // Re-fixed (12/6) — same SKU, FinerWorks re-priced it (was $213.50).
+        wholesalePrice: 107.5,
+        retailPrice: 107.5,
       },
     ],
   },
@@ -162,13 +162,13 @@ export const ARTWORKS: Artwork[] = [
     variants: [
       {
         id: 'var-11a',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 24x24 / $86.25).
         medium: 'paper',
-        sizeId: '24x24',
+        sizeId: '14x11',
         matId: 'none',
         sku: 'AP76672P706409',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 86.25,
-        retailPrice: 86.25,
+        wholesalePrice: 22.5,
+        retailPrice: 22.5,
       },
     ],
   },
@@ -223,12 +223,12 @@ export const ARTWORKS: Artwork[] = [
       {
         id: 'var-15a',
         medium: 'acrylic',
-        sizeId: '16x20',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 16x20 / $140).
+        sizeId: '20x30',
         matId: 'none',
         sku: 'AP76672P706225',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 140,
-        retailPrice: 140,
+        wholesalePrice: 262.5,
+        retailPrice: 262.5,
       },
     ],
   },
@@ -324,9 +324,9 @@ export const ARTWORKS: Artwork[] = [
         sizeId: '16x20',
         matId: 'none',
         sku: 'AP76672P543999',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 169,
-        retailPrice: 169,
+        // Re-fixed (12/6) — same SKU, FinerWorks re-priced (was $169).
+        wholesalePrice: 38,
+        retailPrice: 38,
       },
       {
         id: 'var-23b',
@@ -334,9 +334,9 @@ export const ARTWORKS: Artwork[] = [
         sizeId: '11x14',
         matId: 'none',
         sku: 'AP76672P544005',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 120,
-        retailPrice: 120,
+        // Re-fixed (12/6) — same SKU, FinerWorks re-priced (was $120).
+        wholesalePrice: 22.5,
+        retailPrice: 22.5,
       },
       {
         id: 'var-23c',
@@ -344,19 +344,19 @@ export const ARTWORKS: Artwork[] = [
         sizeId: '16x16',
         matId: 'none',
         sku: 'AP76672P544008',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 268.62,
-        retailPrice: 268.62,
+        // Re-fixed (12/6) — same SKU, FinerWorks re-priced (was $268.62).
+        wholesalePrice: 37.5,
+        retailPrice: 37.5,
       },
       {
         id: 'var-23d',
         medium: 'paper',
-        sizeId: '20x24',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 20x24 / $224).
+        sizeId: '16x20',
         matId: 'none',
         sku: 'AP76672P544011',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 224,
-        retailPrice: 224,
+        wholesalePrice: 38,
+        retailPrice: 38,
       },
       {
         id: 'var-23e',
@@ -364,9 +364,9 @@ export const ARTWORKS: Artwork[] = [
         sizeId: '11x14',
         matId: 'none',
         sku: 'AP76672P544015',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 82,
-        retailPrice: 82,
+        // Re-fixed (12/6) — same SKU, FinerWorks re-priced (was $82).
+        wholesalePrice: 25,
+        retailPrice: 25,
       },
       {
         id: 'var-23f',
@@ -374,9 +374,9 @@ export const ARTWORKS: Artwork[] = [
         sizeId: '16x20',
         matId: 'none',
         sku: 'AP76672P544016',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 215,
-        retailPrice: 215,
+        // Re-fixed (12/6) — same SKU, FinerWorks re-priced (was $215).
+        wholesalePrice: 51.25,
+        retailPrice: 51.25,
       },
     ],
   },
@@ -395,19 +395,19 @@ export const ARTWORKS: Artwork[] = [
         sizeId: '20x16',
         matId: 'none',
         sku: 'AP76672P497869',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 215,
-        retailPrice: 215,
+        // Re-fixed (12/6) — same SKU, FinerWorks re-priced (was $215).
+        wholesalePrice: 43.75,
+        retailPrice: 43.75,
       },
       {
         id: 'var-24b',
         medium: 'metal',
-        sizeId: '20x16',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 20x16 / $146.25).
+        sizeId: '16x12',
         matId: 'none',
         sku: 'AP76672P497870',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 146.25,
-        retailPrice: 146.25,
+        wholesalePrice: 96.25,
+        retailPrice: 96.25,
       },
       {
         id: 'var-24c',
@@ -415,9 +415,9 @@ export const ARTWORKS: Artwork[] = [
         sizeId: '14x11',
         matId: 'none',
         sku: 'AP76672P497871',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 143,
-        retailPrice: 143,
+        // Re-fixed (12/6) — same SKU, FinerWorks re-priced (was $143).
+        wholesalePrice: 20,
+        retailPrice: 20,
       },
       {
         id: 'var-24d',
@@ -432,52 +432,52 @@ export const ARTWORKS: Artwork[] = [
       {
         id: 'var-24e',
         medium: 'canvas',
-        sizeId: '19x13',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 19x13 / $40).
+        sizeId: '16x12',
         matId: 'none',
         sku: 'AP76672P497873',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 40,
-        retailPrice: 40,
+        wholesalePrice: 30,
+        retailPrice: 30,
       },
       {
         id: 'var-24f',
         medium: 'canvas',
-        sizeId: '30x20',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 30x20 / $97.50).
+        sizeId: '16x12',
         matId: 'none',
         sku: 'AP76672P497874',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 97.5,
-        retailPrice: 97.5,
+        wholesalePrice: 30,
+        retailPrice: 30,
       },
       {
         id: 'var-24g',
         medium: 'canvas',
-        sizeId: '36x24',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 36x24 / $140).
+        sizeId: '16x12',
         matId: 'none',
         sku: 'AP76672P497875',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 140,
-        retailPrice: 140,
+        wholesalePrice: 30,
+        retailPrice: 30,
       },
       {
         id: 'var-24h',
         medium: 'canvas',
-        sizeId: '32x26',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 32x26 / $207.50).
+        sizeId: '14x11',
         matId: 'none',
         sku: 'AP76672P497878',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 207.5,
-        retailPrice: 207.5,
+        wholesalePrice: 37.5,
+        retailPrice: 37.5,
       },
       {
         id: 'var-24i',
         medium: 'acrylic',
-        sizeId: '20x16',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 20x16 / $140).
+        sizeId: '14x11',
         matId: 'none',
         sku: 'AP76672P497879',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 140,
-        retailPrice: 140,
+        wholesalePrice: 66.25,
+        retailPrice: 66.25,
       },
     ],
   },
@@ -539,12 +539,12 @@ export const ARTWORKS: Artwork[] = [
       {
         id: 'var-28a',
         medium: 'paper',
-        sizeId: '18x26',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 18x26 / $63.75).
+        sizeId: '13x19',
         matId: 'none',
         sku: 'AP76672P533667',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 63.75,
-        retailPrice: 63.75,
+        wholesalePrice: 33.75,
+        retailPrice: 33.75,
       },
     ],
   },
@@ -625,12 +625,12 @@ export const ARTWORKS: Artwork[] = [
       {
         id: 'var-35a',
         medium: 'canvas',
-        sizeId: '18x26',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 18x26 / $683).
+        sizeId: '9x13',
         matId: 'none',
         sku: 'AP76672P497876',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 683,
-        retailPrice: 683,
+        wholesalePrice: 18.75,
+        retailPrice: 18.75,
       },
       {
         id: 'var-35b',
@@ -656,12 +656,12 @@ export const ARTWORKS: Artwork[] = [
       {
         id: 'var-36a',
         medium: 'acrylic',
-        sizeId: '12x16',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 12x16 / $83.75).
+        sizeId: '12x24',
         matId: 'none',
         sku: 'AP76672P706246',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 83.75,
-        retailPrice: 83.75,
+        wholesalePrice: 125,
+        retailPrice: 125,
       },
     ],
   },
@@ -745,12 +745,12 @@ export const ARTWORKS: Artwork[] = [
       {
         id: 'var-39a',
         medium: 'acrylic',
-        sizeId: '16x20',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 16x20 / $140).
+        sizeId: '10x13',
         matId: 'none',
         sku: 'AP76672P497880',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 140,
-        retailPrice: 140,
+        wholesalePrice: 56.25,
+        retailPrice: 56.25,
       },
     ],
   },
@@ -776,12 +776,12 @@ export const ARTWORKS: Artwork[] = [
       {
         id: 'var-40b',
         medium: 'paper',
-        sizeId: '12x16',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 12x16 / $21).
+        sizeId: '13x18',
         matId: 'none',
         sku: 'AP76672P533665',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 21,
-        retailPrice: 21,
+        wholesalePrice: 31.25,
+        retailPrice: 31.25,
       },
     ],
   },
@@ -797,12 +797,12 @@ export const ARTWORKS: Artwork[] = [
       {
         id: 'var-41a',
         medium: 'acrylic',
-        sizeId: '20x16',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 20x16 / $140).
+        sizeId: '13x10',
         matId: 'none',
         sku: 'AP76672P706247',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 140,
-        retailPrice: 140,
+        wholesalePrice: 56.25,
+        retailPrice: 56.25,
       },
     ],
   },
@@ -820,14 +820,16 @@ export const ARTWORKS: Artwork[] = [
       "Beneath a cathedral of ancient live oaks and whispering Spanish moss, sunlight dances across sacred ground at Charles Town Landing. A testament to the Lowcountry's poignant beauty, where nature's timeless grace stands watch over profound history. This composition highlights the dramatic, arching silhouettes of native oaks against a sunlit clearing. The piece celebrates the Lowcountry's iconic scenery—a landscape defined by quiet dignity, rich heritage, and enduring natural elegance.",
     variants: [
       {
+        // Re-fixed (12/6) — Brad resized this SKU in FinerWorks for better
+        // print DPI. Same SKU, new size/price (was 36x24 / $377.50).
         id: 'var-42a',
         medium: 'acrylic',
-        sizeId: '36x24',
+        sizeId: '6x6',
         matId: 'none',
         sku: 'AP76672P706398',
         // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 377.5,
-        retailPrice: 377.5,
+        wholesalePrice: 27.5,
+        retailPrice: 27.5,
       },
     ],
   },
@@ -844,13 +846,13 @@ export const ARTWORKS: Artwork[] = [
     variants: [
       {
         id: 'var-43a',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 24x18 / $188.75).
         medium: 'acrylic',
-        sizeId: '24x18',
+        sizeId: '6x6',
         matId: 'none',
         sku: 'AP76672P706399',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 188.75,
-        retailPrice: 188.75,
+        wholesalePrice: 27.5,
+        retailPrice: 27.5,
       },
     ],
   },
@@ -866,12 +868,12 @@ export const ARTWORKS: Artwork[] = [
       {
         id: 'var-44a',
         medium: 'acrylic',
-        sizeId: '20x16',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 20x16 / $140).
+        sizeId: '24x16',
         matId: 'none',
         sku: 'AP76672P706214',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 140,
-        retailPrice: 140,
+        wholesalePrice: 167.5,
+        retailPrice: 167.5,
       },
     ],
   },
@@ -890,13 +892,13 @@ export const ARTWORKS: Artwork[] = [
     variants: [
       {
         id: 'var-45a',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 24x18 / $188.75).
         medium: 'acrylic',
-        sizeId: '24x18',
+        sizeId: '6x6',
         matId: 'none',
         sku: 'AP76672P706400',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 188.75,
-        retailPrice: 188.75,
+        wholesalePrice: 27.5,
+        retailPrice: 27.5,
       },
     ],
   },
@@ -912,12 +914,12 @@ export const ARTWORKS: Artwork[] = [
       {
         id: 'var-46a',
         medium: 'acrylic',
-        sizeId: '27x33',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 27x33 / $388.75).
+        sizeId: '18x24',
         matId: 'none',
         sku: 'AP76672P706222',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 388.75,
-        retailPrice: 388.75,
+        wholesalePrice: 188.75,
+        retailPrice: 188.75,
       },
       {
         id: 'var-46b',
@@ -943,12 +945,12 @@ export const ARTWORKS: Artwork[] = [
       {
         id: 'var-47a',
         medium: 'acrylic',
-        sizeId: '16x24',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 16x24 / $167.50).
+        sizeId: '10x15',
         matId: 'none',
         sku: 'AP76672P706217',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 167.5,
-        retailPrice: 167.5,
+        wholesalePrice: 65,
+        retailPrice: 65,
       },
     ],
   },
@@ -964,12 +966,12 @@ export const ARTWORKS: Artwork[] = [
       {
         id: 'var-48a',
         medium: 'acrylic',
-        sizeId: '20x16',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 20x16 / $140).
+        sizeId: '16x12',
         matId: 'none',
         sku: 'AP76672P706221',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 140,
-        retailPrice: 140,
+        wholesalePrice: 83.75,
+        retailPrice: 83.75,
       },
     ],
   },
@@ -985,12 +987,12 @@ export const ARTWORKS: Artwork[] = [
       {
         id: 'var-49a',
         medium: 'canvas',
-        sizeId: '9x12',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 9x12 / $26.25).
+        sizeId: '12x16',
         matId: 'none',
         sku: 'AP76672P706248',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 26.25,
-        retailPrice: 26.25,
+        wholesalePrice: 47.5,
+        retailPrice: 47.5,
       },
     ],
   },
@@ -1027,12 +1029,12 @@ export const ARTWORKS: Artwork[] = [
       {
         id: 'var-51a',
         medium: 'paper',
-        sizeId: '11x14',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 11x14 / $121).
+        sizeId: '16x20',
         matId: 'none',
         sku: 'AP76672P533663',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 121,
-        retailPrice: 121,
+        wholesalePrice: 43.75,
+        retailPrice: 43.75,
       },
     ],
   },
@@ -1071,12 +1073,12 @@ export const ARTWORKS: Artwork[] = [
       {
         id: 'var-53a',
         medium: 'acrylic',
-        sizeId: '26x44',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 26x44 / $500).
+        sizeId: '13x22',
         matId: 'none',
         sku: 'AP76672P533664',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 500,
-        retailPrice: 500,
+        wholesalePrice: 125,
+        retailPrice: 125,
       },
     ],
   },
@@ -1092,12 +1094,12 @@ export const ARTWORKS: Artwork[] = [
       {
         id: 'var-54a',
         medium: 'paper',
-        sizeId: '14x18',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 14x18 / $27).
+        sizeId: '12x16',
         matId: 'none',
         sku: 'AP76672P533661',
-        // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 27,
-        retailPrice: 27,
+        wholesalePrice: 26.25,
+        retailPrice: 26.25,
       },
       {
         id: 'var-54b',
@@ -1149,12 +1151,13 @@ export const ARTWORKS: Artwork[] = [
     variants: [
       {
         id: 'var-58a',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 16x22 / $153.75).
         medium: 'acrylic',
-        sizeId: '16x22',
+        sizeId: '8x10',
         matId: 'none',
         sku: 'AP76672P706578',
-        wholesalePrice: 153.75,
-        retailPrice: 153.75,
+        wholesalePrice: 35,
+        retailPrice: 35,
       },
     ],
   },
@@ -1171,12 +1174,13 @@ export const ARTWORKS: Artwork[] = [
     variants: [
       {
         id: 'var-59a',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 16x26 / $181.25).
         medium: 'acrylic',
-        sizeId: '16x26',
+        sizeId: '9x12',
         matId: 'none',
         sku: 'AP76672P706579',
-        wholesalePrice: 181.25,
-        retailPrice: 181.25,
+        wholesalePrice: 46.25,
+        retailPrice: 46.25,
       },
     ],
   },
@@ -1240,12 +1244,13 @@ export const ARTWORKS: Artwork[] = [
     variants: [
       {
         id: 'var-62a',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 32x24 / $335).
         medium: 'acrylic',
-        sizeId: '32x24',
+        sizeId: '6x6',
         matId: 'none',
         sku: 'AP76672P706582',
-        wholesalePrice: 335,
-        retailPrice: 335,
+        wholesalePrice: 27.5,
+        retailPrice: 27.5,
       },
     ],
   },
@@ -1267,12 +1272,14 @@ export const ARTWORKS: Artwork[] = [
     variants: [
       {
         id: 'var-63a',
+        // Re-fixed (12/6) — Brad resized this SKU in FinerWorks for better
+        // print DPI. Same SKU, new size/price (was 20x22 / $261).
         medium: 'paper',
-        sizeId: '20x22',
+        sizeId: '8x10',
         matId: 'none',
         sku: 'AP76672P706583',
-        wholesalePrice: 261,
-        retailPrice: 261,
+        wholesalePrice: 10,
+        retailPrice: 10,
       },
       // var-63b (acrylic, 30x32, SKU AP76672P706587, $420) pulled from sale
       // (12/4) — source photo is only 1459x1722, which works out to ~50 DPI
@@ -1331,12 +1338,13 @@ export const ARTWORKS: Artwork[] = [
     variants: [
       {
         id: 'var-66a',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 20x27 / $189).
         medium: 'acrylic',
-        sizeId: '20x27',
+        sizeId: '12x16',
         matId: 'none',
         sku: 'AP76672P706613',
-        wholesalePrice: 189,
-        retailPrice: 189,
+        wholesalePrice: 67,
+        retailPrice: 67,
       },
     ],
   },
@@ -1482,12 +1490,13 @@ export const ARTWORKS: Artwork[] = [
     variants: [
       {
         id: 'var-68a',
+        // Re-fixed (12/6) — same SKU, FinerWorks resized/re-priced (was 18x24 / $66).
         medium: 'paper',
-        sizeId: '18x24',
+        sizeId: '16x20',
         matId: 'none',
         sku: 'AP76672P706610',
-        wholesalePrice: 66,
-        retailPrice: 66,
+        wholesalePrice: 49,
+        retailPrice: 49,
       },
     ],
   },

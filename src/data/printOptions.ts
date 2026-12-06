@@ -54,6 +54,24 @@ export const SIZE_PRESETS: SizePreset[] = [
   // Added Nov 30 2026 — new sizes from the latest virtual-inventory sync.
   { id: '20x27', label: '20" x 27"', widthIn: 20, heightIn: 27 },
   { id: '18x24', label: '18" x 24"', widthIn: 18, heightIn: 24 },
+  // Added Dec 6 2026 — Brad resized several pieces down to fit real FinerWorks
+  // print-quality (DPI) requirements; some new small sizes showed up.
+  { id: '6x6', label: '6" x 6"', widthIn: 6, heightIn: 6 },
+  { id: '8x8', label: '8" x 8"', widthIn: 8, heightIn: 8 },
+  { id: '13x10', label: '13" x 10"', widthIn: 13, heightIn: 10 },
+  { id: '12x24', label: '12" x 24"', widthIn: 12, heightIn: 24 },
+  { id: '16x12', label: '16" x 12"', widthIn: 16, heightIn: 12 },
+  { id: '10x15', label: '10" x 15"', widthIn: 10, heightIn: 15 },
+  { id: '24x16', label: '24" x 16"', widthIn: 24, heightIn: 16 },
+  { id: '13x18', label: '13" x 18"', widthIn: 13, heightIn: 18 },
+  { id: '13x22', label: '13" x 22"', widthIn: 13, heightIn: 22 },
+  { id: '10x13', label: '10" x 13"', widthIn: 10, heightIn: 13 },
+  { id: '9x13', label: '9" x 13"', widthIn: 9, heightIn: 13 },
+  // Fixes a bug: Boat Harbor's 12/6 fix used this id assuming it existed,
+  // but only '24x30' (swapped orientation) was defined. 30x24 is landscape
+  // (wider than tall) — NOT the same as 24x30 (portrait) — so this needs
+  // its own preset, not a reuse of 24x30.
+  { id: '30x24', label: '30" x 24"', widthIn: 30, heightIn: 24 },
 ];
 
 export interface FrameStyle {
