@@ -129,6 +129,10 @@ export const MORE_ROOMS: MoreRoomOption[] = [
   // Cloudinary — sunlit carved-marble wall, bright and airy next to the
   // darker Spotlight Walls above.
   { id: 'natural-light', label: 'Natural Light', image: '/images/rooms/natural-light.jpg', artPlacement: { anchor: 'right', size: 'md' } },
+  // Another naked wall, sent directly (12/6) — dark wet stone/rock with
+  // water running over it, high texture and contrast. Placed left/large
+  // for variety against the others, which lean right.
+  { id: 'tide-pool', label: 'Tide Pool', image: '/images/rooms/tide-pool.jpg', artPlacement: { anchor: 'left', size: 'lg' } },
 ];
 
 /** The "place an image and get a curator output" walls — bare walls with no
@@ -139,7 +143,7 @@ export const MORE_ROOMS: MoreRoomOption[] = [
  *  fixed room. Add a new naked wall's id here (and to MORE_ROOMS above) and
  *  every painting's button can start landing there too — including the
  *  infrared/black and UV/purple walls Brad's planning. */
-export const NAKED_WALL_ROOM_IDS: string[] = ['hgmsf3', 'c2asvu', 'syvvv9', 'u1zuus', 'natural-light'];
+export const NAKED_WALL_ROOM_IDS: string[] = ['hgmsf3', 'c2asvu', 'syvvv9', 'u1zuus', 'natural-light', 'tide-pool'];
 
 /** Picks one of the naked walls at random, so paintings spread across all
  *  of them instead of always landing on the same one. */
