@@ -119,16 +119,19 @@ export const ARTWORKS: Artwork[] = [
     image: 'https://res.cloudinary.com/dgz8wscjl/image/upload/v1796002795/artworks/boat-harbor.jpg',
     // Real photograph — per Brad (12/4) goes in the Photo Prints tab.
     isPhoto: true,
+    // Re-fixed (12/6) — same pattern as Da French Quadda: Brad resized this
+    // SKU's image in FinerWorks' Print Online Setup Tool for better DPI.
+    // Same SKU, new size and price (was 19x14 / $105.25).
     variants: [
       {
         id: 'var-8a',
         medium: 'canvas',
-        sizeId: '19x14',
+        sizeId: '30x24',
         matId: 'none',
         sku: 'AP76672P706200',
         // FinerWorks total_price is the only verified figure — no markup invented.
-        wholesalePrice: 105.25,
-        retailPrice: 105.25,
+        wholesalePrice: 180,
+        retailPrice: 180,
       },
     ],
   },
