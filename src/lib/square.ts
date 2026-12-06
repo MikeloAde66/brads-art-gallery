@@ -46,6 +46,9 @@ interface CreatePaymentLinkArgs {
   orderMetadata: Record<string, string>;
   redirectUrl: string;
   idempotencyKey: string;
+  /** Prints need a shipping address for FinerWorks; a donation doesn't.
+   *  Defaults to true to preserve the existing checkout behavior. */
+  askForShippingAddress?: boolean;
 }
 
 interface SquarePaymentLinkResponse {
@@ -174,7 +177,7 @@ export async function createSquarePaymentLink(
     },
     checkout_options: {
       redirect_url: args.redirectUrl,
-      ask_for_shipping_address: true,
+      ask_for_shipping_address: args.askForShippingAddress ?? true,
     },
   };
 

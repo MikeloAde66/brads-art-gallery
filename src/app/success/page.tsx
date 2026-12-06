@@ -7,13 +7,20 @@ export default async function SuccessPage({
 }) {
   const { type } = await searchParams;
   const isOriginal = type === 'original';
+  const isDonation = type === 'donation';
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-neutral-950 px-6 text-center text-neutral-100">
-      <p className="text-xs uppercase tracking-[0.2em] text-neutral-500">Order Confirmed</p>
-      <h1 className="mt-3 font-serif text-3xl">Thank you for your order</h1>
+      <p className="text-xs uppercase tracking-[0.2em] text-neutral-500">
+        {isDonation ? 'Donation Received' : 'Order Confirmed'}
+      </p>
+      <h1 className="mt-3 font-serif text-3xl">
+        {isDonation ? 'Thank you for your support' : 'Thank you for your order'}
+      </h1>
       <p className="mt-4 max-w-md text-sm text-neutral-400">
-        {isOriginal ? (
+        {isDonation ? (
+          <>Your donation means a lot — it goes directly toward keeping the gallery running. A receipt is on its way.</>
+        ) : isOriginal ? (
           <>
             A confirmation email from Stripe is on its way. Brad will reach out directly to arrange shipping or
             pickup for your original piece.

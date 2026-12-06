@@ -7,14 +7,13 @@ import { useCartStore } from '@/store/useCartStore';
 import type { NavItem } from '@/lib/siteConfig';
 import CartDrawer from './CartDrawer';
 
-// Original Works, Rooms, and Media are real, live pages now — only
-// Donations still points at /shop because that section isn't built yet.
+// Original Works, Rooms, Media, and Donations are all real, live pages now.
 const DEFAULT_PRODUCTS_MENU: NavItem[] = [
   { label: 'Wall Art', href: '/shop', description: 'Canvas, framed, and paper prints' },
   { label: 'Original Works', href: '/originals', description: 'One-of-a-kind paintings — collector pricing' },
   { label: 'Media', href: '/products/media', description: 'Charcoal, Acrylic, Liquid Lead, Oil' },
   { label: 'Rooms', href: '/rooms', description: 'See a piece on your own wall' },
-  { label: 'Donations', href: '/shop', description: 'Support the gallery' },
+  { label: 'Donations', href: '/donate', description: 'Support the gallery' },
 ];
 
 interface HeaderProps {
