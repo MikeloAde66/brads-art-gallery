@@ -1885,14 +1885,17 @@ export const ARTWORKS: Artwork[] = [
     ],
   },
   {
-    // New (12/6) — added straight from the live FinerWorks Virtual Inventory.
-    // Theme not yet tagged by Brad — defaulted; please correct.
     id: 'art-100',
     slug: 'garden-walk',
     title: 'Garden Walk',
-    theme: 'impasto',
+    // Real photo (live oak allee, dappled brick path) swapped in (12/6) —
+    // was a low-res placeholder crop; theme corrected off the original
+    // "impasto" default now that the actual photo is visible.
+    theme: 'chiaroscuro',
     image: '/images/works/garden-walk.jpg',
     isPhoto: true,
+    // Bright sunlit brick path in the corner — black ink reads better.
+    signatureInk: 'black',
     variants: [
       {
         id: 'var-100a',
