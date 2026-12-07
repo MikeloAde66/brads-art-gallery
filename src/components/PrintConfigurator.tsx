@@ -113,6 +113,7 @@ export default function PrintConfigurator({ artwork, artistName, onPrev, onNext 
             sizePreset={sizePreset}
             frame={frame}
             mat={mat}
+            showSignature={artwork.isPhoto}
           />
         )}
       </div>
