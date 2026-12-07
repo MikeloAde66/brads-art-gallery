@@ -39,6 +39,13 @@ export interface Artwork {
    *  medium. Only set where confirmed (real camera-shot subject, not an
    *  AI-generated or painted piece) — not guessed across the whole catalog. */
   isPhoto?: boolean;
+  /** Which ink color the "MB" signature stamp (shown on photo prints only)
+   *  should use over this specific photo — 'black' for a light/bright
+   *  photo, 'white' for a dark one. Defaults to 'white' when unset, since
+   *  most of these photos read medium-to-dark in the corner the stamp
+   *  sits in. Set per-photo by checking the actual corner brightness, not
+   *  guessed across the board. */
+  signatureInk?: 'black' | 'white';
   /** A short curator's description, locked to this specific piece — shown
    *  with a typewriter effect on the Rooms page when this artwork is sent
    *  there. Per Brad: "lock the quote to the image" — each image gets its
@@ -85,8 +92,56 @@ export const ARTWORKS: Artwork[] = [
     title: 'Charleston Cobblestone Alley',
     theme: 'chiaroscuro',
     image: '/images/works/charleston-cobblestone-alley.jpg',
-    variants: [], // real artwork, not yet in FinerWorks virtual inventory
-    notYetOrderable: true,
+    // Now live in FinerWorks (12/6) — 4 confirmed SKUs added, so this is
+    // orderable. (Caught a near-duplicate: I'd briefly created a second
+    // "Charleston Alley" entry for this same photo from a new-SKU
+    // screenshot before noticing this one already existed — merged here
+    // instead, keeping this entry's higher-resolution image.)
+    isPhoto: true,
+    // Real photograph — per Brad (12/4) goes in the Photo Prints tab.
+    //
+    // NOTE: SKU AP76672P711931 (Giclee - Fine Art Paper Prints, 36x27"
+    // Hahnemühle Photo Rag, Borderless) is confirmed live but its price was
+    // cut off in the screenshot — not added yet. Send the price and I'll
+    // add it as var-5e.
+    variants: [
+      {
+        id: 'var-5a',
+        medium: 'metal',
+        sizeId: '14x11',
+        matId: 'none',
+        sku: 'AP76672P711933',
+        wholesalePrice: 32.5,
+        retailPrice: 32.5,
+      },
+      {
+        id: 'var-5b',
+        medium: 'metal',
+        sizeId: '16x12',
+        matId: 'none',
+        sku: 'AP76672P711932',
+        wholesalePrice: 73.75,
+        retailPrice: 73.75,
+      },
+      {
+        id: 'var-5c',
+        medium: 'canvas',
+        sizeId: '36x27',
+        matId: 'none',
+        sku: 'AP76672P711930',
+        wholesalePrice: 242.5,
+        retailPrice: 242.5,
+      },
+      {
+        id: 'var-5d',
+        medium: 'acrylic',
+        sizeId: '32x24',
+        matId: 'none',
+        sku: 'AP76672P711929',
+        wholesalePrice: 335,
+        retailPrice: 335,
+      },
+    ],
   },
   {
     id: 'art-6',
@@ -96,6 +151,8 @@ export const ARTWORKS: Artwork[] = [
     image: '/images/works/lowcountry-marsh.jpg',
     // Real photograph — per Brad (12/4) goes in the Photo Prints tab.
     isPhoto: true,
+    // Bright marsh/sky corner — black ink reads better than white here.
+    signatureInk: 'black',
     variants: [
       {
         id: 'var-6a',
@@ -1261,6 +1318,8 @@ export const ARTWORKS: Artwork[] = [
     // Real photograph (Waterfront Park pineapple fountain), not a painting —
     // per Brad (12/4) goes in the Photo Prints tab.
     isPhoto: true,
+    // Bright sky/fountain corner — black ink reads better than white.
+    signatureInk: 'black',
     variants: [
       {
         id: 'var-62a',
@@ -1716,6 +1775,8 @@ export const ARTWORKS: Artwork[] = [
     theme: 'coastal',
     image: '/images/works/dune-boardwalk.jpg',
     isPhoto: true,
+    // Bright white sand in the corner — black ink reads better than white.
+    signatureInk: 'black',
     variants: [
       {
         id: 'var-98a',
@@ -1850,60 +1911,6 @@ export const ARTWORKS: Artwork[] = [
         sku: 'AP76672P711807',
         wholesalePrice: 153,
         retailPrice: 153,
-      },
-    ],
-  },
-  {
-    // New (12/6) — added straight from the live FinerWorks Virtual Inventory.
-    // Theme not yet tagged by Brad — defaulted to chiaroscuro for the heavy
-    // dappled light/shadow pattern; please correct.
-    //
-    // NOTE: SKU AP76672P711931 (Giclee - Fine Art Paper Prints, 36x27"
-    // Hahnemühle Photo Rag, Borderless) is confirmed live but its price was
-    // cut off in the screenshot — not added yet. Send the price and I'll
-    // add it as var-101e.
-    id: 'art-101',
-    slug: 'charleston-alley',
-    title: 'Charleston Alley',
-    theme: 'chiaroscuro',
-    image: '/images/works/charleston-alley.jpg',
-    isPhoto: true,
-    variants: [
-      {
-        id: 'var-101a',
-        medium: 'metal',
-        sizeId: '14x11',
-        matId: 'none',
-        sku: 'AP76672P711933',
-        wholesalePrice: 32.5,
-        retailPrice: 32.5,
-      },
-      {
-        id: 'var-101b',
-        medium: 'metal',
-        sizeId: '16x12',
-        matId: 'none',
-        sku: 'AP76672P711932',
-        wholesalePrice: 73.75,
-        retailPrice: 73.75,
-      },
-      {
-        id: 'var-101c',
-        medium: 'canvas',
-        sizeId: '36x27',
-        matId: 'none',
-        sku: 'AP76672P711930',
-        wholesalePrice: 242.5,
-        retailPrice: 242.5,
-      },
-      {
-        id: 'var-101d',
-        medium: 'acrylic',
-        sizeId: '32x24',
-        matId: 'none',
-        sku: 'AP76672P711929',
-        wholesalePrice: 335,
-        retailPrice: 335,
       },
     ],
   },

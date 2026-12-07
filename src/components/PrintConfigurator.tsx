@@ -114,6 +114,7 @@ export default function PrintConfigurator({ artwork, artistName, onPrev, onNext 
             frame={frame}
             mat={mat}
             showSignature={artwork.isPhoto}
+            signatureInk={artwork.signatureInk}
           />
         )}
       </div>
