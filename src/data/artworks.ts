@@ -1753,6 +1753,16 @@ export const ARTWORKS: Artwork[] = [
         wholesalePrice: 61.25,
         retailPrice: 61.25,
       },
+      // New (12/6) — same photo, new size added live in FinerWorks.
+      {
+        id: 'var-98e',
+        medium: 'acrylic',
+        sizeId: '36x36',
+        matId: 'none',
+        sku: 'AP76672P711934',
+        wholesalePrice: 566.25,
+        retailPrice: 566.25,
+      },
     ],
   },
   {
@@ -1801,6 +1811,16 @@ export const ARTWORKS: Artwork[] = [
         wholesalePrice: 191.25,
         retailPrice: 191.25,
       },
+      // New (12/6) — same photo, new size added live in FinerWorks.
+      {
+        id: 'var-99e',
+        medium: 'metal',
+        sizeId: '32x24',
+        matId: 'none',
+        sku: 'AP76672P711935',
+        wholesalePrice: 297.5,
+        retailPrice: 297.5,
+      },
     ],
   },
   {
@@ -1830,6 +1850,60 @@ export const ARTWORKS: Artwork[] = [
         sku: 'AP76672P711807',
         wholesalePrice: 153,
         retailPrice: 153,
+      },
+    ],
+  },
+  {
+    // New (12/6) — added straight from the live FinerWorks Virtual Inventory.
+    // Theme not yet tagged by Brad — defaulted to chiaroscuro for the heavy
+    // dappled light/shadow pattern; please correct.
+    //
+    // NOTE: SKU AP76672P711931 (Giclee - Fine Art Paper Prints, 36x27"
+    // Hahnemühle Photo Rag, Borderless) is confirmed live but its price was
+    // cut off in the screenshot — not added yet. Send the price and I'll
+    // add it as var-101e.
+    id: 'art-101',
+    slug: 'charleston-alley',
+    title: 'Charleston Alley',
+    theme: 'chiaroscuro',
+    image: '/images/works/charleston-alley.jpg',
+    isPhoto: true,
+    variants: [
+      {
+        id: 'var-101a',
+        medium: 'metal',
+        sizeId: '14x11',
+        matId: 'none',
+        sku: 'AP76672P711933',
+        wholesalePrice: 32.5,
+        retailPrice: 32.5,
+      },
+      {
+        id: 'var-101b',
+        medium: 'metal',
+        sizeId: '16x12',
+        matId: 'none',
+        sku: 'AP76672P711932',
+        wholesalePrice: 73.75,
+        retailPrice: 73.75,
+      },
+      {
+        id: 'var-101c',
+        medium: 'canvas',
+        sizeId: '36x27',
+        matId: 'none',
+        sku: 'AP76672P711930',
+        wholesalePrice: 242.5,
+        retailPrice: 242.5,
+      },
+      {
+        id: 'var-101d',
+        medium: 'acrylic',
+        sizeId: '32x24',
+        matId: 'none',
+        sku: 'AP76672P711929',
+        wholesalePrice: 335,
+        retailPrice: 335,
       },
     ],
   },

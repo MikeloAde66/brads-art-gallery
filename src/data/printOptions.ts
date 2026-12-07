@@ -73,6 +73,8 @@ export const SIZE_PRESETS: SizePreset[] = [
   // its own preset, not a reuse of 24x30.
   { id: '30x24', label: '30" x 24"', widthIn: 30, heightIn: 24 },
   { id: '12x12', label: '12" x 12"', widthIn: 12, heightIn: 12 },
+  { id: '36x27', label: '36" x 27"', widthIn: 36, heightIn: 27 },
+  { id: '36x36', label: '36" x 36"', widthIn: 36, heightIn: 36 },
 ];
 
 export interface FrameStyle {
