@@ -392,14 +392,16 @@ export const ARTWORKS: Artwork[] = [
     // Wrongly merged into art-22 earlier tonight on subject-match alone
     // (both "a bridge") — reverted that. Title is pending: send the
     // FinerWorks Image Details panel (Display Title field) for this GUID
-    // and I'll fill it in. Until then using the slug/placeholder below so
-    // the 7 confirmed SKUs aren't lost.
+    // and I'll fill it in — leaving title blank rather than guessing, same
+    // as "By a nose" got wrong by guessing earlier tonight.
     id: 'art-102',
     slug: 'ravenel-sketch',
     title: '',
     theme: 'monochrome',
-    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
-    image: "https://inventory.finerworks.com/e4473aae-0a52-4b20-b496-e8580694d7e3/preview.jpg",
+    // Cropped from Brad's own FinerWorks product-modal screenshot (12/9) —
+    // low-res placeholder until the real source file is sent, same as other
+    // not-yet-uploaded pieces.
+    image: '/images/works/ravenel-sketch.jpg',
     variants: [
       {
         id: 'var-102a',
