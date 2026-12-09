@@ -61,6 +61,9 @@ export const SIZE_PRESETS: SizePreset[] = [
   { id: '13x10', label: '13" x 10"', widthIn: 13, heightIn: 10 },
   { id: '12x24', label: '12" x 24"', widthIn: 12, heightIn: 24 },
   { id: '16x12', label: '16" x 12"', widthIn: 16, heightIn: 12 },
+  // Added (12/9) — new size added live in FinerWorks for "The Stakes Are
+  // High" acrylic print.
+  { id: '22x16', label: '22" x 16"', widthIn: 22, heightIn: 16 },
   { id: '10x15', label: '10" x 15"', widthIn: 10, heightIn: 15 },
   { id: '24x16', label: '24" x 16"', widthIn: 24, heightIn: 16 },
   { id: '13x18', label: '13" x 18"', widthIn: 13, heightIn: 18 },
