@@ -691,6 +691,68 @@ export const ARTWORKS: Artwork[] = [
     ],
   },
   {
+    id: 'art-103',
+    slug: 'horse-race',
+    // New artwork (12/9) — confirmed via FinerWorks' own Image Details panel,
+    // GUID E84A4898-4097-45FB-9227-8D903637C6BD (updated 12/9): Display Title
+    // "Horse Race", "5 ITEMS". These are the 5 SKUs that were originally
+    // mis-merged into art-28 ("The Stakes Are High") earlier tonight, then
+    // removed from it — this is where they actually belong.
+    title: 'Horse Race',
+    theme: 'impasto',
+    // Cropped from Brad's own FinerWorks product-modal screenshot (12/9) —
+    // low-res placeholder until the real source file is sent, same convention
+    // as other not-yet-uploaded pieces.
+    image: '/images/works/horse-race.jpg',
+    variants: [
+      {
+        id: 'var-103a',
+        medium: 'metal',
+        sizeId: '16x12',
+        matId: 'none',
+        sku: 'AP76672P713191',
+        wholesalePrice: 40,
+        retailPrice: 40,
+      },
+      {
+        id: 'var-103b',
+        medium: 'paper',
+        sizeId: '16x12',
+        matId: 'none',
+        sku: 'AP76672P713192',
+        wholesalePrice: 36.25,
+        retailPrice: 36.25,
+      },
+      {
+        id: 'var-103c',
+        medium: 'canvas',
+        sizeId: '20x16',
+        matId: 'none',
+        sku: 'AP76672P713173',
+        wholesalePrice: 80,
+        retailPrice: 80,
+      },
+      {
+        id: 'var-103d',
+        medium: 'paper',
+        sizeId: '20x16',
+        matId: 'none',
+        sku: 'AP76672P713174',
+        wholesalePrice: 61.25,
+        retailPrice: 61.25,
+      },
+      {
+        id: 'var-103e',
+        medium: 'acrylic',
+        sizeId: '20x16',
+        matId: 'none',
+        sku: 'AP76672P713179',
+        wholesalePrice: 140,
+        retailPrice: 140,
+      },
+    ],
+  },
+  {
     id: 'art-28',
     slug: 'the-stakes-are-high',
     // Confirmed (12/9) from FinerWorks' own Image Details panel for this
