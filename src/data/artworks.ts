@@ -384,45 +384,25 @@ export const ARTWORKS: Artwork[] = [
         wholesalePrice: 140,
         retailPrice: 140,
       },
-      // New (12/9) — 6 more size/medium combos added live in FinerWorks.
+    ],
+  },
+  {
+    // New artwork (12/9) — a separate, monochrome/graphite-style rendering of
+    // the Ravenel Bridge, distinct from art-22's colorful impasto piece.
+    // Wrongly merged into art-22 earlier tonight on subject-match alone
+    // (both "a bridge") — reverted that. Title is pending: send the
+    // FinerWorks Image Details panel (Display Title field) for this GUID
+    // and I'll fill it in. Until then using the slug/placeholder below so
+    // the 7 confirmed SKUs aren't lost.
+    id: 'art-102',
+    slug: 'ravenel-sketch',
+    title: '',
+    theme: 'monochrome',
+    // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
+    image: "https://inventory.finerworks.com/e4473aae-0a52-4b20-b496-e8580694d7e3/preview.jpg",
+    variants: [
       {
-        id: 'var-22b',
-        medium: 'acrylic',
-        sizeId: '20x16',
-        matId: 'none',
-        sku: 'AP76672P713184',
-        wholesalePrice: 140,
-        retailPrice: 140,
-      },
-      {
-        id: 'var-22c',
-        medium: 'acrylic',
-        sizeId: '16x12',
-        matId: 'none',
-        sku: 'AP76672P713186',
-        wholesalePrice: 83.75,
-        retailPrice: 83.75,
-      },
-      {
-        id: 'var-22d',
-        medium: 'paper',
-        sizeId: '20x16',
-        matId: 'none',
-        sku: 'AP76672P713183',
-        wholesalePrice: 61.25,
-        retailPrice: 61.25,
-      },
-      {
-        id: 'var-22e',
-        medium: 'paper',
-        sizeId: '16x12',
-        matId: 'none',
-        sku: 'AP76672P713188',
-        wholesalePrice: 28.75,
-        retailPrice: 28.75,
-      },
-      {
-        id: 'var-22f',
+        id: 'var-102a',
         medium: 'metal',
         sizeId: '16x12',
         matId: 'none',
@@ -431,7 +411,52 @@ export const ARTWORKS: Artwork[] = [
         retailPrice: 40,
       },
       {
-        id: 'var-22g',
+        id: 'var-102b',
+        medium: 'paper',
+        sizeId: '16x12',
+        matId: 'none',
+        sku: 'AP76672P713188',
+        wholesalePrice: 28.75,
+        retailPrice: 28.75,
+      },
+      {
+        id: 'var-102c',
+        medium: 'acrylic',
+        sizeId: '16x12',
+        matId: 'none',
+        sku: 'AP76672P713186',
+        wholesalePrice: 83.75,
+        retailPrice: 83.75,
+      },
+      {
+        id: 'var-102d',
+        medium: 'acrylic',
+        sizeId: '22x16',
+        matId: 'none',
+        sku: 'AP76672P713185',
+        wholesalePrice: 153.75,
+        retailPrice: 153.75,
+      },
+      {
+        id: 'var-102e',
+        medium: 'acrylic',
+        sizeId: '20x16',
+        matId: 'none',
+        sku: 'AP76672P713184',
+        wholesalePrice: 140,
+        retailPrice: 140,
+      },
+      {
+        id: 'var-102f',
+        medium: 'paper',
+        sizeId: '20x16',
+        matId: 'none',
+        sku: 'AP76672P713183',
+        wholesalePrice: 61.25,
+        retailPrice: 61.25,
+      },
+      {
+        id: 'var-102g',
         medium: 'canvas',
         sizeId: '20x16',
         matId: 'none',
@@ -682,7 +707,9 @@ export const ARTWORKS: Artwork[] = [
         wholesalePrice: 33.75,
         retailPrice: 33.75,
       },
-      // New (12/9) — 6 more size/medium combos added live in FinerWorks.
+      // New (12/9) — 5 more size/medium combos added live in FinerWorks
+      // (matches the 5 items listed under this piece's own Image Details
+      // panel / GUID E84A4898, confirmed 12/9).
       {
         id: 'var-28b',
         medium: 'acrylic',
@@ -691,15 +718,6 @@ export const ARTWORKS: Artwork[] = [
         sku: 'AP76672P713179',
         wholesalePrice: 140,
         retailPrice: 140,
-      },
-      {
-        id: 'var-28c',
-        medium: 'acrylic',
-        sizeId: '22x16',
-        matId: 'none',
-        sku: 'AP76672P713185',
-        wholesalePrice: 153.75,
-        retailPrice: 153.75,
       },
       {
         id: 'var-28d',
