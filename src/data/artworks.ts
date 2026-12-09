@@ -688,12 +688,14 @@ export const ARTWORKS: Artwork[] = [
   },
   {
     id: 'art-28',
-    slug: 'by-a-nose',
-    // Renamed (12/9) — confirmed from FinerWorks' own Image Details panel
-    // (Display Title field, GUID E84A4898-4097-45FB-9227-8D903637C6BD,
-    // updated 2026-12-09). Was wrongly labeled "The Stakes Are High" — that
-    // title didn't come from Brad or FinerWorks, an earlier guess that stuck.
-    title: "By a nose",
+    slug: 'the-stakes-are-high',
+    // Confirmed (12/9) from FinerWorks' own Image Details panel for this
+    // piece's actual GUID (264B4767-1CB8-478C-AABC-6B181266087F, updated
+    // 12/6): Display Title "The Stakes Are High". Earlier tonight this was
+    // wrongly renamed to "By a nose" and given 5 extra size/medium SKUs —
+    // those belong to a different GUID (E84A4898) and have been removed.
+    // This piece has exactly 1 confirmed SKU per FinerWorks ("1 ITEMS").
+    title: "The Stakes Are High",
     // Theme not yet tagged by Brad — defaulted; please correct.
     theme: 'impasto',
     // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
@@ -708,54 +710,6 @@ export const ARTWORKS: Artwork[] = [
         sku: 'AP76672P533667',
         wholesalePrice: 33.75,
         retailPrice: 33.75,
-      },
-      // New (12/9) — 5 more size/medium combos added live in FinerWorks
-      // (matches the 5 items listed under this piece's own Image Details
-      // panel / GUID E84A4898, confirmed 12/9).
-      {
-        id: 'var-28b',
-        medium: 'acrylic',
-        sizeId: '20x16',
-        matId: 'none',
-        sku: 'AP76672P713179',
-        wholesalePrice: 140,
-        retailPrice: 140,
-      },
-      {
-        id: 'var-28d',
-        medium: 'canvas',
-        sizeId: '20x16',
-        matId: 'none',
-        sku: 'AP76672P713173',
-        wholesalePrice: 80,
-        retailPrice: 80,
-      },
-      {
-        id: 'var-28e',
-        medium: 'paper',
-        sizeId: '20x16',
-        matId: 'none',
-        sku: 'AP76672P713174',
-        wholesalePrice: 61.25,
-        retailPrice: 61.25,
-      },
-      {
-        id: 'var-28f',
-        medium: 'paper',
-        sizeId: '16x12',
-        matId: 'none',
-        sku: 'AP76672P713192',
-        wholesalePrice: 36.25,
-        retailPrice: 36.25,
-      },
-      {
-        id: 'var-28g',
-        medium: 'metal',
-        sizeId: '16x12',
-        matId: 'none',
-        sku: 'AP76672P713191',
-        wholesalePrice: 40,
-        retailPrice: 40,
       },
     ],
   },
