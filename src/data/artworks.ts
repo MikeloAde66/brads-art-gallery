@@ -395,8 +395,12 @@ export const ARTWORKS: Artwork[] = [
     // and I'll fill it in — leaving title blank rather than guessing, same
     // as "By a nose" got wrong by guessing earlier tonight.
     id: 'art-102',
-    slug: 'ravenel-sketch',
-    title: '',
+    slug: 'the-cooper-river-bridge',
+    // Confirmed (12/9) from FinerWorks' own Image Details panel for this
+    // piece's GUID (FB43A80C-827A-4933-9113-6B078C952E04, updated 12/9):
+    // Display Title "The Cooper River Bridge", "7 ITEMS" — matches exactly
+    // the 7 SKUs already listed below. Title was blank pending this.
+    title: 'The Cooper River Bridge',
     theme: 'monochrome',
     // Cropped from Brad's own FinerWorks product-modal screenshot (12/9) —
     // low-res placeholder until the real source file is sent, same as other
