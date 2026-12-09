@@ -661,8 +661,12 @@ export const ARTWORKS: Artwork[] = [
   },
   {
     id: 'art-28',
-    slug: 'the-stakes-are-high',
-    title: "The Stakes Are High",
+    slug: 'by-a-nose',
+    // Renamed (12/9) — confirmed from FinerWorks' own Image Details panel
+    // (Display Title field, GUID E84A4898-4097-45FB-9227-8D903637C6BD,
+    // updated 2026-12-09). Was wrongly labeled "The Stakes Are High" — that
+    // title didn't come from Brad or FinerWorks, an earlier guess that stuck.
+    title: "By a nose",
     // Theme not yet tagged by Brad — defaulted; please correct.
     theme: 'impasto',
     // Hotlinked from FinerWorks — no local file uploaded yet for this piece.
