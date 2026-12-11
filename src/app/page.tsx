@@ -5,7 +5,8 @@ import SocialRow from '@/components/SocialRow';
 import LiveClock from '@/components/LiveClock';
 
 // Front door: full-bleed hero, with a single "enter" link through to the
-// Shop. HeroVideoReveal can play a video-then-image reveal, but no videoSrc
+// Media page (/products/media) — Shop has its own nav link, so "enter"
+// isn't a second path to it. HeroVideoReveal can play a video-then-image reveal, but no videoSrc
 // is set — that was just a test clip to see how the effect feels, not the
 // real hero video. Shows the still entrance photo until Brad has a real one
 // to drop in (pass videoSrc again when he does).
@@ -26,7 +27,7 @@ export default function HomePage() {
 
         <div className="absolute inset-0 flex items-center justify-center">
           <Link
-            href="/shop"
+            href="/products/media"
             className="font-serif text-2xl italic text-amber-300 transition-colors hover:text-amber-200 sm:text-3xl"
           >
             enter
